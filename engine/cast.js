@@ -1,12 +1,18 @@
-// engine/cast.js — sistem karakter fleksibel "Kertas Editorial" (Tahap 2).
+// engine/cast.js — sistem karakter fleksibel "Kertas Editorial" (Tahap 2-3).
 //
 // Sistem karakter ORISINAL Gimana Sih? — dibangun dari nol untuk kanal ini,
 // BUKAN reskin soldier. Yang dipakai dari engine lama hanya pola teknis:
 // painter Canvas2D deterministik (pola Pen/diagram.js), motion.js (idle,
 // blinkAt, M.smooth/easeOut), dan kartu 600x1000 (type.js). TIDAK ADA
-// painter/pose/kostum dari engine/roman.js di file ini — soldier tetap
-// hidup sebagai harness regresi pipeline, bukan sebagai konten channel
-// (lihat laporan Tahap 2; penghapusan penuh kode Romawi dijadwalkan Tahap 4).
+// painter/pose/kostum dari engine/roman.js di file ini.
+// Tahap 3: soldier + roman.js dipisah sepenuhnya dari pipeline produksi
+// (lihat main.js + example/soldier/) — file ini tidak pernah mengimpornya.
+//
+// Tahap 3 — warna: `PALETTE` di file ini adalah proxy tema (themes.js):
+// outline, mata, mulut, dan warna permukaan mengikuti tema aktif
+// (Alt 2: outline krim di atas slate). Warna IDENTITAS (badan Benih,
+// kulit kepala, rambut) memakai ALT1 supaya maskot/karakter konsisten
+// di semua tema.
 //
 // Semua fungsi menggambar di ruang desain kartu 600x1000 (sama seperti
 // diagram.js): menerima `g` (CanvasRenderingContext2D yang sudah
@@ -24,17 +30,19 @@
 // sebagai warna isi objek (diizinkan §2.1). Outline karakter: charcoal
 // 2-2,5 px desain (≈ 4-5 px layar), BUKAN outline plum #241726 lama.
 // Proporsi Benih: tunas 0,5 • badan 2 unit • kaki 0,25 unit (§5.3).
-import { PALETTE, MASCOT_CAMEO } from './palette.js';
+import { PALETTE as ALT1, MASCOT_CAMEO } from './palette.js';
+import { P as PALETTE } from './themes.js';
 import { CARD, LAYOUT, panel, rr } from './type.js';
 import { M, clamp, idle, blinkAt } from './motion.js';
 
 // ---------- palet maskot Benih (proposal §5.1) ----------
+// ALT1 (identitas tetap): badan/pipi/perut maskot TIDAK berubah per tema.
 export const BENIH_COLORS = {
-  body: PALETTE.sage,        // #A8B5A0 — badan
-  belly: PALETTE.paper,      // #F5F1E8 — perut
+  body: ALT1.sage,        // #A8B5A0 — badan
+  belly: ALT1.paper,      // #F5F1E8 — perut
   leaf: '#7A8B74',           // daun + batang tunas (palet maskot §5.1)
-  accent: PALETTE.terracotta, // #C58F70 — kuncup + pipi
-  outline: PALETTE.charcoal,  // #30383B — outline
+  accent: ALT1.terracotta, // #C58F70 — kuncup + pipi
+  outline: ALT1.charcoal,  // #30383B — outline
 };
 
 // 1 unit dunia kartu = 2,25 m = 1000 px desain, jadi 1 unit dunia
@@ -88,14 +96,14 @@ export const BENIH = makeCharacter({
 // Penanya — karakter topik "yang bertanya": badan bulat sage, rambut pendek.
 export const PENANYA = makeCharacter({
   kind: 'penanya', name: 'Penanya',
-  body: 'bulat', bodyColor: PALETTE.sage,
+  body: 'bulat', bodyColor: ALT1.sage,
   belly: false, sprout: false, hair: 'pendek', accessory: 'none', prop: 'none',
   seed: 5,
 });
 // Ilmuwan — varian topik: badan oval biru-abu, kacamata, pembawa logika.
 export const ILMUWAN = makeCharacter({
   kind: 'ilmuwan', name: 'Ilmuwan',
-  body: 'oval', bodyColor: PALETTE.blueGrey,
+  body: 'oval', bodyColor: ALT1.blueGrey,
   belly: false, sprout: false, hair: 'pendek', accessory: 'kacamata', prop: 'none',
   seed: 8,
 });
@@ -103,7 +111,7 @@ export const ILMUWAN = makeCharacter({
 // (Dipakai character sheet; belum dipakai story uji.)
 export const PEDAGANG = makeCharacter({
   kind: 'pedagang', name: 'Pedagang',
-  body: 'bulat', bodyColor: PALETTE.terracotta,
+  body: 'bulat', bodyColor: ALT1.terracotta,
   belly: false, sprout: false, hair: 'topi', accessory: 'none', prop: 'koin',
   seed: 11,
 });
@@ -153,9 +161,31 @@ function teardropPath(g, cx, topY, w, botY) {
   g.bezierCurveTo(cx - r, midY, cx - r * 0.95, topY + (botY - topY) * 0.28, cx, topY);
   g.closePath();
 }
+// Benih PROFIL samping (Tahap 3) — tetes menghadap kanan: sisi depan
+// (kanan) membulat penuh, sisi belakang (kiri) lebih datar, ujung atas
+// condong ke depan. Bukan tampak depan yang dipersempit: bentuknya
+// asimetris, wajah di tepi depan, satu kaki di depan yang lain.
+function teardropProfilePath(g, cx, topY, w, botY) {
+  const r = w / 2;
+  const midY = topY + (botY - topY) * 0.55;
+  g.beginPath();
+  g.moveTo(cx + r * 0.18, topY);
+  // Sisi depan (kanan): membulat keluar.
+  g.bezierCurveTo(cx + r * 0.95, topY + (botY - topY) * 0.30, cx + r * 1.02, midY,
+    cx + r * 0.92, midY + (botY - midY) * 0.45);
+  g.bezierCurveTo(cx + r * 0.78, botY - r * 0.25, cx + r * 0.42, botY, cx + r * 0.05, botY);
+  // Bawah ke sisi belakang.
+  g.bezierCurveTo(cx - r * 0.35, botY, cx - r * 0.72, botY - r * 0.25,
+    cx - r * 0.80, midY + (botY - midY) * 0.45);
+  // Sisi belakang (kiri): lebih datar, naik ke ujung.
+  g.bezierCurveTo(cx - r * 0.85, midY, cx - r * 0.55, topY + (botY - topY) * 0.28, cx + r * 0.18, topY);
+  g.closePath();
+}
 // Manusia: bahu membulat, badan melebar sedikit ke bawah.
+// Tahap 3: lebih ramping dan natural (bw 0.44 -> 0.37, sw 0.36 -> 0.31)
+// — trapesium Tahap 2 terlalu lebar/kotak di render psikologi.
 function bodyPath(g, cx, topY, w, botY) {
-  const sw = w * 0.36, bw = w * 0.44;
+  const sw = w * 0.31, bw = w * 0.37;
   const midY = topY + (botY - topY) * 0.5;
   g.beginPath();
   g.moveTo(cx - sw, topY);
@@ -194,11 +224,15 @@ function drawFace(g, face, expr, blink, swayDeg) {
       g.beginPath(); g.moveTo(e.x - er * 0.8, cy); g.lineTo(e.x + er * 0.8, cy); g.stroke();
       continue;
     }
-    // Bola mata putih + outline.
-    ell(g, e.x, cy, er, er, '#FFFFFF', PALETTE.charcoal, 1.5);
-    // Pupil — posisi dibedakan per ekspresi.
+    // Bola mata putih + outline. Berpikir: mata sedikit lebih tinggi
+    // (terbuka lebar, bukan setengah tertutup — itu yang terbaca mengantuk).
+    const erY = er * (expr === 'berpikir' ? 1.12 : 1);
+    ell(g, e.x, cy, er, erY, '#FFFFFF', PALETTE.charcoal, 1.5);
+    // Pupil — posisi dibedakan per ekspresi. Berpikir: pupil jelas
+    // TERANGKAT ke atas (Tahap 3 — sebelumnya hanya naik 0,35 sehingga
+    // mata terbaca sayu/mengantuk, apalagi di balik kacamata Ilmuwan).
     let px = e.x, py = cy;
-    if (expr === 'berpikir') { px = e.x - eyeR * 0.3; py = cy - eyeR * 0.35; }
+    if (expr === 'berpikir') { px = e.x - eyeR * 0.15; py = cy - eyeR * 0.55; }
     if (expr === 'penasaran') { py = cy - eyeR * 0.25; }
     if (expr === 'sedih') { py = cy + eyeR * 0.25; }
     const pr = eyeR * (expr === 'terkejut' ? 0.42 : 0.48);
@@ -227,7 +261,7 @@ function drawFace(g, face, expr, blink, swayDeg) {
   };
   const brow2 = (e, lift, tilt) => { if (e) brow(e, lift, tilt); };
   if (expr === 'penasaran') { brow(eyes[0], eyeR * 0.55, 2); brow2(eyes[1], 0, 0); }
-  else if (expr === 'berpikir') { brow(eyes[0], eyeR * 0.45, 1.5); brow2(eyes[1], -eyeR * 0.1, 0); }
+  else if (expr === 'berpikir') { brow(eyes[0], eyeR * 0.75, 2); brow2(eyes[1], eyeR * 0.35, -1); }
   else if (expr === 'terkejut') { brow(eyes[0], eyeR * 0.7, 0); brow2(eyes[1], eyeR * 0.7, 0); }
   else if (expr === 'sedih') { brow(eyes[0], -eyeR * 0.1, -2.5); brow2(eyes[1], -eyeR * 0.1, 2.5); }
   else if (expr === 'menjelaskan') { brow(eyes[0], eyeR * 0.25, 0); brow2(eyes[1], eyeR * 0.25, 0); }
@@ -411,15 +445,19 @@ function drawBenihBody(g, s, c) {
     ell(g, cx - w * 0.05, feetY + 0.1 * u - feetLift, 0.12 * u, 0.06 * u, PALETTE.charcoal, null);
     ell(g, cx + w * 0.18, feetY + 0.06 * u - feetLift, 0.1 * u, 0.05 * u, PALETTE.charcoal, null);
   }
-  // Badan tetes.
-  teardropPath(g, cx, topY, bodyW, botY);
+  // Badan tetes — profil samping memakai bentuk asimetris (Tahap 3),
+  // bukan tampak depan yang dipersempit.
+  if (view === 'samping') teardropProfilePath(g, cx, topY, bodyW, botY);
+  else teardropPath(g, cx, topY, bodyW, botY);
   g.fillStyle = s.bodyColor; g.fill();
   g.strokeStyle = PALETTE.charcoal; g.lineWidth = 2.5; g.stroke();
-  // Perut krem.
-  if (s.belly) ell(g, cx, botY - 0.55 * u, w * 0.3, 0.38 * u, s.bellyColor, PALETTE.charcoal, 1.5);
-  // Tunas (menunduk bila sedih/berpikir).
+  // Perut krem — profil: geser ke depan mengikuti badan.
+  if (s.belly) ell(g, cx + (view === 'samping' ? w * 0.08 : 0), botY - 0.55 * u, w * 0.3, 0.38 * u, s.bellyColor, PALETTE.charcoal, 1.5);
+  // Tunas (menunduk bila sedih/berpikir). Profil: tunas condong ke depan
+  // (arah hadap) dari ujung atas yang juga condong.
   const droop = expr === 'sedih' ? 38 : expr === 'berpikir' ? 14 : 0;
-  drawSprout(g, cx, topY, u, swayDeg, droop);
+  if (view === 'samping') drawSprout(g, cx + w * 0.10, topY, u, swayDeg + 14, droop);
+  else drawSprout(g, cx, topY, u, swayDeg, droop);
   // Lengan — per pose. Mengintip: lengan disembunyikan (hanya tangan
   // di tepi yang digambar setelah karakter).
   const armY = topY + 1.0 * u;
@@ -443,15 +481,21 @@ function drawBenihBody(g, s, c) {
   }
   // Wajah — posisi berbeda per view.
   if (view === 'samping') {
-    // Profil: SATU mata besar + mulut kecil (perbaikan sheet v2: tampak
-    // samping harus jelas beda dari depan, bukan depan minus satu mata).
+    // Profil (Tahap 3): SATU mata besar di sisi depan + hidung menonjol
+    // di tepi badan + mulut dekat tepi — jelas bukan tampak depan.
+    // (Tahap 2 mengklaim profil tapi sheet yang dirender masih tampak
+    // depan: badan simetris + dua mata + dua lengan. Kali ini bentuk
+    // badan, tunas, lengan, dan kaki ikut berubah — lihat di atas.)
     drawFace(g, {
-      cx: cx + bodyW * 0.12, cy: topY + 0.62 * u,
-      eyeDX: 0, eyeR: 0.17 * u, mouthY: topY + 1.02 * u, skin: s.bodyColor,
+      cx: cx + bodyW * 0.20, cy: topY + 0.62 * u,
+      eyeDX: 0, eyeR: 0.19 * u, mouthY: topY + 1.05 * u, skin: s.bodyColor,
     }, expr, blink, swayDeg);
-    // Hidung kecil profil.
-    g.strokeStyle = PALETTE.charcoal; g.lineWidth = 1.8; g.lineCap = 'round';
-    g.beginPath(); g.arc(cx + bodyW * 0.42, topY + 0.82 * u, 0.06 * u, -Math.PI * 0.4, Math.PI * 0.35); g.stroke();
+    // Hidung: tonjolan kecil di tepi depan badan (di-clip supaya garisnya
+    // tidak masuk ke dalam badan).
+    g.save();
+    g.beginPath(); g.rect(cx + bodyW * 0.38, topY + 0.55 * u, bodyW * 0.4, 0.55 * u); g.clip();
+    ell(g, cx + bodyW * 0.44, topY + 0.82 * u, 0.07 * u, 0.06 * u, s.bodyColor, PALETTE.charcoal, 1.5);
+    g.restore();
   } else {
     const shift = view === 'tiga-perempat' ? bodyW * 0.06 : 0;
     drawFace(g, {
@@ -488,34 +532,46 @@ function drawHumanBody(g, s, c) {
   bodyPath(g, cx, shoulderY, bodyW, bodyBotY);
   g.fillStyle = s.bodyColor; g.fill();
   g.strokeStyle = PALETTE.charcoal; g.lineWidth = 2.2; g.stroke();
-  // Lengan — per pose (bahu di sisi badan).
+  // Lengan — per pose (bahu di sisi badan). Titik tempel 0.34 (Tahap 3:
+  // badan dipersempit — 0.42 lama membuat lengan melayang di luar badan).
   const armY = shoulderY + 0.35 * u;
   const armLen = 0.45 * u;
   const armColor = s.bodyColor;
-  const handAt = (hx, hy) => ell(g, hx, hy, 4.5, 4.5, PALETTE.paper, PALETTE.charcoal, 1.5);
+  const handAt = (hx, hy) => ell(g, hx, hy, 4.5, 4.5, ALT1.paper, PALETTE.charcoal, 1.5);
+  // Tahap 3 — ekspresi berpikir: tangan kanan ditekuk ke dagu (isyarat
+  // "sedang berpikir" yang terbaca, bukan mengantuk). Hanya pose berdiri,
+  // tampak depan/3-4 — lengan kanan biasa diganti tangan-di-dagu.
+  const chinHand = expr === 'berpikir' && pose === 'berdiri' && view !== 'samping';
   if (pose === 'menunjuk') {
     const dir = pointDir === 'kiri' ? -1 : 1;
     // Lengan menunjuk diagonal ke ATAS (ke arah diagram), bukan horizontal.
-    limb(g, cx + dir * bodyW * 0.4, armY, cx + dir * (bodyW * 0.4 + armLen * 1.5), armY - 0.5 * u, armColor, 5);
-    handAt(cx + dir * (bodyW * 0.4 + armLen * 1.5), armY - 0.5 * u);
-    limb(g, cx - dir * bodyW * 0.4, armY, cx - dir * (bodyW * 0.4 + armLen * 0.5), armY + armLen * 0.7, armColor, 5);
+    limb(g, cx + dir * bodyW * 0.34, armY, cx + dir * (bodyW * 0.34 + armLen * 1.5), armY - 0.5 * u, armColor, 5);
+    handAt(cx + dir * (bodyW * 0.34 + armLen * 1.5), armY - 0.5 * u);
+    limb(g, cx - dir * bodyW * 0.34, armY, cx - dir * (bodyW * 0.34 + armLen * 0.5), armY + armLen * 0.7, armColor, 5);
   } else if (pose === 'melayang') {
-    limb(g, cx - bodyW * 0.4, armY, cx - bodyW * 0.4 - armLen * 0.9, armY - armLen * 0.8, armColor, 5);
-    limb(g, cx + bodyW * 0.4, armY, cx + bodyW * 0.4 + armLen * 0.9, armY - armLen * 0.8, armColor, 5);
+    limb(g, cx - bodyW * 0.34, armY, cx - bodyW * 0.34 - armLen * 0.9, armY - armLen * 0.8, armColor, 5);
+    limb(g, cx + bodyW * 0.34, armY, cx + bodyW * 0.34 + armLen * 0.9, armY - armLen * 0.8, armColor, 5);
   } else if (pose === 'mengintip') {
     // Lengan disembunyikan — hanya tangan di tepi (digambar drawCharacter).
   } else if (view === 'samping') {
     limb(g, cx + bodyW * 0.3, armY, cx + bodyW * 0.3 + armLen * 0.6, armY + armLen * 0.55, armColor, 5);
   } else {
-    limb(g, cx - bodyW * 0.42, armY, cx - bodyW * 0.42 - armLen * 0.5, armY + armLen * 0.75, armColor, 5);
-    limb(g, cx + bodyW * 0.42, armY, cx + bodyW * 0.42 + armLen * 0.5, armY + armLen * 0.75, armColor, 5);
+    limb(g, cx - bodyW * 0.34, armY, cx - bodyW * 0.34 - armLen * 0.5, armY + armLen * 0.75, armColor, 5);
+    if (!chinHand) limb(g, cx + bodyW * 0.34, armY, cx + bodyW * 0.34 + armLen * 0.5, armY + armLen * 0.75, armColor, 5);
+  }
+  if (chinHand) {
+    const elbowX = cx + bodyW * 0.52, elbowY = armY + 0.35 * u;
+    const chinX = cx + headR * 0.35, chinY = headCY + headR * 0.55;
+    limb(g, cx + bodyW * 0.34, armY, elbowX, elbowY, armColor, 5);
+    limb(g, elbowX, elbowY, chinX, chinY, armColor, 5);
+    handAt(chinX, chinY);
   }
   // Prop di tangan bawah (hanya pose berdiri/menunjuk).
   if (s.prop !== 'none' && (pose === 'berdiri' || pose === 'menunjuk')) {
-    const px = cx - bodyW * 0.42 - armLen * 0.5, py = armY + armLen * 0.75;
+    const px = cx - bodyW * 0.34 - armLen * 0.5, py = armY + armLen * 0.75;
     if (s.prop === 'buku') {
       rr(g, px - 9, py - 13, 18, 26, 2);
-      g.fillStyle = PALETTE.paper; g.fill();
+      g.fillStyle = ALT1.paper; g.fill();
       g.strokeStyle = PALETTE.charcoal; g.lineWidth = 1.5; g.stroke();
       g.fillStyle = PALETTE.terracotta; g.fillRect(px + 5, py - 13, 3, 10);
     } else if (s.prop === 'koin') {
@@ -523,31 +579,41 @@ function drawHumanBody(g, s, c) {
       ell(g, px, py - 6, 4.5, 4.5, null, PALETTE.charcoal, 1);
     }
   }
-  // Kepala + rambut/topi.
-  ell(g, cx, headCY, headR, headR, PALETTE.paper, PALETTE.charcoal, 2.2);
+  // Kepala + rambut/topi. Kulit kepala = ALT1.paper (identitas, tidak
+  // berubah per tema); rambut = ALT1.charcoal (di Alt 2, rambut krim di
+  // atas kepala krim akan hilang — jadi rambut tetap gelap).
+  ell(g, cx, headCY, headR, headR, ALT1.paper, PALETTE.charcoal, 2.2);
   if (s.hair === 'pendek') {
-    g.fillStyle = PALETTE.charcoal;
-    g.beginPath(); g.arc(cx, headCY - 0.06 * u, headR, Math.PI * 1.02, Math.PI * 1.98); g.closePath(); g.fill();
+    // Profil: rambut menyapu ke belakang (kiri) — bukan topi simetris.
+    const a0 = view === 'samping' ? Math.PI * 0.85 : Math.PI * 1.02;
+    const a1 = Math.PI * 1.98;
+    g.fillStyle = ALT1.charcoal;
+    g.beginPath(); g.arc(cx, headCY - 0.06 * u, headR, a0, a1); g.closePath(); g.fill();
   } else if (s.hair === 'topi') {
     // Topi datar: kubah + pinggir.
-    g.fillStyle = PALETTE.charcoal;
+    g.fillStyle = ALT1.charcoal;
     g.beginPath(); g.arc(cx, headCY - 0.1 * u, headR * 0.95, Math.PI, 0); g.closePath(); g.fill();
     g.fillStyle = PALETTE.terracotta;
     g.fillRect(cx - headR, headCY - 0.18 * u, headR * 2, 3);
-    g.fillStyle = PALETTE.charcoal;
+    g.fillStyle = ALT1.charcoal;
     g.beginPath(); g.ellipse(cx + headR * 0.7, headCY - 0.05 * u, headR * 0.5, 0.08 * u, 0, 0, Math.PI * 2); g.fill();
   }
   // Wajah di kepala.
   if (view === 'samping') {
     drawFace(g, {
       cx: cx + headR * 0.18, cy: headCY,
-      eyeDX: 0, eyeR: 0.16 * u, mouthY: headCY + 0.38 * u, skin: PALETTE.paper,
+      eyeDX: 0, eyeR: 0.16 * u, mouthY: headCY + 0.38 * u, skin: ALT1.paper,
     }, expr, blink, swayDeg);
+    // Hidung profil: tonjolan kecil di tepi kanan kepala.
+    g.save();
+    g.beginPath(); g.rect(cx + headR * 0.7, headCY - 0.3 * u, headR * 0.6, 0.7 * u); g.clip();
+    ell(g, cx + headR * 0.92, headCY + 0.1 * u, 0.09 * u, 0.08 * u, ALT1.paper, PALETTE.charcoal, 1.5);
+    g.restore();
   } else {
     const shift = view === 'tiga-perempat' ? headR * 0.12 : 0;
     drawFace(g, {
       cx: cx + shift, cy: headCY,
-      eyeDX: 0.19 * u, eyeR: 0.13 * u, mouthY: headCY + 0.36 * u, skin: PALETTE.paper,
+      eyeDX: 0.19 * u, eyeR: 0.13 * u, mouthY: headCY + 0.36 * u, skin: ALT1.paper,
     }, expr, blink, swayDeg);
   }
   // Kacamata (di atas wajah).

@@ -70,10 +70,18 @@ if ! python3 -c "import numpy" >/dev/null 2>&1; then
   echo "  Pasang dengan: pip install numpy pillow"
 fi
 
+# Tahap 3 — PEMISAHAN ROMAWI:
+#   - Story default kini example/editorial-test/story.js (produksi Gimana
+#     Sih?), bukan contoh soldier. Contoh soldier + roman.js +
+#     roman-world.js TIDAK di-copy ke proyek baru — mereka harness regresi
+#     test-only (lihat example/soldier/roman-world.js).
+#   - web/toon.js kini HANYA toonbase.js (Pen library mromidev, tanpa
+#     roman.js). Harness soldier merakit toon.js sendiri
+#     (cat toonbase.js roman.js > toon.js) di driver ujinya.
 mkdir -p "$P/web/lib" "$P/work" "$P/stills" "$P/out" "$P/vendor" "$P/templates"
 cp "$KIT"/engine/*.js "$KIT"/engine/index.html "$P/web/"
-cp "$KIT"/example/soldier/story.js "$P/web/story.js"        # starting point: rewrite for the new story
-cp "$KIT"/example/soldier/audio.py "$P/audio.py"            # starting point: rewrite the cue table
+cp "$KIT"/example/editorial-test/story.js "$P/web/story.js"  # starting point: rewrite for the new story
+cp "$KIT"/example/soldier/audio.py "$P/audio.py"            # starting point: rewrite the cue table (Tahap 3: audio.py soldier hanya titik awal)
 
 # tools inti — wajib ada; bila salah satu hilang, cp gagal dan setup berhenti.
 cp "$KIT"/tools/render.mjs "$KIT"/tools/sheet.py "$KIT"/tools/timing.py "$P/"
@@ -148,7 +156,9 @@ if ! TOON_TS="$P/vendor/toon.ts" TOON_OUT="$P/web/toonbase.js" node -e "const m=
   echo "  Perbarui Node, lalu jalankan ulang setup.sh." >&2
   exit 1
 fi
-cat "$P/web/toonbase.js" "$P/web/roman.js" > "$P/web/toon.js"
+# Tahap 3: toon.js = Pen library SAJA (tanpa roman.js). Harness soldier
+# merakit sendiri: cat web/toonbase.js web/roman.js > web/toon.js.
+cp "$P/web/toonbase.js" "$P/web/toon.js"
 
 # playwright: use a global install if there is one; otherwise WARN, don't create a dangling symlink.
 if command -v npm >/dev/null 2>&1 && [ -e "$(npm root -g)/playwright" ]; then
@@ -161,5 +171,5 @@ else
   echo "  atau di dalam proyek: npm install   (package.json sudah di-copy bila ada)"
 fi
 
-echo "ready: $P   (after editing cast code run: cat web/toonbase.js web/roman.js > web/toon.js)"
+echo "ready: $P   (toon.js kini hanya Pen library — roman.js tidak ikut; harness soldier merakit toon.js sendiri)"
 echo "langkah berikut: isi templates/naskah-gimana-sih.md -> VO ElevenLabs -> python3 timing.py voice.mp3 script.txt --out work"

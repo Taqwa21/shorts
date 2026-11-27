@@ -21,7 +21,13 @@
 // TYPE.min (diukur dalam satuan desain, layar = desain x 1.8); teks hanya
 // charcoal di atas cream/paper — tidak pernah teks terang di atas terang;
 // kicker/label penting memakai terracottaDark (bukan terracotta terang).
-import { PALETTE, ZONES, MASCOT_CAMEO } from './palette.js';
+import { ZONES, MASCOT_CAMEO } from './palette.js';
+// Tahap 3: warna lewat tema (themes.js) — `PALETTE` di file ini adalah
+// proxy `P`: bila tema aktif Alt 1, nilainya PALETTE persis (shot Alt 1
+// tidak berubah); bila Alt 2/3, nilainya warna tema. TYPE.color di bawah
+// memakai NAMA PERAN ('charcoal', 'blueGrey', ...) — BUKAN hex — supaya
+// setFont() bisa menyelesaikannya lewat tema saat digambar.
+import { P as PALETTE, getTheme } from './themes.js';
 import { FONTS, registerProductionFonts } from './fonts.js';
 
 export { registerProductionFonts };
@@ -38,17 +44,17 @@ export const SANS = `"${FONTS.sans}", "DejaVu Sans", sans-serif`;
 // dicek visual di render Tahap 1, auto-fit mengecilkan bila tidak muat).
 // key 19 = ~34 px; label 15 = ~27 px; body 17 = ~31 px; footer 12 = ~22 px.
 export const TYPE = {
-  title:   { font: SERIF, weight: 700, size: 54, min: 40, lh: 62, color: PALETTE.charcoal },
-  kicker:  { font: SANS,  weight: 700, size: 15, min: 13, lh: 18, color: PALETTE.terracottaDark },
-  brand:   { font: SANS,  weight: 700, size: 20, min: 17, lh: 24, color: PALETTE.terracottaDark },
-  key:     { font: SANS,  weight: 400, size: 19, min: 16, lh: 25, color: PALETTE.charcoal },
-  label:   { font: SANS,  weight: 700, size: 15, min: 13, lh: 19, color: PALETTE.charcoal },
-  body:    { font: SANS,  weight: 400, size: 17, min: 15, lh: 23, color: PALETTE.charcoal },
+  title:   { font: SERIF, weight: 700, size: 54, min: 40, lh: 62, color: 'charcoal' },
+  kicker:  { font: SANS,  weight: 700, size: 15, min: 13, lh: 18, color: 'terracottaDark' },
+  brand:   { font: SANS,  weight: 700, size: 20, min: 17, lh: 24, color: 'terracottaDark' },
+  key:     { font: SANS,  weight: 400, size: 19, min: 16, lh: 25, color: 'charcoal' },
+  label:   { font: SANS,  weight: 700, size: 15, min: 13, lh: 19, color: 'charcoal' },
+  body:    { font: SANS,  weight: 400, size: 17, min: 15, lh: 23, color: 'charcoal' },
   stepNum: { font: SANS,  weight: 700, size: 16, min: 14, lh: 19, color: '#FFFFFF' },
-  stepText:{ font: SANS,  weight: 700, size: 15, min: 13, lh: 19, color: PALETTE.charcoal },
-  quote:   { font: SANS,  weight: 400, size: 15, min: 13, lh: 20, color: PALETTE.charcoal },
-  footer:  { font: SANS,  weight: 700, size: 12, min: 11, lh: 15, color: PALETTE.blueGrey },
-  meta:    { font: SANS,  weight: 700, size: 13, min: 12, lh: 16, color: PALETTE.blueGrey },
+  stepText:{ font: SANS,  weight: 700, size: 15, min: 13, lh: 19, color: 'charcoal' },
+  quote:   { font: SANS,  weight: 400, size: 15, min: 13, lh: 20, color: 'charcoal' },
+  footer:  { font: SANS,  weight: 700, size: 12, min: 11, lh: 15, color: 'blueGrey' },
+  meta:    { font: SANS,  weight: 700, size: 13, min: 12, lh: 16, color: 'blueGrey' },
 };
 
 // ---------- pemetaan kartu -> layar (untuk cek zona + laporan) ----------
@@ -110,7 +116,10 @@ export function panel(g, x, y, w, h, r = 4) {
 export function setFont(g, spec, size) {
   const s = size != null ? size : spec.size;
   g.font = `${spec.weight} ${s}px ${spec.font}`;
-  g.fillStyle = spec.color;
+  // spec.color adalah NAMA PERAN ('charcoal', ...) — diselesaikan lewat
+  // tema aktif; bila sudah berupa hex literal (mis. '#FFFFFF'), proxy
+  // mengembalikan undefined dan dipakai apa adanya.
+  g.fillStyle = PALETTE[spec.color] || spec.color;
   g.textAlign = 'left';
   g.textBaseline = 'alphabetic';
 }
@@ -191,22 +200,29 @@ export function drawKicker(g, text, x, y) {
 // adalah kata/frasa dalam t yang digambar terracotta (kata kunci judul).
 // Auto-fit: ukuran mengecil sampai baris terpanjang muat (min TYPE.title.min).
 export function drawTitle(g, lines, x, y, maxW) {
-  const spec = TYPE.title;
+  // Tahap 3: tema boleh mengganti spesifikasi judul (Alt 2: sans bold
+  // caps; Alt 3: sans bold geometris). Alt 1: TYPE.title apa adanya.
+  const t = getTheme();
+  const spec = t.titleSpec ? { ...TYPE.title, ...t.titleSpec } : TYPE.title;
+  const caps = !!(t.titleSpec && t.titleSpec.caps);
+  const shown = caps ? lines.map((ln) => ({ ...ln, t: ln.t.toUpperCase() })) : lines;
   let size = spec.size;
-  const widths = lines.map((ln) => measure(g, ln.t, spec, size));
+  const widths = shown.map((ln) => measure(g, ln.t, spec, size));
   while (size > spec.min && Math.max(...widths) > maxW) {
     size -= 1;
-    for (let i = 0; i < lines.length; i++) widths[i] = measure(g, lines[i].t, spec, size);
+    for (let i = 0; i < shown.length; i++) widths[i] = measure(g, shown[i].t, spec, size);
   }
-  lines.forEach((ln, i) => {
+  shown.forEach((ln, i) => {
     const yy = y + i * spec.lh;
     if (!ln.accent) { setFont(g, spec, size); g.fillText(ln.t, x, yy); return; }
     // Gambar kata per kata; kata yang sama dengan `accent` (atau mengandungnya)
-    // memakai terracotta, sisanya charcoal.
+    // memakai terracotta, sisanya charcoal. Perbandingan tidak peka huruf
+    // besar/kecil — judul Alt 2 di-caps, tapi accent spec tetap huruf kecil.
     let cx = x;
     const words = ln.t.split(' ');
+    const accentWords = ln.accent.toLowerCase().split(' ');
     words.forEach((w, wi) => {
-      const isAccent = ln.accent.split(' ').includes(w);
+      const isAccent = accentWords.includes(w.toLowerCase());
       setFont(g, { ...spec, color: isAccent ? PALETTE.terracotta : PALETTE.charcoal }, size);
       g.fillText(w, cx, yy);
       cx += measure(g, w + ' ', spec, size);
@@ -214,8 +230,8 @@ export function drawTitle(g, lines, x, y, maxW) {
   });
   const w = Math.max(...widths);
   return {
-    size, lines: lines.length, height: lines.length * spec.lh,
-    box: { name: 'title', x0: x, y0: y - size, x1: x + w, y1: y + (lines.length - 1) * spec.lh },
+    size, lines: shown.length, height: shown.length * spec.lh,
+    box: { name: 'title', x0: x, y0: y - size, x1: x + w, y1: y + (shown.length - 1) * spec.lh },
   };
 }
 // Kalimat kunci (satu-dua baris, sans biasa).

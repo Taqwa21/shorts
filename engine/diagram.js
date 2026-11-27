@@ -12,7 +12,10 @@
 // (Card.draw hanya menggambar ulang bila key berubah — lihat main.js),
 // jadi satu shot draw-on = maks. ~10 gambar ulang kartu.
 // Semua fungsi mengembalikan box = bounds yang dipakai (untuk validateLayout).
-import { PALETTE } from './palette.js';
+// Tahap 3: warna lewat tema (themes.js) — `PALETTE` di file ini adalah
+// proxy `P`: Alt 1 = PALETTE persis, Alt 2/3 = warna tema. Semua pemakaian
+// di bawah dievaluasi saat digambar, jadi setTheme() per shot berlaku.
+import { P as PALETTE } from './themes.js';
 import { TYPE, drawChip, drawLabel, drawStepRow, panel, rr, setFont, wrapLines } from './type.js';
 
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
@@ -332,55 +335,6 @@ export function drawMapAbstract(g, b, p) {
   return { name: 'diagram-map', x0: x, y0: y, x1: x + w, y1: y + h };
 }
 
-// ---------- karakter minimal (PLACEHOLDER Tahap 1) ----------
-// BUKAN sistem karakter: satu figur dewasa sederhana (kepala + badan +
-// lengan) + balon pikiran berisi 3 baris. Karakter produksi ada di
-// Tahap 2 (cast.js) — figur ini hanya membuktikan layout psikologi.
-export function drawCharacterMinimal(g, b, thoughts, p) {
-  const { x, y, w, h } = b;
-  const cx = x + w * 0.30, cy = y + h * 0.52;
-  // Badan (sage) + lengan.
-  g.fillStyle = PALETTE.sage;
-  g.beginPath();
-  g.moveTo(cx - 34, y + h - 6); g.lineTo(cx - 26, cy + 26);
-  g.lineTo(cx + 26, cy + 26); g.lineTo(cx + 34, y + h - 6);
-  g.closePath(); g.fill();
-  g.strokeStyle = PALETTE.charcoal; g.lineWidth = 2; g.stroke();
-  g.strokeStyle = PALETTE.charcoal; g.lineWidth = 3; g.lineCap = 'round';
-  g.beginPath(); g.moveTo(cx + 26, cy + 34); g.lineTo(cx + 52, cy + 8); g.stroke();
-  // Kepala + rambut.
-  g.fillStyle = PALETTE.paper;
-  g.beginPath(); g.arc(cx, cy - 6, 24, 0, Math.PI * 2); g.fill();
-  g.strokeStyle = PALETTE.charcoal; g.lineWidth = 2; g.stroke();
-  g.fillStyle = PALETTE.charcoal;
-  g.beginPath(); g.arc(cx, cy - 12, 24, Math.PI, 0); g.fill();
-  // Mata + senyum.
-  g.fillStyle = PALETTE.charcoal;
-  g.beginPath(); g.arc(cx - 9, cy - 6, 2.5, 0, Math.PI * 2); g.fill();
-  g.beginPath(); g.arc(cx + 9, cy - 6, 2.5, 0, Math.PI * 2); g.fill();
-  g.strokeStyle = PALETTE.charcoal; g.lineWidth = 2;
-  g.beginPath(); g.arc(cx, cy + 2, 8, 0.2 * Math.PI, 0.8 * Math.PI); g.stroke();
-  // Balon pikiran (muncul bertahap).
-  const bx = x + w * 0.52, by = y + 8, bw = w * 0.46, bh = h * 0.62;
-  if (p > 0.3) {
-    panel(g, bx, by, bw, bh, 10);
-    // Ekor balon: 3 lingkaran mengecil ke arah kepala.
-    [[0.06, 0.86], [0.03, 0.94], [0.0, 1.0]].forEach(([fx, fr], i) => {
-      if (p < 0.3 + i * 0.15) return;
-      g.fillStyle = PALETTE.paper;
-      g.beginPath(); g.arc(bx - 8 - i * 12, by + bh - 6 - i * 8, 7 - i * 2, 0, Math.PI * 2); g.fill();
-      g.strokeStyle = PALETTE.charcoal; g.lineWidth = 1.5; g.stroke();
-    });
-    thoughts.forEach((t, i) => {
-      if (p < 0.4 + i * 0.2) return;
-      g.fillStyle = PALETTE.charcoal;
-      g.font = '700 15px "Source Sans 3", "DejaVu Sans", sans-serif';
-      g.fillText(String(i + 1) + '. ' + t, bx + 14, by + 30 + i * 26);
-    });
-  }
-  return { name: 'diagram-character', x0: x, y0: y, x1: x + w, y1: y + h };
-}
-
 // ---------- objek hero: cangkir kopi ----------
 // steamPhase: 0..1 — uap bergelombang (digeser per frame shot).
 export function drawCoffeeCup(g, b, steamPhase, p) {
@@ -505,4 +459,105 @@ export function drawQuoteCard(g, x, y, w, text, p) {
     g.fillRect(x + 10, y + 12, 3, ph - 24);
   }
   return { name: 'quote-card', x0: x, y0: y, x1: x + w, y1: y + ph, height: ph };
+}
+
+// ---------- grid blueprint (Alt 2) ----------
+// Garis putus-putus samar di dalam panel — nuansa blueprint. Dipakai
+// layout.js untuk shot Alt 2 (bukan komponen Alt 1).
+export function drawBlueprintGrid(g, b) {
+  const { x, y, w, h } = b;
+  g.save();
+  g.globalAlpha = 0.5;
+  for (let gx = x + 28; gx < x + w - 4; gx += 28) dashed(g, gx, y + 6, gx, y + h - 6, PALETTE.blueGrey, 1);
+  for (let gy = y + 28; gy < y + h - 4; gy += 28) dashed(g, x + 6, gy, x + w - 6, gy, PALETTE.blueGrey, 1);
+  g.restore();
+  return { name: 'blueprint-grid', x0: x, y0: y, x1: x + w, y1: y + h };
+}
+
+// ---------- eksperimen: telur mengapung di air garam (sains B) ----------
+// data: { left: [label, hasil], right: [label, hasil] } — hasil KUALITATIF
+// saja (TENGGELAM / MENGAPUNG), tanpa angka. Kiri: gelas berisi air garam
+// + telur mengapung; kanan: 2 baris data perbandingan.
+export function drawExperiment(g, b, data, p) {
+  const { x, y, w, h } = b;
+  const gx = x + 10, gw = w * 0.52, gy = y + 26, gh = h - 52;
+  // Gelas (kaca): panel kertas + garis air.
+  if (p > 0.1) {
+    rr(g, gx, gy, gw, gh, 8);
+    g.fillStyle = PALETTE.paper; g.fill();
+    g.strokeStyle = PALETTE.charcoal; g.lineWidth = 2; g.stroke();
+    // Air garam (biru-abu, 70% tinggi gelas).
+    const wl = gy + gh * 0.30;
+    g.save();
+    g.beginPath(); g.rect(gx + 3, wl, gw - 6, gy + gh - wl - 3); g.clip();
+    g.fillStyle = PALETTE.blueGrey; g.globalAlpha = 0.55;
+    g.fillRect(gx, wl, gw, gh);
+    g.restore();
+    g.strokeStyle = PALETTE.blueGrey; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(gx + 3, wl); g.lineTo(gx + gw - 3, wl); g.stroke();
+    // Garam di dasar (titik-titik terracotta).
+    g.fillStyle = PALETTE.terracotta;
+    for (let i = 0; i < 7; i++) {
+      g.beginPath(); g.arc(gx + 12 + i * ((gw - 24) / 6), gy + gh - 8 - (i % 2) * 4, 2.5, 0, Math.PI * 2); g.fill();
+    }
+    // Telur mengapung di permukaan air.
+    if (p > 0.4) {
+      const ex = gx + gw / 2, ey = wl - 2;
+      g.fillStyle = PALETTE.paper;
+      g.beginPath(); g.ellipse(ex, ey, 22, 28, 0, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = PALETTE.charcoal; g.lineWidth = 2; g.stroke();
+    }
+    drawLabel(g, 'AIR GARAM', gx + 8, gy + gh + 18);
+    drawLabel(g, 'TELUR', gx + gw - 52, gy + 16);
+  }
+  // Panel data kanan: 2 baris perbandingan kualitatif.
+  const dx = x + gw + 26, dw = w - gw - 36;
+  const rows = [data.left, data.right];
+  rows.forEach((row, i) => {
+    const ry = y + 34 + i * 78;
+    if (p < 0.5 + i * 0.25) return;
+    panel(g, dx, ry, dw, 62, 5);
+    g.fillStyle = i === 0 ? PALETTE.blueGrey : PALETTE.terracotta;
+    g.beginPath(); g.arc(dx + 16, ry + 20, 6, 0, Math.PI * 2); g.fill();
+    setFont(g, TYPE.label, 13);
+    g.fillText(row[0], dx + 30, ry + 24);
+    setFont(g, { ...TYPE.label, color: i === 0 ? 'blueGrey' : 'terracottaDark' }, 14);
+    g.fillText(row[1], dx + 30, ry + 46);
+  });
+  drawLabel(g, 'HASIL', dx, y + 18);
+  return { name: 'diagram-experiment', x0: x, y0: y, x1: x + w, y1: y + h };
+}
+
+// ---------- metafora tunggal: simpul pikiran (psikologi B) ----------
+// Satu metafora besar di tengah: 3 lengkung bersilangan (simpul) + tanda
+// tanya di tengah + label penjelas. Tanpa karakter berhadapan (§3.3 B).
+export function drawMetaphorKnot(g, b, p) {
+  const { x, y, w, h } = b;
+  const cx = x + w / 2, cy = y + h / 2 - 8;
+  const R = Math.min(w, h) * 0.30;
+  const loops = [
+    { rot: 0, c: PALETTE.sage },
+    { rot: Math.PI / 3, c: PALETTE.terracotta },
+    { rot: -Math.PI / 3, c: PALETTE.blueGrey },
+  ];
+  loops.forEach((lp, i) => {
+    if (p < 0.15 + i * 0.22) return;
+    g.save();
+    g.translate(cx, cy); g.rotate(lp.rot);
+    g.strokeStyle = lp.c; g.lineWidth = 5; g.lineCap = 'round';
+    g.beginPath(); g.ellipse(0, 0, R, R * 0.55, 0, 0, Math.PI * 2); g.stroke();
+    g.restore();
+  });
+  // Lingkaran tengah + tanda tanya.
+  if (p > 0.75) {
+    g.fillStyle = PALETTE.paper;
+    g.beginPath(); g.arc(cx, cy, 26, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = PALETTE.charcoal; g.lineWidth = 2; g.stroke();
+    setFont(g, { ...TYPE.title, size: 30 }, 30);
+    g.fillStyle = PALETTE.charcoal; g.textAlign = 'center';
+    g.fillText('?', cx, cy + 10);
+    g.textAlign = 'left';
+    drawLabel(g, 'PIKIRAN KUSUT', cx - 52, y + h - 14);
+  }
+  return { name: 'diagram-metaphor-knot', x0: x, y0: y, x1: x + w, y1: y + h };
 }

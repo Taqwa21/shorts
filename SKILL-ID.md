@@ -348,14 +348,17 @@ adalah uji end-to-end dengan audio dan frame sungguhan (Fase 0).
 
 ## Yang belum ada / batasan (jujur)
 
-- **Maskot Benih — desain Tahap 2 selesai 27 Nov 2026, MENUNGGU review
-  Ageel** (nama kerja "Benih" belum final; character sheet dari engine
-  di `character-sheet-benih.png` — salinan kerja, bukan di repo).
-  Implementasi di `engine/cast.js` + cameo di 2 shot story uji
-  (pesawat: menunjuk airfoil saat momen aha; sehari-hari: mengintip
-  dari balik tepi panel). Shot psikologi memakai 2 karakter cast.js
-  (Penanya vs Ilmuwan) + balon pikiran timbangan. Zona cameo
-  didefinisikan di `engine/palette.js` (`MASCOT_CAMEO`).
+- **Maskot Benih — desain Tahap 2 selesai 27 Nov 2026, revisi Tahap 3
+  (profil samping benar, ekspresi berpikir diperjelas, badan manusia
+  dirampingkan) — MENUNGGU review Ageel** (nama kerja "Benih" belum
+  final; character sheet dari engine di `character-sheet-benih.png` —
+  salinan kerja, bukan di repo). Implementasi di `engine/cast.js` +
+  cameo di 2 shot story uji (pesawat: menunjuk airfoil saat momen aha;
+  sehari-hari: mengintip dari balik tepi panel). Shot psikologi memakai
+  2 karakter cast.js (Penanya vs Ilmuwan) + balon pikiran timbangan.
+  Zona cameo didefinisikan di `engine/palette.js` (`MASCOT_CAMEO`).
+  Warna identitas Benih/karakter dibekukan dari `PALETTE` Alt 1
+  (`ALT1`) — tidak ikut berubah bila tema shot Alt 2/Alt 3 aktif.
 - **Tahap 0 selesai 27 Nov 2026:** palet terpusat (`engine/palette.js`),
   set editorial minimal (`engine/editorial-set.js`), dan `motion.js`
   sudah disambungkan ke `story.js`.
@@ -369,10 +372,26 @@ adalah uji end-to-end dengan audio dan frame sungguhan (Fase 0).
   Tahap 1 oleh Ageel BELUM dilakukan (terkena limit upload) — risiko
   yang dibawa ke Tahap 2.
 - **Tahap 2 selesai 27 Nov 2026:** sistem karakter + maskot Benih
-  (`engine/cast.js`, lihat "Dunia dan karakter"). Yang masih belum ada:
-  dunia generik per topik (cutaway mesin, data-viz lanjut — Tahap 3).
-  Dunia 3D Romawi contoh + painter kayu/batu/marmer tetap ada sebagai
-  arsip/harness regresi sampai Tahap 4.
+  (`engine/cast.js`, lihat "Dunia dan karakter"). CATATAN: review
+  visual Tahap 2 oleh Ageel BELUM dilakukan (terkena limit upload) —
+  risiko yang dibawa ke Tahap 3; revisi catatan review Tahap 2
+  (profil Benih, label MENGINTIP, ekspresi Ilmuwan, proporsi badan)
+  dikerjakan sebagai pembuka Tahap 3.
+- **Tahap 3 selesai 27 Nov 2026:** (1) revisi Tahap 2 di atas;
+  (2) PEMISAHAN ROMAWI — dunia Romawi + `roman.js` pindah ke
+  `example/soldier/` (harness regresi test-only); `main.js` jalur
+  editorial TIDAK lagi membangun dunia Romawi (dynamic import
+  `roman-world.js` hanya bila WORLD === 'soldier'); `tools/setup.sh`
+  kini merakit `web/toon.js` dari `toonbase.js` saja dan story default
+  adalah `example/editorial-test/story.js`; (3) variasi tema
+  `engine/themes.js` (Alt 2 Papan Biru Malam + Alt 3 Modul Geometris,
+  plug-in lewat proxy `P` — `palette.js` Alt 1 TIDAK diubah);
+  (4) sistem komposisi `engine/layout.js` (`composeShot` + registry
+  `PRESETS` 2 komposisi per kategori + `rotationCheck`) — story uji
+  kini 10 shot / 300 frame (6 dasar + wifi Alt 2 + uang jajan Alt 3 +
+  telur sains-B + simpul psikologi-B). Aturan pakai tema + rotasi di
+  `templates/PLAN.md`. Yang masih belum ada: video pertama end-to-end
+  dengan VO sungguhan (Tahap 4, setelah review Tahap 3).
 - **Integrasi `finish.sh` + stem SUDAH beres di Fase 1** (oleh agen
   paralel): `finish.sh` mendahulukan `mix.wav` hasil `mix.py` dan
   membakar subtitle SRT bila ada; `example/soldier/audio.py` sekarang
@@ -400,25 +419,57 @@ adalah uji end-to-end dengan audio dan frame sungguhan (Fase 0).
 - `engine/type.js` — tipografi Kertas Editorial (Tahap 1): skala 6 level
   (judul Lora 54, kicker, kalimat kunci, label, body, footer), auto-fit,
   header/judul/kunci/langkah/kutipan/footer, zona aman + `validateLayout`
-  (cek tabrakan + zona subtitle kosong + zona cameo maskot).
+  (cek tabrakan + zona subtitle kosong + zona cameo maskot). Tahap 3:
+  warna `TYPE` memakai nama peran (bukan hex) supaya mengikuti tema
+  aktif lewat proxy `P` di `themes.js`; `drawTitle` memakai
+  `titleSpec` tema (Alt 2: SANS caps; Alt 3: SANS).
 - `engine/diagram.js` — diagram fleksibel (Tahap 1): airfoil, grafik
   batang (cap "ilustrasi, bukan data nyata" bila tanpa data), timeline
-  vertikal, flow node-panah, alur uang, peta abstrak, karakter minimal
-  (placeholder — karakter produksi di Tahap 2), cangkir kopi, rumah +
-  router, panel langkah 01/02/03, kartu kutipan. Semua menerima
-  data + bounds + progress draw-on.
+  vertikal, flow node-panah, alur uang, peta abstrak, cangkir kopi,
+  rumah + router, panel langkah 01/02/03, kartu kutipan. Semua menerima
+  data + bounds + progress draw-on. Tahap 3: `drawCharacterMinimal`
+  (placeholder Tahap 1) DIHAPUS — digantikan cast.js; komponen baru:
+  `drawBlueprintGrid`, `drawExperiment`, `drawMetaphorKnot`.
+- `engine/themes.js` — tema variasi (Tahap 3, BARU): Alt 2 Papan Biru
+  Malam + Alt 3 Modul Geometris sebagai plug-in di atas palet Alt 1.
+  `P` = proxy yang membaca warna tema aktif saat dipakai; `THEMES`
+  berisi warna + set latar + cahaya/grade + `titleSpec` per tema.
+  `palette.js` Alt 1 TIDAK diubah.
+- `engine/layout.js` — sistem komposisi (Tahap 3, BARU): `composeShot`
+  (kartu tema + header + judul + kunci + preset + footer +
+  `validateLayout` otomatis) + `stackBlocks` (blok generik) +
+  `drawColorBlock`/`monoLabel`/`drawDataRow` + registry `PRESETS`
+  (2 komposisi per kategori, matriks §3.3) + `rotationCheck`.
+- `engine/editorial-set.js` — set editorial (Tahap 0, direvisi Tahap 3):
+  `buildThemeSets(scene)` membangun 1 set per tema + `showThemeSet`
+  mengaktifkan 1 set per shot; `buildEditorialSet` dipertahankan
+  sebagai alias Alt 1.
+- `engine/main.js` — pipeline render 4-pass (Tahap 3: dunia Romawi
+  dipindah ke `example/soldier/roman-world.js`, dimuat dinamis hanya
+  bila WORLD === 'soldier'; jalur editorial memakai `buildThemeSets` +
+  `showThemeSet` per shot; `applyLight` menjaga `waterU` bila ada).
+- `example/soldier/roman.js` + `example/soldier/roman-world.js` —
+  HARNESS-ONLY (Tahap 3): painter + dunia Romawi dipindah dari
+  `engine/` ke sini. TIDAK diimpor jalur produksi; hanya driver uji
+  soldier yang merakitnya ke `web/`.
+- `example/editorial-test/story.js` — story uji 10 shot / 300 frame
+  (Tahap 3, menggantikan 6 shot / 180 frame Tahap 1-2): 6 komposisi
+  dasar (pesawat, teknologi, sejarah, ekonomi, psikologi, sehari-hari)
+  + wifi (teknologi Alt 2) + uang jajan (ekonomi Alt 3) + telur
+  (sains varian B) + simpul (psikologi varian B). Story TIPIS — semua
+  komposisi tinggal di `engine/layout.js`; `camAt`/`actorsAt`
+  VERBATIM dari Tahap 2 supaya regresi bit-identik terjaga.
 - `engine/fonts.js` + `engine/fonts/` — font produksi (Tahap 1): Lora +
   Source Sans 3 (SIL OFL 1.1, subset latin, total 65 KB) sebagai bundle
   JS base64 + `registerProductionFonts()` (FontFace API); `.woff2`
   kanonis + teks OFL + `FONTS.md` di `engine/fonts/`. Fallback DejaVu.
-- `example/editorial-test/story.js` — story uji 6 komposisi produksi
-  (Tahap 1, menggantikan 2 shot Tahap 0): pesawat, teknologi, sejarah,
-  ekonomi, psikologi, sehari-hari — 180 frame, draw-on per shot.
 - `engine/motion.js` — helper motion (Tahap 0: sudah disambungkan ke
   `story.js`; jangan mendefinisikan ulang helper di `story.js`).
 - `tools/setup.sh` — setup proyek (Fase 1: copy `finish.sh`/`mix.py`/
   `subtitles.py`, vendor ke cache + proyek, error strip tidak
-  disembunyikan, cek prasyarat).
+  disembunyikan, cek prasyarat. Tahap 3: story default kini
+  `example/editorial-test/story.js`; `web/toon.js` = `toonbase.js`
+  saja — roman.js TIDAK ikut ke proyek baru).
 - `tools/timing.py` — timing VO (`--lang id` default, model multilingual,
   suku kata Indonesia).
 - `tools/subtitles.py` — SRT dari `words.json`/`phrases.json`.

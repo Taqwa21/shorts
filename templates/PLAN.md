@@ -117,3 +117,62 @@ mengulang Tahap 3 (timing) dan Tahap 4 (storyboard).
 >   TIDAK BOLEH menulis tahun; jangan memasukkan angka palsu.
 > - [ ] Maks. 3 warna aksen per shot, 1 aksen dominan; teks hanya
 >   charcoal di atas cream/paper.
+
+## Aturan tema Alt 2 / Alt 3 + rotasi komposisi (Tahap 3)
+
+> Alt 1 "Kertas Editorial" adalah identitas utama — bila ragu, kembali
+> ke Alt 1. Alt 2 dan Alt 3 hanya VARIASI, bukan identitas baru.
+> Implementasi: `engine/themes.js` (plug-in lewat proxy `P`);
+> komposisi: `engine/layout.js` (`composeShot` + registry `PRESETS`).
+
+### Kapan Alt 2 / Alt 3 boleh dipakai
+
+| Tema | Cocok untuk | Batas |
+|---|---|---|
+| Alt 2 "Papan Biru Malam" | Teknologi / sains — "momen data": panel data, skema sistem, perbandingan kualitatif | Maks. **1 dari 3 video** berurutan; dalam 1 video maks. **1–2 shot** sebagai momen data |
+| Alt 3 "Modul Geometris" | Topik yang memang punya 3 langkah/lapisan/era — blok warna per langkah | Maks. **1 dari 3 video** berurutan; dalam 1 video Alt 3, min. **1 shot** harus memakai komposisi berbeda |
+| Alt 1 "Kertas Editorial" | Semua topik (default) | Tanpa batas — "rumah" channel |
+
+- Ketiganya satu keluarga: tipografi + outline + hierarki + zona aman
+  yang sama; warna kalem, tidak cerah/neon; 2D flat; TIDAK 3D /
+  fotorealistik / gaya Romawi.
+- Struktur 3-kartu Alt 3 DILARANG sebagai template default — hanya bila
+  materi memang punya 3 langkah/lapisan/era. 2 atau 4 langkah harus
+  beradaptasi (2 blok besar / 4 blok kecil), jangan potong/tambah
+  langkah demi template.
+- Angka di tema Alt 2/Alt 3 mengikuti aturan yang sama: HANYA angka
+  terverifikasi. Contoh "9,8 kN / 250 km/jam" di mockup lama BELUM
+  terverifikasi — JANGAN dipakai mentah. Sinyal wifi hanya
+  KUAT/SEDANG (kualitatif), bukan dBm.
+
+### Rotasi komposisi (anti-template, §3.4)
+
+- [ ] Tidak ada 2 video berurutan dengan komposisi yang sama
+  (kategori + varian A/B + tema) — dicek `rotationCheck(prev, next)`
+  di `engine/layout.js`.
+- [ ] Tidak ada 2 video berurutan dengan variasi yang sama
+  (Alt 2 lalu Alt 2, atau Alt 3 lalu Alt 3).
+- [ ] Tidak ada 2 shot berurutan dalam 1 video dengan layout identik.
+- [ ] Alt 1 adalah "rumah" — bila ragu, kembali ke Alt 1.
+
+### Matriks komposisi (2 per kategori — `PRESETS` di layout.js)
+
+| Kategori | Varian A | Varian B |
+|---|---|---|
+| Sains | Diagram aliran penuh (`sains-a`) | Eksperimen + panel data (`sains-b`) |
+| Teknologi | Skema kotak-panah (`teknologi-a`) | Potongan sistem / cutaway (`teknologi-b`) |
+| Sejarah | Timeline vertikal + peta (`sejarah-a`) | Rekonstruksi + strip timeline (`sejarah-b`) |
+| Ekonomi | Grafik batang + alur uang (`ekonomi-a`) | Alur uang besar (`ekonomi-b`) |
+| Psikologi | Dua karakter + balon pikiran (`psikologi-a`) | Metafora tunggal (`psikologi-b`) |
+| Sehari-hari | Objek familiar besar (`sehari-a`) | Adegan berurutan (`sehari-b`) |
+| Tema | Momen data blueprint (`teknologi-alt2`) | Modul geometris 3 blok (`ekonomi-alt3`) |
+
+### Checklist pra-produksi (isi per video)
+
+- [ ] Topik + kategori: ___
+- [ ] Komposisi dipakai (preset + varian): ___
+- [ ] Tema: Alt 1 / Alt 2 / Alt 3 (alasan: ___)
+- [ ] Komposisi + tema video sebelumnya: ___
+- [ ] Jumlah shot berurutan dengan layout sama: ___ (maks. 1)
+- [ ] Semua angka di layar terverifikasi (sumber dicatat): ___
+- [ ] Kemunculan maskot Benih: ___ dari maks. 3 (hanya momen relevan)
