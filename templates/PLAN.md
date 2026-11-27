@@ -1,0 +1,89 @@
+# Template Storyboard (PLAN.md) — Gimana Sih?
+
+> Cara pakai: salin file ini ke `work/PLAN.md` di proyek video. Isi SATU
+> BARIS per shot. Buat PLAN.md DULU, dari hasil `timing.py`
+> (`work/phrases.json`) dan naskah final — SEBELUM menulis `story.js`.
+> Kirim PLAN.md ke Ageel; tunggu persetujuan sebelum menulis kode.
+>
+> Aturan isi:
+> - Frame 0 sudah gambar hook. Biasanya satu shot per frasa; gabung frasa
+>   kecil ke shot berikutnya.
+> - Gambarkan tiap kalimat secara harfiah. Properti yang membawa lelucon.
+> - Variasikan ukuran shot: hook MCU → wide reveal → two-shot → insert
+>   close-up pada objek kunci → reaction close-up → environment move
+>   untuk payoff.
+> - Cahaya untuk ketukan cerita: `day` untuk normal, `golden` untuk
+>   penurunan/drama, `night-blue` untuk penjelasan. Lompatan waktu =
+>   flash putih 6 frame.
+> - Kalimat twist mendapat sting (musik berhenti, pukulan rendah,
+>   push-in dengan roll). Payoff fisik di shot terakhir mendarat tepat
+>   di kata terakhir.
+> - Timecode diisi dari `work/phrases.json` (durasi PASTI dari audio),
+>   bukan dari estimasi naskah. Frame = detik × 30.
+> - Kolom Subtitle diisi dari `subtitles.srt` (satu frasa = satu unit).
+
+## Hubungan PLAN.md → story.js (baca ini sebelum menulis kode)
+
+| Kolom PLAN.md | Jadi apa di `story.js` |
+|---|---|
+| Shot + Frame awal–akhir | Entri `SHOTS`: `{ id, a, b, light }` |
+| Narasi + Timecode | Komentar di atas `SHOTS` + pembagian frasa (dari `phrases.json`) |
+| Visual + Cahaya | `LIGHTS` / `lightFor`, dan dunia di `worldAt(f)` |
+| Gerakan kamera | Kunci kamera di `CAMS` → `camAt(f)` (pos, look, fov, roll) |
+| Gerakan karakter | `actorsAt(f, T)` — pose, ekspresi, `idle`, `blinkAt` |
+| Gerakan objek + efek | `worldAt(f)` (set piece) dan `fxAt(f, T)` (daun, debu, dll.) |
+| Transisi | Flash / cut di `camAt` (`flash`) atau pergantian shot |
+| SFX / Musik | Tabel cue di `audio.py` (frame/30), lalu `mix.py` |
+
+Contoh yang sudah terbukti: `example/soldier/story.js` (592 frame =
+19,7 detik, 8 shot). Perubahan timing setelah storyboard berarti
+mengulang Tahap 3 (timing) dan Tahap 4 (storyboard).
+
+---
+
+## Contoh A — terisi: "The Soldier Who Never Left", shot hook
+
+> Diambil dari `example/soldier/story.js` + `audio.py` (angka frame dan
+> kamera persis dari kode; narasi dari frasa pertama).
+
+| Shot | Frame / Timecode | Narasi | Visual | Gerakan karakter | Gerakan objek | Gerakan kamera | Transisi | Subtitle | SFX / Musik |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 — hook | f0–87 / 0,00–2,90 dtk (frasa 0,00–2,61 dtk) | "A Roman soldier stood guard at a bridge for 30 years," | Prajurit Romawi berdiri di atas jembatan kayu, sungai di bawah, gerbang batu + banner SPQR di belakang. Cahaya `day`. | Hero (legion, stern): berdiri tegak, menatap lurus (look 0 → 0,3 setelah f30). Dua pejalan kaki (civA, civB) melintas untuk skala. | Daun musim gugur mulai berhembus melewati jembatan setelah f60 (tahun-tahun berlalu). | MCU di f0–16 (pos [-19.35, 7.42, 1.55], fov 34) → pull-back halus ke wide di f60–87 (pos [-30.5, 10.8, 12.0], fov 46). Bayangan melebar 8 → 45. | — (shot pertama, tanpa transisi masuk) | "A Roman soldier stood guard at a bridge for 30 years," | Whoosh di f18 (tarikan kamera). Musik march Am–F–G–E @104 BPM mulai dari f0. |
+
+## Contoh B — terisi: "Gimana Sih Pesawat Bisa Terbang?", shot hook
+
+> Diambil dari contoh di `templates/naskah-gimana-sih.md`. Timecode di
+> bawah ini ESTIMASI dari naskah (11 kata ÷ 2,6 + jeda 0,5 dtk) — ganti
+> dengan angka dari `work/phrases.json` setelah VO dianalisis.
+
+| Shot | Frame / Timecode | Narasi | Visual | Gerakan karakter | Gerakan objek | Gerakan kamera | Transisi | Subtitle | SFX / Musik |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 — hook | f0–141 / 0,00–4,70 dtk (estimasi) | "Pesawat seberat ratusan ton bisa terbang, padahal sayapnya tidak pernah mengepak." | Pesawat raksasa melayang di atas awan, sayap terlihat jelas. Kepo di sudut bawah. Cahaya `day`. | Kepo menunjuk ke pesawat, mata membesar, lalu mengangguk pelan. Idle + kedip selama hold. | Pesawat melayang tenang; awan bergerak pelan ke belakang. | MCU Kepo + pesawat di f0–30 → pull-back ke wide di f30–141, pesawat memenuhi sepertiga atas frame. | — (shot pertama) | "Pesawat seberat ratusan ton bisa terbang, padahal sayapnya tidak pernah mengepak." | Whoosh pelan saat pull-back. Musik ringan mulai dari f0. |
+
+---
+
+## Tabel kosong — isi untuk videomu
+
+| Shot | Frame / Timecode | Narasi | Visual | Gerakan karakter | Gerakan objek | Gerakan kamera | Transisi | Subtitle | SFX / Musik |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 — hook | f – / – dtk | | | | | | — | | |
+| 2 — | f – / – dtk | | | | | | | | |
+| 3 — | f – / – dtk | | | | | | | | |
+| 4 — | f – / – dtk | | | | | | | | |
+| 5 — | f – / – dtk | | | | | | | | |
+| 6 — | f – / – dtk | | | | | | | | |
+| 7 — | f – / – dtk | | | | | | | | |
+| 8 — twist / payoff | f – / – dtk | | | | | | | | |
+
+## Checklist sebelum PLAN.md disetujui
+
+- [ ] Tiap frasa di `phrases.json` masuk ke tepat satu shot (tidak ada
+  frasa yang terlewat, tidak ada shot tanpa narasi kecuali payoff visual).
+- [ ] Frame awal shot = frame akhir shot sebelumnya + 1 (tidak ada celah
+  atau tumpang tindih).
+- [ ] Shot terakhir berakhir di frame terakhir audio (`frames30` dari
+  `phrases.json`).
+- [ ] Subtitle tiap shot cocok dengan `subtitles.srt`.
+- [ ] Twist punya sting + push-in; payoff mendarat di kata terakhir.
+- [ ] Tidak ada kamera yang menembus rumah/atap atau tiang yang
+  melintasi wajah (cek di look check nanti).
