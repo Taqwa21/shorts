@@ -87,3 +87,33 @@ mengulang Tahap 3 (timing) dan Tahap 4 (storyboard).
 - [ ] Twist punya sting + push-in; payoff mendarat di kata terakhir.
 - [ ] Tidak ada kamera yang menembus rumah/atap atau tiang yang
   melintasi wajah (cek di look check nanti).
+
+## Checklist komposisi "Kertas Editorial" (Tahap 1)
+
+> Komposisi per topik — JANGAN pakai satu template untuk semua video
+> (matriks PROPOSAL_FINAL.md §3). Pilih SATU baris di bawah sesuai topik,
+> lalu variasikan lagi di dalam baris itu (2 komposisi per topik).
+>
+> | Topik | Komposisi utama |
+> |---|---|
+> | Sains | Diagram tengah besar + 3 langkah bernomor + kutipan kunci |
+> | Teknologi | SPLIT: flow vertikal kiri + ilustrasi kanan |
+> | Sejarah | Timeline vertikal + peta abstrak + kartu fakta kunci |
+> | Ekonomi | Grafik batang besar + alur uang melingkar + chip pemicu |
+> | Psikologi | Karakter + balon pikiran + 3 langkah |
+> | Sehari-hari | Objek hero besar + label bernomor di sekitarnya |
+>
+> Aturan yang mengikat (dicek `validateLayout` di `engine/type.js`):
+> - [ ] Zona subtitle layar 1560–1780 KOSONG di semua frame (tidak ada
+>   teks/diagram/elemen penting; hanya bingkai kartu yang boleh lewat).
+> - [ ] Judul (maks. 3 baris) + kalimat kunci (maks. 2 baris) tidak
+>   menabrak header/footer/diagram.
+> - [ ] Zona cameo maskot (kanan-bawah area konten) dibiarkan kosong di
+>   shot yang memakai maskot — di Tahap 1 belum ada maskot, jadi zona
+>   ini boleh dipakai konten; di Tahap 2, shot bermaskot WAJIB
+>   memesan zona itu (`reserveCameo: true` di `validateLayout`).
+> - [ ] Grafik batang tanpa data terverifikasi WAJIB ber-cap "grafik
+>   ilustrasi, bukan data nyata"; timeline tanpa tahun terverifikasi
+>   TIDAK BOLEH menulis tahun; jangan memasukkan angka palsu.
+> - [ ] Maks. 3 warna aksen per shot, 1 aksen dominan; teks hanya
+>   charcoal di atas cream/paper.

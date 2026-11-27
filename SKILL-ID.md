@@ -347,9 +347,16 @@ adalah uji end-to-end dengan audio dan frame sungguhan (Fase 0).
   `engine/palette.js` (`MASCOT_CAMEO`).
 - **Tahap 0 selesai 27 Nov 2026:** palet terpusat (`engine/palette.js`),
   set editorial minimal (`engine/editorial-set.js`), dan `motion.js`
-  sudah disambungkan ke `story.js`. Yang masih belum ada: tipografi +
-  diagram (`engine/type.js`, `engine/diagram.js` — Tahap 1) dan dunia
-  generik per topik (timeline/peta, cutaway mesin, data-viz — Tahap 1-3).
+  sudah disambungkan ke `story.js`.
+- **Tahap 1 selesai 27 Nov 2026:** tipografi + diagram
+  (`engine/type.js`, `engine/diagram.js`) + font produksi Lora +
+  Source Sans 3 (SIL OFL 1.1, `engine/fonts.js` + `engine/fonts/`).
+  Skala 6 level, auto-fit, zona aman 9:16 (subtitle layar 1560–1780
+  HARUS kosong — dicek `validateLayout` di `type.js`), 6 komposisi
+  produksi di `example/editorial-test/story.js` (pesawat, teknologi,
+  sejarah, ekonomi, psikologi, sehari-hari). Yang masih belum ada:
+  karakter Benih final + sistem karakter (`cast.js` — Tahap 2) dan
+  dunia generik per topik (cutaway mesin, data-viz lanjut — Tahap 2-3).
   Dunia 3D Romawi contoh + painter kayu/batu/marmer tetap ada sebagai
   arsip sampai Tahap 4.
 - **Integrasi `finish.sh` + stem SUDAH beres di Fase 1** (oleh agen
@@ -376,6 +383,23 @@ adalah uji end-to-end dengan audio dan frame sungguhan (Fase 0).
   Satu-satunya sumber warna Alt 1.
 - `engine/editorial-set.js` — set editorial minimal (Tahap 0): lantai/
   dinding datar krim + dot-grid samar + satu bentuk geometris samar.
+- `engine/type.js` — tipografi Kertas Editorial (Tahap 1): skala 6 level
+  (judul Lora 54, kicker, kalimat kunci, label, body, footer), auto-fit,
+  header/judul/kunci/langkah/kutipan/footer, zona aman + `validateLayout`
+  (cek tabrakan + zona subtitle kosong + zona cameo maskot).
+- `engine/diagram.js` — diagram fleksibel (Tahap 1): airfoil, grafik
+  batang (cap "ilustrasi, bukan data nyata" bila tanpa data), timeline
+  vertikal, flow node-panah, alur uang, peta abstrak, karakter minimal
+  (placeholder — karakter produksi di Tahap 2), cangkir kopi, rumah +
+  router, panel langkah 01/02/03, kartu kutipan. Semua menerima
+  data + bounds + progress draw-on.
+- `engine/fonts.js` + `engine/fonts/` — font produksi (Tahap 1): Lora +
+  Source Sans 3 (SIL OFL 1.1, subset latin, total 65 KB) sebagai bundle
+  JS base64 + `registerProductionFonts()` (FontFace API); `.woff2`
+  kanonis + teks OFL + `FONTS.md` di `engine/fonts/`. Fallback DejaVu.
+- `example/editorial-test/story.js` — story uji 6 komposisi produksi
+  (Tahap 1, menggantikan 2 shot Tahap 0): pesawat, teknologi, sejarah,
+  ekonomi, psikologi, sehari-hari — 180 frame, draw-on per shot.
 - `engine/motion.js` — helper motion (Tahap 0: sudah disambungkan ke
   `story.js`; jangan mendefinisikan ulang helper di `story.js`).
 - `tools/setup.sh` — setup proyek (Fase 1: copy `finish.sh`/`mix.py`/
