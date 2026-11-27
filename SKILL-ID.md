@@ -256,10 +256,18 @@ lokal di proyek.
   Bangun dari primitif + tekstur kanvas (`paint.js`); tulis painter baru
   dengan gaya yang sama (flat dengan dark seams). Jangan memakai dunia
   Romawi contoh untuk topik non-Romawi.
-- Karakter digambar di `web/roman.js` → `web/toon.js` (rebuild:
-  `cat web/toonbase.js web/roman.js > web/toon.js`). Setelah desain
-  final Benih disetujui (Tahap 2), karakter Benih menjadi referensi wajib
-  dan menggantikan `OUTFITS` Romawi sebagai sistem karakter utama.
+- Karakter digambar di `engine/cast.js` (Tahap 2, 27 Nov 2026) — sistem
+  karakter ORISINAL kanal, bukan reskin soldier: factory `makeCharacter`
+  (bentuk badan, warna, tunas/aksesori, prop, ukuran), 6 ekspresi +
+  4 pose + 3 view, animasi `idle`/`blinkAt` dari `motion.js`, dan
+  `placeCameo()` di zona `MASCOT_CAMEO`. Maskot Benih (nama kerja —
+  nama final BELUM dikunci Ageel): badan tetes sage `#A8B5A0`, tunas
+  daun `#7A8B74`, perut krem, outline charcoal. Preset: `BENIH`,
+  `PENANYA`, `ILMUWAN`, `PEDAGANG`. Aturan cameo: maks. 3x per video,
+  maks. ~15% tinggi frame, tidak pernah menutupi diagram/judul/subtitle
+  (dicek `validateLayout` + `placeCameo`). `engine/roman.js` + dunia
+  Romawi contoh dipertahankan HANYA sebagai harness regresi pipeline
+  (bukan konten channel); penghapusan penuh dijadwalkan Tahap 4.
 - Gerakan: pakai `web/motion.js` (easing, spline Catmull-Rom,
   `camFromKeys`, `idle`, `blinkAt`, `walk`) — file ini sempat dead code
   di repo lama; di kanal ini ia dipakai, jangan mendefinisikan ulang
@@ -340,11 +348,14 @@ adalah uji end-to-end dengan audio dan frame sungguhan (Fase 0).
 
 ## Yang belum ada / batasan (jujur)
 
-- **Maskot Benih belum final** (nama sementara + desain; character sheet
-  v2 ada di proposal). Sampai Ageel menyetujui satu desain, jangan
-  menetapkan karakter final dan jangan memakai Benih sebagai karakter
-  yang sudah jadi. Itu Tahap 2. Zona cameo-nya sudah didefinisikan di
-  `engine/palette.js` (`MASCOT_CAMEO`).
+- **Maskot Benih — desain Tahap 2 selesai 27 Nov 2026, MENUNGGU review
+  Ageel** (nama kerja "Benih" belum final; character sheet dari engine
+  di `character-sheet-benih.png` — salinan kerja, bukan di repo).
+  Implementasi di `engine/cast.js` + cameo di 2 shot story uji
+  (pesawat: menunjuk airfoil saat momen aha; sehari-hari: mengintip
+  dari balik tepi panel). Shot psikologi memakai 2 karakter cast.js
+  (Penanya vs Ilmuwan) + balon pikiran timbangan. Zona cameo
+  didefinisikan di `engine/palette.js` (`MASCOT_CAMEO`).
 - **Tahap 0 selesai 27 Nov 2026:** palet terpusat (`engine/palette.js`),
   set editorial minimal (`engine/editorial-set.js`), dan `motion.js`
   sudah disambungkan ke `story.js`.
@@ -354,11 +365,14 @@ adalah uji end-to-end dengan audio dan frame sungguhan (Fase 0).
   Skala 6 level, auto-fit, zona aman 9:16 (subtitle layar 1560–1780
   HARUS kosong — dicek `validateLayout` di `type.js`), 6 komposisi
   produksi di `example/editorial-test/story.js` (pesawat, teknologi,
-  sejarah, ekonomi, psikologi, sehari-hari). Yang masih belum ada:
-  karakter Benih final + sistem karakter (`cast.js` — Tahap 2) dan
-  dunia generik per topik (cutaway mesin, data-viz lanjut — Tahap 2-3).
+  sejarah, ekonomi, psikologi, sehari-hari). CATATAN: review visual
+  Tahap 1 oleh Ageel BELUM dilakukan (terkena limit upload) — risiko
+  yang dibawa ke Tahap 2.
+- **Tahap 2 selesai 27 Nov 2026:** sistem karakter + maskot Benih
+  (`engine/cast.js`, lihat "Dunia dan karakter"). Yang masih belum ada:
+  dunia generik per topik (cutaway mesin, data-viz lanjut — Tahap 3).
   Dunia 3D Romawi contoh + painter kayu/batu/marmer tetap ada sebagai
-  arsip sampai Tahap 4.
+  arsip/harness regresi sampai Tahap 4.
 - **Integrasi `finish.sh` + stem SUDAH beres di Fase 1** (oleh agen
   paralel): `finish.sh` mendahulukan `mix.wav` hasil `mix.py` dan
   membakar subtitle SRT bila ada; `example/soldier/audio.py` sekarang
