@@ -1,10 +1,12 @@
-# cartoon-short-kit — dipakai untuk kanal "Gimana Sih?"
+# Gimana Sih? — shorts engine
 
 Audio in, finished vertical cartoon short out. Renderer three.js di
 headless Chromium (tanpa Remotion, tanpa GPU), kartu 2D flat
 "Kertas Editorial" untuk kanal Gimana Sih?, dengan musik/SFX stem.
+Dibangun dari `cartoon-short-kit` (mromidev/claude-animated-shorts, MIT).
 
-- `engine/` renderer: pipeline 4-pass (`main.js`), tekstur (`paint.js`),
+- `engine/` renderer: pipeline 3-pass (`main.js`: warna → normal+depth →
+  ink/grade + DoF), tekstur (`paint.js`),
   dan sistem editorial — palet (`palette.js`), tipografi (`type.js`),
   diagram (`diagram.js`), karakter (`cast.js`), tema Alt 2/3
   (`themes.js`), komposisi (`layout.js`), motion (`shot-motion.js`),
@@ -16,16 +18,53 @@ headless Chromium (tanpa Remotion, tanpa GPU), kartu 2D flat
   HARNESS REGRESI test-only, bukan konten channel. `roman.js` +
   `roman-world.js` tinggal di sini; jalur editorial tidak mengimpornya.
 - `tools/` setup.sh (proyek baru), timing.py (timing VO), render.mjs
-  (frame), sheet.py (contact sheet), finish.sh (encode + QA), mix.py,
+  (frame), render-full.mjs (render penuh + RESUME/checkpoint),
+  render-smoke-pilot.mjs (smoke 12 frame batas shot pilot),
+  align-phrases.py (selaraskan teks naskah ↔ timestamp kata Whisper),
+  qc-frames.py (QC frame: kelengkapan, frame hitam, zona subtitle),
+  sheet.py (contact sheet), finish.sh (encode + QA), mix.py,
   subtitles.py, director.py (Director v1 — intent → pendekatan visual →
   plan.json + story.js), elevenlabs.py (klien ElevenLabs REST, estimasi
   biaya + cache hash VO).
+- `tests/` unit test di repo (`npm test`): cast 40/40, shot-motion 26/26,
+  audio-timing 21/21 — dijalankan dari root repo, tanpa browser.
 - `config/voice.yaml` — voice utama + voice final (Talya) + pengaturan
   TTS; `.env.example` — hanya `ELEVENLABS_API_KEY=` kosong (kunci tidak
   pernah masuk repo; `.gitignore` punya baris `.env`).
 
 Quick start: `bash tools/setup.sh ~/shorts/my-short && cd ~/shorts/my-short && python3 timing.py voice.mp3 script.txt --out work`
 Built on github.com/mromidev/claude-animated-shorts (MIT): toon.ts, look values and readability rules.
+
+## Persyaratan sistem, instalasi & cara menjalankan
+
+**Teknologi:** Node.js ≥ 22.6 (ESM + `module.stripTypeScriptTypes`),
+Playwright 1.65.1 + Chromium headless (SwiftShader, tanpa GPU),
+Three.js r160 (0.160.0 exact), Python 3.12 (+ numpy, Pillow untuk
+`timing.py`/`qc-frames.py`; faster-whisper untuk `timing.py` bila
+pakai Whisper), ffmpeg (encode + loudnorm), git.
+
+**Instalasi (di repo ini):** `npm install` (Playwright + three.js,
+versi terkunci di `package.json`). Chromium: `npx playwright install
+chromium`. `setup.sh` untuk proyek baru BUTUH internet (three.js r160
++ `toon.ts` bila belum ada di cache `$HOME/.cache/gimana-sih/vendor/`).
+
+**Cara menjalankan (alur per video):**
+
+```
+npm test                                # unit test (40/40 + 26/26 + 21/21)
+python3 tools/elevenlabs.py ...         # VO dari naskah (cache hash, batas 1200 karakter)
+python3 tools/timing.py voice.mp3 script.txt --out work        # word timestamps Whisper
+python3 tools/align-phrases.py --naskah naskah.json --words work/timing-whisper/words.json --out work/phrases-final.json
+python3 tools/director.py --brief brief.json --naskah naskah.json --fakta fakta.json --phrases work/phrases-final.json --history example/pilot-pesawat/history.json --out-dir work
+node tools/render-full.mjs work/frames-full            # render penuh (RESUME: jalankan ulang untuk lanjut)
+python3 tools/qc-frames.py work/frames-full --total 2093
+python3 tools/subtitles.py ... && python3 tools/mix.py ... && bash tools/finish.sh
+```
+
+`tools/render.mjs <outdir> <frames>` untuk render sebagian
+(`"0-29"`, `"0,24,29"`); `tools/render-smoke-pilot.mjs <outdir>`
+untuk smoke 12 frame pilot. `ELEVENLABS_API_KEY` hanya lewat env var /
+`.env` lokal (lihat `.env.example`; tidak pernah masuk repo).
 
 ## Gimana Sih?
 
@@ -43,20 +82,20 @@ berhenti bila ada masalah serius atau fakta penting yang tidak dapat
 diverifikasi. (Alur bertahap lama IDE → NASKAH → VO → ... dengan
 persetujuan per tahap sudah DIGANTI keputusan ini.)
 
-### Status (Tahap 4 Fase B — PILOT 1 SELESAI, 27 Nov 2026 — branch `dev`)
+### Status (Fase 0 — Fondasi & konsolidasi, 28 Nov 2026 — branch `dev`)
 
 Tahap 3 **DISETUJUI Ageel 27 Nov 2026** setelah review visual langsung
 (Alt 1/2/3, komposisi, karakter, motion, transisi dipertahankan). Tahap 4
-Fase A selesai (cleanup + docs + determinisme). Konsolidasi git selesai:
-`dev` (HEAD e5e3a1936, PR #1) = branch kerja utama; `main` tetap 7a96ce6d.
-**Jangan merge `dev` ke `main` sebelum Ageel menyetujui laporan final
-Tahap 4 + hasil Fase B.**
+Fase A selesai (cleanup + docs + determinisme). Konsolidasi git: `dev`
+(HEAD e8caea9ac, pilot 27 Nov 2026 17:16 UTC) = branch kerja utama;
+`main` tetap 7a96ce6d. **Jangan merge `dev` ke `main` sebelum Ageel
+menyetujui laporan final Tahap 4 + hasil Fase B.**
 
 | Bagian | Status |
 |---|---|
 | Sistem visual Kertas Editorial (Alt 1 + Alt 2/3, 14 preset komposisi, motion, karakter Benih) | Sudah diimplementasikan + diuji render nyata (41 frame, regresi 0 piksel beda vs Tahap 3) |
 | Audio-driven + voice-agnostic (`audio-timing.js`) | Sudah diimplementasikan + unit 21/21 + bukti tempo-agnostic (dummy slow 2,0 dtk → 60 frame vs fast 1,0 dtk → 30 frame) |
-| Unit test (audio-timing 21/21, shot-motion 26/26, cast 40/40) | Lolos |
+| Unit test (audio-timing 21/21, shot-motion 26/26, cast 40/40) | Lolos — kini **di repo** (`tests/` + `npm test`, Fase 0) |
 | Regresi soldier (harness terpisah, 5 frame) | Lolos, 0 piksel beda vs baseline Fase 0 |
 | Determinisme render | Dalam satu riwayat render: eksak (f330 2× identik). Antar-riwayat: ada variasi rasterisasi kecil — lihat "Keterbatasan yang diketahui" |
 | Whisper multilingual end-to-end + VO nyata | **SELESAI (pilot 1)** — faster-whisper `base` terinstal (venv, 419 MB) + model diunduh (~142 MB); transkripsi VO Eric 69,75 dtk berhasil (`whisper-id`, 157 kata); bug PyAV 19 diperbaiki di `timing.py` |
@@ -65,6 +104,30 @@ Tahap 4 + hasil Fase B.**
 | Subtitle burn-in font produksi | **SELESAI (pilot 1)** — `finish.sh` kini memakai **Source Sans 3** (dipilih setelah uji Lora vs Source Sans 3 vs DejaVu Sans); decode bundle base64 → folder font sementara + `fontsdir`, SHA-256 diverifikasi; bug sed Style (sejak Fase 1) diperbaiki |
 | Render video penuh end-to-end | **SELESAI (pilot 1)** — video pertama lengkap, lihat di bawah |
 | `engine/roman.js` | **DIHAPUS** 27 Nov 2026 (commit 939a74c6 via `delete_file`; duplikat mati, sudah pindah ke `example/soldier/roman.js`) |
+| Skrip kerja pilot di repo (Fase 0) | `tools/align-phrases.py` (teks naskah + timestamp Whisper → frasa; output terverifikasi identik dengan pilot), `tools/qc-frames.py` (QC frame), `tools/render-full.mjs` (render penuh + RESUME/checkpoint), `tools/render-smoke-pilot.mjs` (smoke 12 frame pilot) |
+| Render penuh + RESUME (Fase 0) | Driver baru melewati frame yang sudah ada + checkpoint `progress.json` tiap 25 frame; crash tidak lagi berarti ulang dari awal |
+| `example/pilot-pesawat/history.json` (Fase 0) | Rekam video 1 (director anti-template); dibaca + diperbarui `director.py --history` |
+
+### Yang baru di Fase 0 (28 Nov 2026 — fondasi & konsolidasi)
+
+- **Satu sumber kanonis ditegakkan:** lokal `tahap3/shorts` = remote `dev`
+  HEAD e8caea9ac (terverifikasi blob SHA-1 per file sebelum push);
+  `main` tetap 7a96ce6d, tidak disentuh.
+- **Skrip kerja pilot masuk repo** (lihat tabel di atas) — tidak ada lagi
+  file kerja di luar repo untuk align frasa, QC frame, dan driver render.
+  `build/shorts` (snapshot pilot yang divergen) dan `work/encode/finish.sh`
+  TIDAK dibawa: `finish.sh` repo sudah identik + lebih baru (font Source
+  Sans 3, Style ASS via Python, shim PyAV 19 di `timing.py`).
+- **`tests/` + `npm test`** — test driver ad-hoc (cast/motion/audio-timing)
+  kini di repo; `package.json` punya script `test`.
+- **`tools/setup.sh`** — guard self-copy: proyek tidak boleh sama dengan
+  kit atau di dalam kit (insiden pilot: `cp -r templates/.` abort saat
+  KIT == proyek). Diuji tanpa internet (3 kasus, semua ditolak dengan
+  pesan jelas, exit 1).
+- **README ini** diperbarui sebelum commit pertama Fase 0 (§15.2 master
+  prompt): judul + deskripsi, teknologi, persyaratan sistem, instalasi,
+  cara menjalankan, arsitektur + status terbaru. Koreksi: pipeline
+  `main.js` adalah **3-pass** (bukan 4-pass seperti tertulis sebelumnya).
 
 ### Video pilot 1 — "Kenapa Pesawat Bisa Terbang Padahal Berat Banget?"
 
@@ -160,7 +223,16 @@ menjalankan setup/install di koneksi berkuota.
   (pilot 1, diverifikasi di video final — 27/27 subtitle terdeteksi).
   `.woff2` kanonis TIDAK ada di repo (hanya bundle base64 + file lokal
   `engine/fonts/`) — keputusan Ageel: jangan tambah file biner ke repo
-  untuk sementara. **Koreksi jujur:** bukti burn-in Fase 1/Fase A
+  untuk sementara. Diverifikasi 28 Nov 2026: kedua `.woff2` juga
+  **TIDAK ada di remote `dev`** (hanya bundle base64 yang ter-push).
+- **`engine/paint.js` (open item Fase 0):** tekstur Romawi (`planks`,
+  `beam`, `rotten`, `stone`, `mossy`, `grass`, `dirt`, `plaster`,
+  `roof`, `marble`, `banner`, `helmetInside`) TIDAK dibersihkan di Fase
+  0 — `engine/main.js` hanya memakai `tex` + `radial`, TAPI seluruh
+  tekstur itu masih dipakai harness regresi soldier
+  (`example/soldier/roman-world.js`, via `sync-soldier.sh` yang
+  menyalin `engine/*.js`). Menghapusnya akan merusak harness; butuh
+  pengganti harness dulu (keputusan Fase 1+). **Koreksi jujur:** bukti burn-in Fase 1/Fase A
   sebenarnya memakai fallback libass, bukan style yang dimaksud —
   sed pengganti Style di `finish.sh` rusak sejak Fase 1 (karakter `&`
   dimakan sed) sehingga subtitle tidak ter-render sama sekali pada uji

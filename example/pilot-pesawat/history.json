@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "videos": [
+    {
+      "slug": "pesawat-terbang",
+      "title": "Kenapa Pesawat Bisa Terbang Padahal Berat Banget?",
+      "director": "director-v1.0-rule-based",
+      "opening_preset": "pesawat-hook",
+      "themes": [
+        "alt1",
+        "alt1",
+        "alt1",
+        "alt1",
+        "alt1",
+        "alt1"
+      ],
+      "cameo_total": 3,
+      "shots": [
+        {
+          "shot": 1,
+          "preset": "pesawat-hook",
+          "tier": "C",
+          "theme": "alt1",
+          "motion": {
+            "camera": "dolly",
+            "transition": "cut",
+            "emphasis": "underline"
+          },
+          "approach": [
+            "karakter",
+            "metafora"
+          ],
+          "character": true
+        },
+        {
+          "shot": 2,
+          "preset": "sains-a",
+          "tier": "A",
+          "theme": "alt1",
+          "motion": {
+            "camera": "settle",
+            "transition": "wipe"
+          },
+          "approach": [
+            "diagram"
+          ],
+          "character": false
+        },
+        {
+          "shot": 3,
+          "preset": "sains-a",
+          "tier": "A",
+          "theme": "alt1",
+          "motion": {
+            "camera": "settle",
+            "transition": "cut",
+            "emphasis": "underline"
+          },
+          "approach": [
+            "diagram"
+          ],
+          "character": false
+        },
+        {
+          "shot": 4,
+          "preset": "sains-downwash",
+          "tier": "C",
+          "theme": "alt1",
+          "motion": {
+            "camera": "settle",
+            "transition": "wipe"
+          },
+          "approach": [
+            "diagram"
+          ],
+          "character": false
+        },
+        {
+          "shot": 5,
+          "preset": "sains-speed",
+          "tier": "C",
+          "theme": "alt1",
+          "motion": {
+            "camera": "settle",
+            "transition": "wipe"
+          },
+          "approach": [
+            "grafik"
+          ],
+          "character": false
+        },
+        {
+          "shot": 6,
+          "preset": "sains-closing",
+          "tier": "C",
+          "theme": "alt1",
+          "motion": {
+            "camera": "dolly",
+            "transition": "wipe",
+            "emphasis": "underline"
+          },
+          "approach": [
+            "metafora",
+            "karakter"
+          ],
+          "character": false
+        }
+      ]
+    }
+  ]
+}

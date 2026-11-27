@@ -16,6 +16,7 @@
     "setup": "bash tools/setup.sh",
     "sheet": "python3 tools/sheet.py",
     "subtitles": "python3 tools/subtitles.py",
+    "test": "node tests/test-cast.mjs && node tests/test-motion.mjs && node tests/test-audio-timing.mjs",
     "timing": "python3 tools/timing.py"
   },
   "version": "0.1.0"

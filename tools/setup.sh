@@ -43,6 +43,21 @@ set -euo pipefail
 KIT="$(cd "$(dirname "$0")/.." && pwd)"
 P="${1:?usage: bash tools/setup.sh <project_dir>}"
 
+# Guard self-copy (Fase 0 — insiden pilot): setup TIDAK boleh dijalankan
+# dengan proyek == kit itu sendiri, atau proyek DI DALAM kit. `cp -r
+# "$KIT/templates/." "$P/templates/"` abort bila P == KIT ("cannot copy a
+# directory into itself"), dan copy engine/ ke $P/web akan mengotori kit.
+# Guard ini dicek SEBELUM prasyarat, supaya gagal cepat + jelas.
+KIT_REAL="$(realpath -m "$KIT")"
+P_REAL="$(realpath -m "$P")"
+if [ "$P_REAL" = "$KIT_REAL" ] || [[ "$P_REAL" == "$KIT_REAL/"* ]]; then
+  echo "ERROR: project_dir tidak boleh sama dengan kit, atau di dalam kit." >&2
+  echo "  kit:     $KIT_REAL" >&2
+  echo "  diminta: $P_REAL" >&2
+  echo "  Buat proyek di luar folder kit, misalnya: bash tools/setup.sh ~/shorts/my-short" >&2
+  exit 1
+fi
+
 # ---------- prasyarat ----------
 missing=""
 for cmd in node python3 ffmpeg git; do
