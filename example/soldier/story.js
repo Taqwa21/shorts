@@ -1,4 +1,19 @@
 // Shot plan for "The Soldier Who Never Left" — timed to voice.mp3 (19.72 s, 30 fps).
+// Helper motion diimpor dari motion.js (Tahap 0): clamp/lerp/lerp3/ramp/
+// smooth/blinkAt/q di motion.js terbukti matematis IDENTIK dengan definisi
+// lokal lama (diuji numerik 27 Nov 2026, 0 perbedaan) — perilaku story ini
+// tidak berubah sedikit pun.
+// CATATAN IMPORT: path './motion.js' adalah path RUNTIME — setup.sh
+// menyalin engine/*.js dan story.js berdampingan di web/, jadi di web/
+// story.js dan motion.js satu folder. Di repo, motion.js ada di engine/.
+// camAt TETAP lokal: camFromKeys() di motion.js tidak identik (menambah
+// creep push-in pada fov yang tidak ada di camAt ini; kunci CAMS sudah
+// mengkodekan creep secara manual) — menggantinya akan mengubah frame.
+// M.easeOut/easeIn/back/anticip/spring/spline/idle/walk belum dipakai
+// story ini; tersedia untuk tahap berikutnya.
+import { M, clamp, lerp, lerp3, ramp, blinkAt, q } from './motion.js';
+export const smooth = M.smooth;
+export const WORLD = 'soldier'; // jalur dunia di main.js: 'soldier' (lama) atau 'editorial' (Tahap 0)
 // Phrase times (s): 0.00-2.61 "A Roman soldier stood guard at a bridge for 30 years," | 2.95-4.22 "refusing to leave his post." |
 // 5.01-7.03 "Even when the empire collapsed, he stayed." | 7.50-8.91 "People called him crazy." |
 // 9.29-11.40 "But when workers finally removed his helmet," | 11.79-13.62 "they discovered a message carved inside:" |
@@ -15,12 +30,6 @@ export const SHOTS = [
   { id: 'under', a: 483, b: 591, light: 'day' },
 ];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
-
-const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
-export const smooth = (t) => { t = clamp(t); return t * t * t * (t * (t * 6 - 15) + 10); };
-const lerp = (a, b, t) => a + (b - a) * t;
-const lerp3 = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
-const ramp = (f, a, b) => clamp((f - a) / (b - a));
 
 // ---------- lights ----------
 export const LIGHTS = {
@@ -131,9 +140,7 @@ export const worldAt = (f) => {
 };
 
 // ---------- actors (2D cards) ----------
-const blinkAt = (f, seed) => { const per = 38 + (seed * 17) % 31, ph = (f + seed * 13) % per; return ph < 2 ? 0.5 : ph < 4 ? 1 : 0; };
 const R = (T, who, o, pos, extra = {}) => ({ key: who + JSON.stringify(o), draw: (p) => T.romanFront(p, who, o), x: pos[0], y: pos[1], z: pos[2], ...extra });
-const q = (x, n = 2) => Math.round(x * 10 ** n) / 10 ** n;
 
 export const actorsAt = (f, T) => {
   const S = shotAt(f), out = [];

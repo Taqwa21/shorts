@@ -1,0 +1,33 @@
+# Gimana Sih? / cartoon-short-kit — file yang tidak masuk git.
+# Berlaku untuk repo kit ini DAN disalin setup.sh ke tiap proyek baru.
+# Prinsip: yang masuk git hanya kode, template, dan contoh. Semua yang
+# dihasilkan saat setup/render (download, frame, audio, output) diabaikan.
+
+# Dependensi + hasil download
+node_modules/
+vendor/
+__pycache__/
+
+# Output per proyek (dibuat setup.sh / render / finish)
+/out/
+/frames/
+/work/
+/stills/
+
+# Audio (VO, stem, mix) — besar dan dibuat ulang tiap video
+*.wav
+*.mp3
+
+# Sistem
+.DS_Store
+*.log
+
+# PENGECUALIAN — file contoh yang HARUS tetap masuk git:
+# Pola /stills/*.jpg di atas hanya mengenai folder stills/ di root
+# (stills contact sheet per proyek), BUKAN example/soldier/stills.jpg,
+# karena pola yang mengandung slash terikat pada lokasi .gitignore ini.
+# Baris di bawah ini menegaskan pengecualian itu supaya tidak ada yang
+# "memperbaiki" pola di atas menjadi stills yang menabrak contoh.
+!example/soldier/stills.jpg
+!example/**/*.mp3
+!example/**/*.wav
