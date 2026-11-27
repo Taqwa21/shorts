@@ -1,0 +1,22 @@
+{
+  "description": "Sistem produksi YouTube Shorts edukasi 'Gimana Sih?' — animasi 2D flat design vertikal 9:16, Bahasa Indonesia, subtitle wajib. Dibangun di atas cartoon-audio-short (mromidev/claude-animated-shorts, MIT).",
+  "devDependencies": {
+    "playwright": "1.65.1",
+    "three": "0.160.0"
+  },
+  "engines": {
+    "node": ">=22.6"
+  },
+  "name": "gimana-sih-shorts",
+  "private": true,
+  "scripts": {
+    "finish": "bash tools/finish.sh",
+    "mix": "python3 tools/mix.py",
+    "render": "node tools/render.mjs",
+    "setup": "bash tools/setup.sh",
+    "sheet": "python3 tools/sheet.py",
+    "subtitles": "python3 tools/subtitles.py",
+    "timing": "python3 tools/timing.py"
+  },
+  "version": "0.1.0"
+}

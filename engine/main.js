@@ -1,7 +1,14 @@
 import * as THREE from './lib/three.module.js';
 import * as T from './toon.js';
 import * as P from './paint.js';
-import { SHOTS, TOTAL, shotAt, camAt, dofAt, LIGHTS, lightFor, actorsAt, worldAt, fxAt } from './story.js';
+import { SHOTS, TOTAL, shotAt, camAt, dofAt, LIGHTS, lightFor, actorsAt, worldAt, fxAt, WORLD as STORY_WORLD } from './story.js';
+import { PALETTE, EDITORIAL_GRADE } from './palette.js';
+import { buildEditorialSet } from './editorial-set.js';
+
+// Dunia yang dibangun: 'soldier' (default, perilaku lama) atau 'editorial'
+// (Tahap 0, Kertas Editorial). story.js lama yang tidak mengekspor WORLD
+// tetap dianggap 'soldier' (kompatibel ke belakang).
+const WORLD = STORY_WORLD || 'soldier';
 
 const W = 1080, H = 1920;
 const canvas = document.getElementById('c');
@@ -244,6 +251,23 @@ const helmet = new THREE.Group(); scene.add(helmet); helmet.visible = false;
   crest.rotation.z = Math.PI / 2; crest.rotation.y = Math.PI / 2; crest.scale.set(1, 1, 0.6);
 }
 
+// ---------- Tahap 0: jalur editorial (Kertas Editorial) ----------
+// Jalur 'soldier' TIDAK disentuh: blok ini hanya berjalan bila
+// WORLD === 'editorial'. Dunia Romawi tetap dibangun di atas (dipertahankan
+// sebagai contoh/arsip sampai Tahap 4), tapi disembunyikan — frame uji
+// editorial tidak menampilkan satu pun elemen Romawi. Penghapusan total
+// dunia Romawi ditunda ke Tahap 4 sesuai PROPOSAL_FINAL.md §6.
+// Set editorial statis (tidak ada worldState); ilustrasi tetap 2D flat
+// via kartu (Card) di bawah.
+let editorial = null;
+if (WORLD === 'editorial') {
+  world.visible = false;
+  water.visible = false;
+  for (const c of clouds) c.visible = false;
+  helmet.visible = false;
+  editorial = buildEditorialSet(scene);
+}
+
 // ---------- cards ----------
 const CW = 1200, CH = 2000, CM = 2.25; // canvas px, card height in metres (design 600x1000 -> 2.25 m)
 const cardGeo = new THREE.PlaneGeometry(CM * 0.6, CM); cardGeo.translate(0, CM / 2 - CM * 0.025, 0);
@@ -403,12 +427,13 @@ window.renderFrame = (f) => {
   applyLight(L, f);
   camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.rotateZ(rx(C.roll || 0));
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
-  const W_ = worldAt(f); worldState(W_, f);
+  const W_ = worldAt(f);
+  if (WORLD !== 'editorial') worldState(W_, f); // set editorial statis: tidak ada state dunia Romawi
   placeSun(L, new THREE.Vector3(...(C.shadowAt || C.look)));
   drawActors([...actorsAt(f, T), ...fxAt(f, T)], camera);
-  helmetState(W_.helmet);
+  if (WORLD !== 'editorial') helmetState(W_.helmet);
   sky.position.copy(camera.position);
-  for (const c of clouds) c.quaternion.copy(camera.quaternion);
+  if (WORLD !== 'editorial') for (const c of clouds) c.quaternion.copy(camera.quaternion);
   // pass A: colour
   renderer.setRenderTarget(rtColor); renderer.setClearColor(0x000000, 1); renderer.clear(); renderer.render(scene, camera);
   // pass B: normal + depth
@@ -418,7 +443,9 @@ window.renderFrame = (f) => {
   if (window.DEBUG_ND) { const dm = new THREE.MeshBasicMaterial({ map: rtNd.texture }); const ds = fs(dm); renderer.setRenderTarget(null); renderer.render(ds, fsCam); return true; }
   // ink + grade
   const D = dofAt(f);
-  inkU.px.value = 2.5; inkU.flash.value = window.DEBUG_E ? -1 : (C.flash || 0); inkU.vig.value = L.vig ?? 0.22;
+  // Tahap 0: ink lebih tipis di jalur editorial (1.6), tetap 2.5 di soldier.
+  inkU.px.value = WORLD === 'editorial' ? EDITORIAL_GRADE.px : 2.5;
+  inkU.flash.value = window.DEBUG_E ? -1 : (C.flash || 0); inkU.vig.value = L.vig ?? 0.22;
   renderer.setRenderTarget(rtInk); renderer.render(inkScene, fsCam);
   // lens
   dofU.focus.value = D.focus; dofU.cinf.value = D.cinf; dofU.near.value = D.near ?? 1;

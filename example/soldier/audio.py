@@ -1,16 +1,29 @@
-"""Synthesized music bed + SFX for the soldier short, mixed under voice.mp3."""
-import numpy as np, subprocess, wave
+"""Synthesized music bed + SFX stems for the soldier short.
+
+Alur baru (Fase 1, SKILL.md §4.7): file ini HANYA mensintesis dua stem
+terpisah — music.wav dan sfx.wav — dan TIDAK lagi mencampur voice.
+Pencampuran dilakukan oleh tools/mix.py:
+
+    python3 example/soldier/audio.py   # -> music.wav, sfx.wav (di cwd)
+    python3 tools/mix.py voice.mp3 music.wav sfx.wav  # -> mix.wav
+
+Tidak ada ducking, tidak ada kompresi/tanh di sini maupun di mix.py;
+level akhir diatur mix.py dengan satu gain linear per stem (musik
+-6.02 dB dari voice, SFX <= -6.02 dB dan peak <= 0.7x peak voice).
+
+CATATAN: file ini contoh SPESIFIK cerita soldier ("The Soldier Who
+Never Left", 592 frame @ 30 fps = 19.733 detik). Semua cue musik/SFX
+di-hardcode ke frame/detik cerita itu (BPM 104, progresi Am-F-G-E,
+MUSIC_END = 14.15). Jangan pakai file ini mentah-mentah untuk topik
+lain — tulis audio.py baru per cerita dengan pola yang sama.
+"""
+import numpy as np, wave
 
 SR = 48000
 DUR = 592 / 30
 N = int(DUR * SR)
 rng = np.random.default_rng(7)
 t_all = np.arange(N) / SR
-
-def load_voice():
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", "voice.mp3", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout
-    v = np.frombuffer(raw, np.float32).copy()
-    out = np.zeros(N, np.float32); out[:min(N, len(v))] = v[:N]; return out
 
 def env(n, a=0.005, r=0.2, sus=None):
     t = np.arange(n) / SR
@@ -168,14 +181,20 @@ place(sfx, creak(0.8, 90), F(536), 1.0)
 place(sfx, snap(), F(548), 0.9)                # brace breaks on "rotting"
 place(sfx, splash(1.0), F(580), 0.9)
 
-voice = load_voice()
-# duck the bed under the voice (envelope follower)
-ve = np.abs(voice); k = int(0.05 * SR)
-ve = np.convolve(ve, np.ones(k) / k, "same"); duck = 1 - 0.45 * np.clip(ve / (ve.max() * 0.25), 0, 1)
-mix = voice + music * duck * 1.4 + sfx * 0.5
-mix = np.tanh(mix * 0.95) / np.tanh(0.95)
-fade = int(0.04 * SR); mix[-fade:] *= np.linspace(1, 0, fade)
-pcm = (np.clip(mix, -1, 1) * 32767).astype(np.int16)
-with wave.open("mix_raw.wav", "wb") as w:
-    w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
-print("ok", len(pcm) / SR)
+# Tulis dua stem terpisah (mono 48 kHz 16-bit, durasi DUR).
+# Tidak ada voice di sini, tidak ada ducking, tidak ada tanh/kompresi.
+# Fade out linear 0.04 detik di akhir tiap stem (seperti dulu di mix).
+def write_stem(path, buf):
+    x = np.array(buf, dtype=np.float32)
+    fade = int(0.04 * SR)
+    if fade > 0 and len(x) > 0:
+        x[-fade:] *= np.linspace(1, 0, fade, dtype=np.float32)
+    pcm = (np.clip(x, -1, 1) * 32767).astype(np.int16)
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes(pcm.tobytes())
+    return len(pcm) / SR
+
+write_stem("music.wav", music)
+write_stem("sfx.wav", sfx)
+print("ok", DUR, "music.wav + sfx.wav")
