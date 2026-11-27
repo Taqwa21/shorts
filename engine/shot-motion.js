@@ -20,9 +20,15 @@
 //
 // Kamera (pos/look dalam meter dunia, fov derajat):
 //   dolly  — VERBATIM Tahap 2: z 9.5 -> 9.3, pusat kartu. Default.
-//   push   — zoom halus ke detail: z 9.5 -> 8.8 + look turun ke area
-//            diagram (y 3.278 -> 3.0) + fov 40 -> 38. Untuk shot
+//   push   — zoom halus ke detail: z 9.5 -> 9.2 + look turun ke area
+//            diagram (y 3.278 -> 3.12) + fov 40 -> 39. Untuk shot
 //            cutaway / close-up detail (bukan zoom dramatis).
+//            KALIBRASI Fase 1-E (smoke demo f0119): amplitudo lama
+//            (z 8.8, look 3.0, fov 38) memotong header kartu dan
+//            membelah Benih di tepi kanan pada akhir shot — kartu
+//            mengisi tepat lebar viewport di default, jadi zoom apa
+//            pun memotong tepi. Amplitudo baru menjaga header + cameo
+//            tetap utuh sambil tetap terasa push-in.
 //   pan    — kamera BERGESER LATERAL x -0.3 -> +0.3, look TETAP di tengah
 //            kartu (0, 3.278, 0): kartu tetap terpusat, latar belakang
 //            (dot-grid + lantai set) ber-parallax. REVISI pass 2: pan
@@ -32,6 +38,29 @@
 //            gelap di zona). Pan posisi + look tetap = aman.
 //   settle — hampir diam, creep sangat kecil (z 9.5 -> 9.45). Untuk
 //            shot yang gerakannya sudah ada di dalam kartu (draw-on).
+//   tracking — look MENGIKUTI target S.trackTarget yang bergerak halus:
+//            [x, y] = titik dunia diam (look meluncur halus dari tengah
+//            kartu ke titik itu), atau { from: [x,y], to: [x,y] } = target
+//            yang bergerak (look mengikuti sepanjang shot). Pos hampir
+//            diam (z 9.5 -> 9.4). Untuk mengikuti objek yang bergerak
+//            (mis. pesawat melintas, angka yang membesar).
+//   parallax — geser lateral LEBIH TEGAS dari pan (x -0.5 -> +0.5,
+//            z 9.4) + look TETAP di tengah kartu: kartu tetap terpusat,
+//            latar (dot-grid + lantai set) ber-parallax lebih terasa.
+//            Dipakai hemat — hanya bila latar memang perlu "hidup".
+//   reframe  — DUA FASE: mulai wide (z 9.5, look tengah) lalu reframing
+//            ke detail di tengah shot (z -> 9.2, look y 3.278 -> 3.14,
+//            fov 40 -> 39; fase kedua mulai ~45% shot, smootherstep).
+//            Untuk shot yang mulai sebagai gambaran umum lalu masuk ke
+//            detail tanpa cut.
+//            KALIBRASI Fase 1-E (smoke demo f0404): amplitudo lama
+//            (z 9.0, look 3.0, fov 38) memotong header kartu di akhir
+//            shot — kartu atas (GIMANA SIH? / SAINS • FISIKA) keluar
+//            frame. Amplitudo baru menjaga seluruh kartu tetap terlihat
+//            (margin atas ~70 px) sambil tetap terasa reframing.
+//   dollyWide — dolly dengan amplitudo lebih besar tapi tetap halus:
+//            z 9.5 -> 9.0 (5,3% vs dolly 2,1%). Untuk shot pembuka /
+//            penutup yang butuh gerakan kamera terasa tanpa zoom dramatis.
 // Transisi (diterapkan story.js — main.js TIDAK diubah):
 //   cut   — tidak ada apa-apa (default).
 //   wipe  — REVEAL kiri -> kanan selama 6 frame (clip di composeShot,
@@ -43,22 +72,66 @@
 //           batas reveal (bukan garis gambar).
 //   flash — kilat putih 4 frame via C.flash (uniform ink yang sudah
 //           ada di main.js) — lompatan waktu.
+//   overlap — wipe TANPA layar kosong (transitions.js overlapWipe):
+//           selama 6 frame pertama shot, kartu sebelumnya tetap terlihat
+//           (prevAlpha 1 -> 0) sementara kartu baru ter-reveal masuk
+//           (wipeProgress 0 -> 1). story.js merender dua aktor sekaligus.
+//   morph — morphing objek bersama (transitions.js morph): objek yang
+//           sama di dua shot diinterpolasi posisi/skalanya selama 12
+//           frame (morphProgress 0 -> 1). Untuk sayap shot 2 -> airfoil
+//           shot 3 dan kasus "objek yang sama berubah" lainnya.
+//   expand — scene expansion (transitions.js expand): kartu mulai skala
+//           0.6 di tengah lalu membesar ke 1 selama 12 frame
+//           (expandProgress 0 -> 1, easeOut). Untuk momen "membuka" adegan.
+//   matchcut / character — lihat transitions.js (matchcut, character):
+//           TIDAK lewat transitionOffset karena tidak mengubah offset
+//           gambar shot ini — matchcut mempertahankan objek/framing,
+//           character menggerakkan Benih; story.js memakainya langsung.
 // Emphasis:
 //   underline — garis bawah terracotta tumbuh di bawah kata kunci
 //   judul selama frame a+8..a+20 (lihat type.js drawTitleUnderline).
 //   Hanya 1 kata kunci per shot (§4.4: batas performa — kartu digambar
 //   ulang tiap perubahan key, jadi penekanan yang butuh redraw tiap
 //   frame dibatasi ke garis ini saja).
-import { M, ramp } from './motion.js';
+import { M, ramp, clamp, lerp } from './motion.js';
+import { overlapWipe } from './transitions.js';
+
+// Posisi look kamera tracking pada progres t (0..1, sudah smootherstep
+// oleh cameraFor). S.trackTarget:
+//   [x, y]                    -> titik dunia diam; look meluncur halus
+//                                dari tengah kartu [0, 3.278] ke titik itu.
+//   { from: [x,y], to: [x,y] } -> target bergerak; look mengikuti dari
+//                                from ke to sepanjang shot.
+// Tanpa S.trackTarget -> tengah kartu (sama dengan dolly).
+const trackLook = (S, t) => {
+  const tt = S.trackTarget;
+  if (!tt) return [0, 3.278];
+  if (Array.isArray(tt)) return [lerp(0, tt[0], t), lerp(3.278, tt[1], t)];
+  const fx = tt.from || [0, 3.278];
+  const tx = tt.to || fx;
+  return [lerp(fx[0], tx[0], t), lerp(fx[1], tx[1], t)];
+};
 
 export const CAMERAS = {
   dolly: (S, f, t) => ({ pos: [0, 3.278, 9.5 - 0.2 * t], look: [0, 3.278, 0], fov: 40, roll: 0 }),
-  push: (S, f, t) => ({ pos: [0, 3.278 - 0.28 * t, 9.5 - 0.7 * t], look: [0, 3.278 - 0.28 * t, 0], fov: 40 - 2 * t, roll: 0 }),
+  push: (S, f, t) => ({ pos: [0, 3.278 - 0.16 * t, 9.5 - 0.3 * t], look: [0, 3.278 - 0.16 * t, 0], fov: 40 - 1 * t, roll: 0 }),
   pan: (S, f, t) => ({ pos: [-0.3 + 0.6 * t, 3.278, 9.4], look: [0, 3.278, 0], fov: 40, roll: 0 }),
   settle: (S, f, t) => ({ pos: [0, 3.278, 9.5 - 0.05 * t], look: [0, 3.278, 0], fov: 40, roll: 0 }),
+  tracking: (S, f, t) => {
+    const lk = trackLook(S, t);
+    return { pos: [0, 3.278, 9.5 - 0.1 * t], look: [lk[0], lk[1], 0], fov: 40, roll: 0 };
+  },
+  parallax: (S, f, t) => ({ pos: [-0.5 + 1.0 * t, 3.278, 9.4], look: [0, 3.278, 0], fov: 40, roll: 0 }),
+  reframe: (S, f, t) => {
+    // Dua fase: tahan wide sampai ~45% shot, lalu reframing ke detail.
+    const ph = M.smooth(clamp((t - 0.45) / 0.55));
+    return { pos: [0, 3.278 - 0.14 * ph, 9.5 - 0.3 * ph], look: [0, 3.278 - 0.14 * ph, 0], fov: 40 - 1 * ph, roll: 0 };
+  },
+  dollyWide: (S, f, t) => ({ pos: [0, 3.278, 9.5 - 0.5 * t], look: [0, 3.278, 0], fov: 40, roll: 0 }),
 };
 
-// Kamera per shot. S.motion?.camera: 'dolly' | 'push' | 'pan' | 'settle'.
+// Kamera per shot. S.motion?.camera: 'dolly' | 'push' | 'pan' | 'settle'
+//   | 'tracking' | 'parallax' | 'reframe' | 'dollyWide'.
 // Tanpa S.motion -> dolly (sama persis dengan camAt Tahap 2).
 export function cameraFor(S, f) {
   const name = S.motion?.camera || 'dolly';
@@ -72,6 +145,11 @@ export function cameraFor(S, f) {
 //            (kartu TIDAK digeser — x selalu 0); wipeProgress 0..1
 //            selama 6 frame pertama shot;
 //   flash -> { flash } dipakai sebagai C.flash (uniform ink main.js);
+//   overlap -> { wipeProgress, prevAlpha } (transitions.js overlapWipe):
+//            kartu lama tetap terlihat memudar sementara kartu baru
+//            ter-reveal — TANPA layar kosong. story.js merender dua aktor.
+//   morph -> { morphProgress } 0..1 selama 12 frame pertama shot;
+//   expand -> { expandProgress } 0..1 selama 12 frame pertama shot;
 //   cut   -> {} (tidak ada).
 export function transitionOffset(S, f) {
   const tr = S.motion?.transition || 'cut';
@@ -85,6 +163,16 @@ export function transitionOffset(S, f) {
   if (tr === 'flash') {
     const t = ramp(f, S.a, S.a + 4);
     return { type: 'flash', flash: 1 - t };
+  }
+  if (tr === 'overlap') {
+    const w = overlapWipe(S, f);
+    return { type: 'overlap', wipeProgress: w.curClip, prevAlpha: w.prevAlpha };
+  }
+  if (tr === 'morph') {
+    return { type: 'morph', morphProgress: M.smooth(ramp(f, S.a, S.a + 12)) };
+  }
+  if (tr === 'expand') {
+    return { type: 'expand', expandProgress: M.easeOut(ramp(f, S.a, S.a + 12)) };
   }
   return { type: 'cut' };
 }

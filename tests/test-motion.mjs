@@ -17,8 +17,10 @@ check('dolly awal z=9,5', d0.pos[2] === 9.5, `z=${d0.pos[2]}`);
 check('dolly akhir z=9,3', Math.abs(d1.pos[2] - 9.3) < 1e-9, `z=${d1.pos[2]}`);
 check('dolly look tetap [0,3.278,0]', d0.look[0] === 0 && d0.look[1] === 3.278);
 const p1 = cameraFor(S({ camera: 'push' }), 129);
-check('push lebih dekat dari dolly (z 8,8 < 9,3)', p1.pos[2] === 8.8, `z=${p1.pos[2]}`);
-check('push fov mengecil (38 < 40)', p1.fov === 38, `fov=${p1.fov}`);
+// KALIBRASI Fase 1-E (smoke demo f0119): amplitudo lama (z 8,8 / fov 38)
+// memotong header + membelah Benih di tepi kanan — dikalibrasi ke z 9,2 / fov 39.
+check('push lebih dekat dari dolly (z 9,2 < 9,3)', p1.pos[2] === 9.2, `z=${p1.pos[2]}`);
+check('push fov mengecil (39 < 40)', p1.fov === 39, `fov=${p1.fov}`);
 check('push look turun ke area diagram', p1.look[1] < 3.278, `lookY=${p1.look[1]}`);
 const pan0 = cameraFor(S({ camera: 'pan' }), 100), pan1 = cameraFor(S({ camera: 'pan' }), 129);
 check('pan look TETAP di tengah kartu (tidak memotong judul)',

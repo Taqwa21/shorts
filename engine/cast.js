@@ -14,6 +14,14 @@
 // kulit kepala, rambut) memakai ALT1 supaya maskot/karakter konsisten
 // di semua tema.
 //
+// Fase 1-D — animation controller (audit §4/§5.1, master prompt §3.1):
+// ekspresi baru 'bingung' + 'khawatir'; gerakan via opts drawCharacter:
+// nod / wave / react / talkLevel / squash / swayAmp; controller murni
+// benihAnim(f, opts) -> { bob, tilt, headTilt, blink, mouthOpen,
+// squashX, squashY }. DESAIN VISUAL BENIH TIDAK BERUBAH — BENIH_COLORS,
+// bentuk tetes, daun, mata, pipi semuanya tetap; yang ditambah hanya
+// EKSPRESI & GERAKAN, semua deterministik per frame (tanpa random).
+//
 // Semua fungsi menggambar di ruang desain kartu 600x1000 (sama seperti
 // diagram.js): menerima `g` (CanvasRenderingContext2D yang sudah
 // ditransformasi Card) + bounds + progress, dan mengembalikan box
@@ -51,7 +59,7 @@ export const BENIH_COLORS = {
 // supaya napas karakter terbaca di ruang desain.
 const WORLD_TO_DESIGN = 1000 / 2.25;
 
-export const EXPRESSIONS = ['senang', 'penasaran', 'berpikir', 'terkejut', 'menjelaskan', 'sedih'];
+export const EXPRESSIONS = ['senang', 'penasaran', 'berpikir', 'terkejut', 'menjelaskan', 'sedih', 'bingung', 'khawatir'];
 export const POSES = ['berdiri', 'menunjuk', 'melayang', 'mengintip'];
 export const VIEWS = ['depan', 'samping', 'tiga-perempat'];
 
@@ -202,7 +210,10 @@ function bodyPath(g, cx, topY, w, botY) {
 // face: { cx, cy, eyeDX, eyeR, mouthY, skin } — skin = warna kelopak
 // (badan Benih / kertas untuk kepala manusia).
 // Ekspresi dibedakan lewat MATA + MULUT + ALIS — bukan label.
-function drawFace(g, face, expr, blink, swayDeg) {
+// talkLevel (0..1, opsional): amplitudo VO — bila diberikan, mulut
+// ekspresi 'menjelaskan' membuka-menutup mengikuti nilai ini; bila null,
+// perilaku talk lama (oval penuh) tetap.
+function drawFace(g, face, expr, blink, swayDeg, talkLevel) {
   const { cx, cy, eyeDX, eyeR, mouthY, skin } = face;
   const u = eyeR / 0.15; // satuan wajah (eyeR normal = 0.15u)
   // Profil (eyeDX 0): SATU mata saja — dua entri di posisi yang sama
@@ -212,7 +223,7 @@ function drawFace(g, face, expr, blink, swayDeg) {
     : [{ x: cx - eyeDX, side: -1 }, { x: cx + eyeDX, side: 1 }];
   const open = blink >= 1 ? 0 : 1; // blink 1 = mata tertutup penuh
   for (const e of eyes) {
-    const er = eyeR * (expr === 'terkejut' ? 1.3 : expr === 'penasaran' ? 1.15 : 1);
+    const er = eyeR * (expr === 'terkejut' ? 1.3 : expr === 'penasaran' ? 1.15 : expr === 'khawatir' ? 1.1 : 1);
     if (expr === 'senang') {
       // Mata senang = busur tertutup (∩), tanpa bola mata.
       g.strokeStyle = PALETTE.charcoal; g.lineWidth = 2.2; g.lineCap = 'round';
@@ -235,6 +246,7 @@ function drawFace(g, face, expr, blink, swayDeg) {
     if (expr === 'berpikir') { px = e.x - eyeR * 0.15; py = cy - eyeR * 0.55; }
     if (expr === 'penasaran') { py = cy - eyeR * 0.25; }
     if (expr === 'sedih') { py = cy + eyeR * 0.25; }
+    if (expr === 'bingung') { px = e.x + eyeR * 0.45; } // melirik ke samping
     const pr = eyeR * (expr === 'terkejut' ? 0.42 : 0.48);
     ell(g, px, py, pr, pr, PALETTE.charcoal, null);
     ell(g, px - pr * 0.3, py - pr * 0.35, pr * 0.28, pr * 0.28, '#FFFFFF', null);
@@ -264,6 +276,11 @@ function drawFace(g, face, expr, blink, swayDeg) {
   else if (expr === 'berpikir') { brow(eyes[0], eyeR * 0.75, 2); brow2(eyes[1], eyeR * 0.35, -1); }
   else if (expr === 'terkejut') { brow(eyes[0], eyeR * 0.7, 0); brow2(eyes[1], eyeR * 0.7, 0); }
   else if (expr === 'sedih') { brow(eyes[0], -eyeR * 0.1, -2.5); brow2(eyes[1], -eyeR * 0.1, 2.5); }
+  // Fase 1-D — bingung: alis asimetris (satu terangkat miring, satu turun).
+  else if (expr === 'bingung') { brow(eyes[0], eyeR * 0.5, 2.5); brow2(eyes[1], -eyeR * 0.1, -2.5); }
+  // Fase 1-D — khawatir: alis terangkat di tengah (ujung dalam naik),
+  // kebalikan 'sedih' yang ujung dalamnya turun.
+  else if (expr === 'khawatir') { brow(eyes[0], eyeR * 0.5, 2.5); brow2(eyes[1], eyeR * 0.5, -2.5); }
   else if (expr === 'menjelaskan') { brow(eyes[0], eyeR * 0.25, 0); brow2(eyes[1], eyeR * 0.25, 0); }
   // Mulut — per ekspresi.
   g.strokeStyle = PALETTE.charcoal; g.fillStyle = PALETTE.charcoal;
@@ -283,10 +300,21 @@ function drawFace(g, face, expr, blink, swayDeg) {
   } else if (expr === 'berpikir') {
     g.lineWidth = 2; g.lineCap = 'round';
     g.beginPath(); g.moveTo(cx - eyeR * 0.5, mouthY); g.lineTo(cx + eyeR * 0.5, mouthY); g.stroke();
+  } else if (expr === 'bingung') {
+    // Fase 1-D — mulut kecil miring: ragu, belum memutuskan.
+    // (Beda dari 'berpikir' yang garisnya lurus dan datar.)
+    g.lineWidth = 2; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(cx - eyeR * 0.45, mouthY + 2); g.lineTo(cx + eyeR * 0.45, mouthY - 2); g.stroke();
+  } else if (expr === 'khawatir') {
+    // Fase 1-D — mulut 'o' kecil cemas (lebih kecil dari 'penasaran').
+    ell(g, cx, mouthY, eyeR * 0.3, eyeR * 0.36, PALETTE.charcoal, null);
   } else if (expr === 'menjelaskan') {
-    // Mulut terbuka bicara (oval) + lidah.
-    ell(g, cx, mouthY, eyeR * 0.55, eyeR * 0.7, PALETTE.charcoal, null);
-    ell(g, cx, mouthY + eyeR * 0.3, eyeR * 0.3, eyeR * 0.28, PALETTE.terracotta, null);
+    // Mulut terbuka bicara (oval) + lidah. talkLevel (0..1, dari
+    // amplitudo VO): mulut membuka-menutup mengikuti nilai ini —
+    // 0 = hampir tertutup, 1 = oval penuh seperti perilaku lama.
+    const open = talkLevel == null ? 1 : 0.25 + 0.75 * talkLevel;
+    ell(g, cx, mouthY, eyeR * 0.55, eyeR * 0.7 * open, PALETTE.charcoal, null);
+    ell(g, cx, mouthY + eyeR * 0.3 * open, eyeR * 0.3, eyeR * 0.28 * open, PALETTE.terracotta, null);
   } else if (expr === 'sedih') {
     g.lineWidth = 2; g.lineCap = 'round';
     g.beginPath(); g.arc(cx, mouthY + eyeR * 0.7, eyeR * 0.7, Math.PI * 1.2, Math.PI * 1.8); g.stroke();
@@ -333,10 +361,62 @@ function drawSprout(g, cx, topY, u, swayDeg, droop) {
   ell(g, cx, topY - 1, 0.05 * u, 0.05 * u, PALETTE.terracotta, PALETTE.charcoal, 1);
 }
 
+// ---------- animation controller (Fase 1-D) ----------
+// Anggukan: satu siklus 36 frame (~1,2 dtk @30fps), amplitudo ±0,08 rad.
+// Negatif dulu (kepala menunduk) lalu kembali — dibaca sebagai angguk.
+function nodAngleRad(f, f0 = 0) {
+  const ph = (((f - f0) % 36) + 36) % 36 / 36;
+  return -0.08 * Math.sin(ph * Math.PI * 2);
+}
+// Kurva reaksi (squash & stretch): rt 0..1 selama ~20 frame.
+// 0..0,3 anticipation — mengecil (squash); 0,3..1 melenting pakai
+// M.back (overshoot) lalu kembali ke 0. Nilai: -1 (squash penuh)
+// sampai ~+0,2 (mengembang), 0 = netral.
+function reactStretch(rt) {
+  if (rt <= 0 || rt >= 1) return 0;
+  if (rt < 0.3) return -M.smooth(rt / 0.3);
+  const b = M.back((rt - 0.3) / 0.7) - 1; // -1 -> overshoot +0,1 -> 0
+  return b < 0 ? b : b * 2.5; // perkuat fase mengembang
+}
+// Controller animasi murni Benih — fungsi deterministik dari frame f.
+// opts: { seed, talkLevel (0..1), squash (0..1), react (bool),
+//         reactFrame (f awal reaksi), nod (bool), nodFrame (f awal angguk) }
+// Mengembalikan { bob, tilt, headTilt, blink, mouthOpen, squashX, squashY }:
+// bob/tilt/headTilt dari idle() (headTilt sudah termasuk anggukan, derajat),
+// blink dari blinkAt(), mouthOpen = talkLevel (0 bila tidak bicara),
+// squashX/squashY = faktor skala gabungan squash + react (1 = netral).
+// Tanpa opts baru, nilainya IDENTIK dengan idle/blink lama.
+export function benihAnim(f, opts = {}) {
+  const seed = opts.seed == null ? 1 : opts.seed;
+  const id = idle(f, seed);
+  const nodRad = opts.nod ? nodAngleRad(f, opts.nodFrame || 0) : 0;
+  const talkLevel = opts.talkLevel == null ? null : clamp(opts.talkLevel, 0, 1);
+  const squash = opts.squash == null ? 0 : clamp(opts.squash, 0, 1);
+  const stretch = opts.react
+    ? reactStretch(clamp((f - (opts.reactFrame || 0)) / 20, 0, 1))
+    : 0;
+  return {
+    bob: id.bob,
+    tilt: id.tilt,
+    headTilt: id.headTilt + (nodRad * 180) / Math.PI,
+    blink: blinkAt(f, seed),
+    mouthOpen: talkLevel == null ? 0 : talkLevel,
+    squashX: (1 + 0.18 * squash) * (1 - 0.12 * stretch),
+    squashY: (1 - 0.15 * squash) * (1 + 0.18 * stretch),
+  };
+}
+
 // ---------- gambar karakter ----------
 // opts: { x, y, w, h, pose, expression, view, f, progress, flip,
 //         pointDir ('kanan'|'kiri'), hop (bool), hopFrame (f awal lompat),
-//         hopH (tinggi lompat, desain px) }
+//         hopH (tinggi lompat, desain px),
+//         // Fase 1-D (animation controller) — semua opsional:
+//         nod (bool, +nodFrame f awal angguk), wave (bool, hanya pose
+//         'berdiri': lengan kanan terangkat melambai),
+//         react (bool, +reactFrame f awal reaksi: squash & stretch cepat),
+//         talkLevel (0..1, amplitudo VO; hanya ekspresi 'menjelaskan'),
+//         squash (0..1, squash & stretch umum, titik tumpu di kaki),
+//         swayAmp (derajat goyangan tunas tambahan) }
 // Mengembalikan box desain { name, x0, y0, x1, y1 }.
 // TIDAK PERNAH menggambar di zona subtitle: bila bounds menyentuh zona
 // subtitle, gambar di-clip di atas zona itu + console.warn (jaring pengaman;
@@ -363,13 +443,33 @@ export function drawCharacter(g, spec, o = {}) {
   const botY = y + 2.5 * u;      // bawah badan (kaki di bawahnya)
   const feetY = y + 2.5 * u;
 
-  // --- animasi (deterministik, dari motion.js) ---
-  const id = idle(f, s.seed);
-  const bobY = id.bob * WORLD_TO_DESIGN * (pose === 'melayang' ? 2.5 : 1);
+  // --- animasi (deterministik, dari motion.js + benihAnim) ---
+  // Tanpa opsi baru, benihAnim mengembalikan nilai idle/blink lama yang
+  // identik — perilaku lama tidak berubah.
+  const anim = benihAnim(f, {
+    seed: s.seed,
+    talkLevel: o.talkLevel,
+    squash: o.squash,
+    react: o.react,
+    reactFrame: o.reactFrame,
+    nod: o.nod,
+    nodFrame: o.nodFrame,
+  });
+  const bobY = anim.bob * WORLD_TO_DESIGN * (pose === 'melayang' ? 2.5 : 1);
+  const blink = anim.blink;
   // Miring halus (napas) + miring khas view 3/4 (badan sedikit memutar).
-  const tiltRad = id.tilt * 0.008 + (view === 'tiga-perempat' ? 0.07 : 0);
-  const swayDeg = id.headTilt * 0.5; // goyangan tunas/rambut
-  const blink = blinkAt(f, s.seed);
+  // Nod Benih: badan = kepala, jadi anggukan diputar di transform utama.
+  // (Manusia: nod diputar di kepala saja, di drawHumanBody.)
+  const nodRad = o.nod ? nodAngleRad(f, o.nodFrame || 0) : 0;
+  const tiltRad = anim.tilt * 0.008 + (view === 'tiga-perempat' ? 0.07 : 0) + (isBenih ? nodRad : 0);
+  // Goyangan tunas/rambut: napas + swayAmp + secondary motion dari
+  // squash/react — daun mengikuti gerakan tubuh.
+  let swayDeg = anim.headTilt * 0.5
+    + (o.swayAmp || 0) * Math.sin(f * 0.13 + s.seed * 2)
+    + (anim.squashY - 1) * 30;
+  // Melambai: ayunan tangan kanan (deterministik dari f).
+  const waveSwingX = o.wave ? Math.sin(f * 0.45) * 0.12 * u : 0;
+  const waveSwingY = o.wave ? Math.sin(f * 0.45 + 1.2) * 0.04 * u : 0;
   // Muncul bertahap (draw-on): skala masuk + alpha di kuartal pertama.
   const ap = clamp(progress * 4, 0, 1);
   const appearScale = 0.85 + 0.15 * M.back(ap);
@@ -380,6 +480,8 @@ export function drawCharacter(g, spec, o = {}) {
     const t = clamp(cyc / 12, 0, 1);
     if (t < 1) hopY = -(o.hopH || 10) * (t < 0.5 ? M.smooth(t * 2) : M.smooth((1 - t) * 2));
   }
+  // Secondary motion: daun tertinggal/bergoyang saat melompat.
+  if (hopY !== 0) swayDeg += -hopY * 0.3;
 
   const box = { name, x0: x, y0: y, x1: x + w, y1: y + h };
   // Jaring pengaman zona subtitle (lihat komentar fungsi).
@@ -396,13 +498,26 @@ export function drawCharacter(g, spec, o = {}) {
   g.rotate(tiltRad);
   g.scale(appearScale * (flip ? -1 : 1), appearScale);
   g.translate(-cx, -(topY + botY) / 2);
+  // Squash & stretch (o.squash / o.react): skala di sekitar titik tumpu
+  // bawah (kaki), bukan pusat badan — badan memendek/melebar dari bawah.
+  if (anim.squashX !== 1 || anim.squashY !== 1) {
+    g.translate(cx, feetY);
+    g.scale(anim.squashX, anim.squashY);
+    g.translate(-cx, -feetY);
+  }
   // Pose mengintip: karakter TIDAK digeser — tepi kertas (digambar setelah
   // karakter, di bawah) menutupi badan di bawah dagu, jadi hanya kepala +
   // tunas yang mengintip di atas tepi. Lengan disembunyikan di pose ini
   // (yang terlihat hanya dua tangan mencengkeram tepi).
 
-  if (isBenih) drawBenihBody(g, s, { cx, topY, botY, feetY, w, u, pose, expr, blink, swayDeg, view, pointDir });
-  else drawHumanBody(g, s, { cx, topY, botY, feetY, w, u, pose, expr, blink, swayDeg, view, pointDir });
+  const bodyCtx = {
+    cx, topY, botY, feetY, w, u, pose, expr, blink, swayDeg, view, pointDir,
+    talkLevel: o.talkLevel == null ? null : clamp(o.talkLevel, 0, 1),
+    nodAngle: isBenih ? 0 : nodRad, // Benih: nod sudah di transform utama
+    wave: !!o.wave, waveSwingX, waveSwingY,
+  };
+  if (isBenih) drawBenihBody(g, s, bodyCtx);
+  else drawHumanBody(g, s, bodyCtx);
 
   g.restore(); // transform karakter
   // Tepi kertas pose mengintip (digambar SETELAH karakter, tanpa transform
@@ -455,7 +570,7 @@ function drawBenihBody(g, s, c) {
   if (s.belly) ell(g, cx + (view === 'samping' ? w * 0.08 : 0), botY - 0.55 * u, w * 0.3, 0.38 * u, s.bellyColor, PALETTE.charcoal, 1.5);
   // Tunas (menunduk bila sedih/berpikir). Profil: tunas condong ke depan
   // (arah hadap) dari ujung atas yang juga condong.
-  const droop = expr === 'sedih' ? 38 : expr === 'berpikir' ? 14 : 0;
+  const droop = expr === 'sedih' ? 38 : expr === 'berpikir' ? 14 : expr === 'khawatir' ? 10 : 0;
   if (view === 'samping') drawSprout(g, cx + w * 0.10, topY, u, swayDeg + 14, droop);
   else drawSprout(g, cx, topY, u, swayDeg, droop);
   // Lengan — per pose. Mengintip: lengan disembunyikan (hanya tangan
@@ -474,7 +589,23 @@ function drawBenihBody(g, s, c) {
   } else if (pose === 'mengintip') {
     // Lengan disembunyikan — hanya tangan di tepi (digambar drawCharacter).
   } else if (view === 'samping') {
-    limb(g, cx + bodyW * 0.3, armY, cx + bodyW * 0.3 + armLen * 0.7, armY + armLen * 0.55, s.bodyColor, 5);
+    if (c.wave) {
+      // Melambai (Fase 1-D): satu lengan terangkat + berayun.
+      const wx = cx + bodyW * 0.3 + armLen * 0.7 + c.waveSwingX;
+      const wy = armY - 0.9 * u + c.waveSwingY;
+      limb(g, cx + bodyW * 0.3, armY, wx, wy, s.bodyColor, 5);
+      ell(g, wx, wy, 4.5, 4.5, s.bodyColor, PALETTE.charcoal, 1.5);
+    } else {
+      limb(g, cx + bodyW * 0.3, armY, cx + bodyW * 0.3 + armLen * 0.7, armY + armLen * 0.55, s.bodyColor, 5);
+    }
+  } else if (c.wave) {
+    // Melambai (Fase 1-D): lengan kiri biasa, lengan kanan terangkat
+    // dan berayun mengikuti c.waveSwingX/Y (dari f). Hanya pose berdiri.
+    limb(g, cx - bodyW * 0.44, armY, cx - bodyW * 0.44 - armLen * 0.55, armY + armLen * 0.75, s.bodyColor, 5);
+    const wx = cx + bodyW * 0.44 + c.waveSwingX;
+    const wy = armY - 1.05 * u + c.waveSwingY;
+    limb(g, cx + bodyW * 0.44, armY, wx, wy, s.bodyColor, 5);
+    ell(g, wx, wy, 4.5, 4.5, s.bodyColor, PALETTE.charcoal, 1.5);
   } else {
     limb(g, cx - bodyW * 0.44, armY, cx - bodyW * 0.44 - armLen * 0.55, armY + armLen * 0.75, s.bodyColor, 5);
     limb(g, cx + bodyW * 0.44, armY, cx + bodyW * 0.44 + armLen * 0.55, armY + armLen * 0.75, s.bodyColor, 5);
@@ -489,7 +620,7 @@ function drawBenihBody(g, s, c) {
     drawFace(g, {
       cx: cx + bodyW * 0.20, cy: topY + 0.62 * u,
       eyeDX: 0, eyeR: 0.19 * u, mouthY: topY + 1.05 * u, skin: s.bodyColor,
-    }, expr, blink, swayDeg);
+    }, expr, blink, swayDeg, c.talkLevel);
     // Hidung: tonjolan kecil di tepi depan badan (di-clip supaya garisnya
     // tidak masuk ke dalam badan).
     g.save();
@@ -501,7 +632,7 @@ function drawBenihBody(g, s, c) {
     drawFace(g, {
       cx: cx + shift, cy: topY + 0.62 * u,
       eyeDX: 0.27 * u, eyeR: 0.15 * u, mouthY: topY + 1.02 * u, skin: s.bodyColor,
-    }, expr, blink, swayDeg);
+    }, expr, blink, swayDeg, c.talkLevel);
   }
 }
 
@@ -554,7 +685,23 @@ function drawHumanBody(g, s, c) {
   } else if (pose === 'mengintip') {
     // Lengan disembunyikan — hanya tangan di tepi (digambar drawCharacter).
   } else if (view === 'samping') {
-    limb(g, cx + bodyW * 0.3, armY, cx + bodyW * 0.3 + armLen * 0.6, armY + armLen * 0.55, armColor, 5);
+    if (c.wave) {
+      // Melambai (Fase 1-D): satu lengan terangkat + berayun.
+      const wx = cx + bodyW * 0.3 + armLen * 0.6 + c.waveSwingX;
+      const wy = armY - 0.9 * u + c.waveSwingY;
+      limb(g, cx + bodyW * 0.3, armY, wx, wy, armColor, 5);
+      handAt(wx, wy);
+    } else {
+      limb(g, cx + bodyW * 0.3, armY, cx + bodyW * 0.3 + armLen * 0.6, armY + armLen * 0.55, armColor, 5);
+    }
+  } else if (c.wave && !chinHand) {
+    // Melambai (Fase 1-D): lengan kiri biasa, lengan kanan terangkat
+    // dan berayun. Hanya pose berdiri (bukan saat tangan-di-dagu).
+    limb(g, cx - bodyW * 0.34, armY, cx - bodyW * 0.34 - armLen * 0.5, armY + armLen * 0.75, armColor, 5);
+    const wx = cx + bodyW * 0.34 + armLen * 0.5 + c.waveSwingX;
+    const wy = armY - 1.0 * u + c.waveSwingY;
+    limb(g, cx + bodyW * 0.34, armY, wx, wy, armColor, 5);
+    handAt(wx, wy);
   } else {
     limb(g, cx - bodyW * 0.34, armY, cx - bodyW * 0.34 - armLen * 0.5, armY + armLen * 0.75, armColor, 5);
     if (!chinHand) limb(g, cx + bodyW * 0.34, armY, cx + bodyW * 0.34 + armLen * 0.5, armY + armLen * 0.75, armColor, 5);
@@ -582,6 +729,13 @@ function drawHumanBody(g, s, c) {
   // Kepala + rambut/topi. Kulit kepala = ALT1.paper (identitas, tidak
   // berubah per tema); rambut = ALT1.charcoal (di Alt 2, rambut krim di
   // atas kepala krim akan hilang — jadi rambut tetap gelap).
+  // Angguk (Fase 1-D): kepala saja yang berputar di sekitar pusatnya
+  // (badan Benih = kepala, jadi nod Benih diputar di transform utama
+  // drawCharacter; di sini hanya manusia).
+  g.save();
+  if (c.nodAngle) {
+    g.translate(cx, headCY); g.rotate(c.nodAngle); g.translate(-cx, -headCY);
+  }
   ell(g, cx, headCY, headR, headR, ALT1.paper, PALETTE.charcoal, 2.2);
   if (s.hair === 'pendek') {
     // Profil: rambut menyapu ke belakang (kiri) — bukan topi simetris.
@@ -603,7 +757,7 @@ function drawHumanBody(g, s, c) {
     drawFace(g, {
       cx: cx + headR * 0.18, cy: headCY,
       eyeDX: 0, eyeR: 0.16 * u, mouthY: headCY + 0.38 * u, skin: ALT1.paper,
-    }, expr, blink, swayDeg);
+    }, expr, blink, swayDeg, c.talkLevel);
     // Hidung profil: tonjolan kecil di tepi kanan kepala.
     g.save();
     g.beginPath(); g.rect(cx + headR * 0.7, headCY - 0.3 * u, headR * 0.6, 0.7 * u); g.clip();
@@ -614,7 +768,7 @@ function drawHumanBody(g, s, c) {
     drawFace(g, {
       cx: cx + shift, cy: headCY,
       eyeDX: 0.19 * u, eyeR: 0.13 * u, mouthY: headCY + 0.36 * u, skin: ALT1.paper,
-    }, expr, blink, swayDeg);
+    }, expr, blink, swayDeg, c.talkLevel);
   }
   // Kacamata (di atas wajah).
   if (s.accessory === 'kacamata') {
@@ -626,6 +780,7 @@ function drawHumanBody(g, s, c) {
     g.beginPath(); g.moveTo(cx - gx - gr, gy); g.lineTo(cx - headR * 0.95, gy - 2); g.stroke();
     g.beginPath(); g.moveTo(cx + gx + gr, gy); g.lineTo(cx + headR * 0.95, gy - 2); g.stroke();
   }
+  g.restore(); // putaran kepala (nod)
 }
 
 // ---------- balon pikiran ----------
@@ -678,6 +833,17 @@ export function placeCameo(g, o = {}) {
     hop: !!o.hop,
     hopFrame: o.hopFrame || 0,
     hopH: o.hopH || 10,
+    // Fase 1-E (demo): teruskan opsi animasi Fase 1-D ke drawCharacter.
+    // Semua opsional; bila tidak diisi, nilainya sama dengan default
+    // drawCharacter (perilaku lama tidak berubah).
+    nod: !!o.nod,
+    nodFrame: o.nodFrame || 0,
+    wave: !!o.wave,
+    react: !!o.react,
+    reactFrame: o.reactFrame || 0,
+    talkLevel: o.talkLevel,
+    squash: o.squash,
+    swayAmp: o.swayAmp,
   });
   box.name = o.name || 'cameo-benih';
   return box;
