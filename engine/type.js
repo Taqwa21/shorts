@@ -212,6 +212,7 @@ export function drawTitle(g, lines, x, y, maxW) {
     size -= 1;
     for (let i = 0; i < shown.length; i++) widths[i] = measure(g, shown[i].t, spec, size);
   }
+  let accentBox = null; // geometri kata kunci baris accent pertama (underline)
   shown.forEach((ln, i) => {
     const yy = y + i * spec.lh;
     if (!ln.accent) { setFont(g, spec, size); g.fillText(ln.t, x, yy); return; }
@@ -221,18 +222,44 @@ export function drawTitle(g, lines, x, y, maxW) {
     let cx = x;
     const words = ln.t.split(' ');
     const accentWords = ln.accent.toLowerCase().split(' ');
+    let accX0 = null, accX1 = null;
     words.forEach((w, wi) => {
       const isAccent = accentWords.includes(w.toLowerCase());
       setFont(g, { ...spec, color: isAccent ? PALETTE.terracotta : PALETTE.charcoal }, size);
       g.fillText(w, cx, yy);
+      if (isAccent) {
+        if (accX0 === null) accX0 = cx;
+        accX1 = cx + measure(g, w, spec, size);
+      }
       cx += measure(g, w + ' ', spec, size);
     });
+    // Geometri kata kunci — dipakai drawTitleUnderline (Tahap 3 pass 2).
+    // Hanya baris accent PERTAMA yang dicatat (1 kata kunci per shot, §4.4).
+    if (accX0 !== null && !accentBox) accentBox = { x: accX0, y: yy, w: accX1 - accX0, word: ln.accent };
   });
   const w = Math.max(...widths);
   return {
     size, lines: shown.length, height: shown.length * spec.lh,
     box: { name: 'title', x0: x, y0: y - size, x1: x + w, y1: y + (shown.length - 1) * spec.lh },
+    accent: accentBox,
   };
+}
+
+// Garis bawah kata kunci yang TUMBUH (Tahap 3 pass 2, §5 — penekanan
+// visual maks. 1 kata kunci per shot). progress 0..1 (dari
+// shot-motion.js underlineProgress). Mengembalikan box kecil (untuk
+// debug/tes) atau null bila progress <= 0.05 (belum mulai tumbuh).
+// composeShot TIDAK memasukkan box ini ke `boxes` — garis hidup di
+// dalam area box judul, dan box judul sudah mencakup areanya.
+export function drawTitleUnderline(g, accent, progress) {
+  if (!accent || progress <= 0.05) return null;
+  const w = accent.w * progress;
+  g.save();
+  g.strokeStyle = PALETTE.terracotta;
+  g.lineWidth = 3; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(accent.x, accent.y + 8); g.lineTo(accent.x + w, accent.y + 8); g.stroke();
+  g.restore();
+  return { name: 'title-underline', x0: accent.x, y0: accent.y + 4, x1: accent.x + w, y1: accent.y + 11 };
 }
 // Kalimat kunci (satu-dua baris, sans biasa).
 export function drawKey(g, text, x, y, maxW) {

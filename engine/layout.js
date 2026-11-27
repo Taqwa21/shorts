@@ -34,7 +34,7 @@
 import { P as PALETTE } from './themes.js';
 import { getTheme, setTheme, themeLights, MONO } from './themes.js';
 import {
-  LAYOUT, TYPE, SERIF, SANS, measure, drawHeader, drawTitle, drawKey,
+  LAYOUT, TYPE, SERIF, SANS, measure, drawHeader, drawTitle, drawTitleUnderline, drawKey,
   drawBody, drawFooter, drawLabel, drawChip, panel, validateLayout, CAMEO_DESIGN, CARD,
 } from './type.js';
 import {
@@ -66,11 +66,32 @@ export function composeShot(pen, S) {
   // drawShot Tahap 2). Terima juga konteks mentah langsung (unit test).
   const g = pen.g || pen;
   setTheme(S.theme || 'alt1');
+  // Wipe = REVEAL kiri -> kanan (Tahap 3 pass 2, §5 — REVISI): clip
+  // selama 6 frame pertama shot (S.wipeProgress 0..1 dari
+  // shot-motion.js); kartu TIDAK digeser — geser lama membuat tepi
+  // bawah kartu menyilang zona subtitle + kartu sempat keluar layar.
+  // Batas reveal bukan garis gambar, jadi zona subtitle tetap bersih
+  // dari elemen gelap selama wipe. restore() di akhir fungsi (sebelum
+  // window.__layout) — jangan tambah return awal setelah titik ini.
+  const wp = S.wipeProgress;
+  const wiping = wp != null && wp < 1;
+  if (wiping) { g.save(); g.beginPath(); g.rect(0, -10, 600 * wp, 1020); g.clip(); }
   cardSheet(g);
   const boxes = [];
   boxes.push(drawHeader(g, { category: S.category, episode: S.ep }));
   const titleY = 140 + (3 - S.title.length) * 31;
-  boxes.push(drawTitle(g, S.title, X0, titleY, CW).box);
+  const titleRes = drawTitle(g, S.title, X0, titleY, CW);
+  boxes.push(titleRes.box);
+  // Penekanan visual (Tahap 3 pass 2, §5): garis bawah kata kunci tumbuh
+  // — hanya bila shot meminta emphasis 'underline'. Shot lain tidak
+  // berubah (tidak ada pemanggilan, tidak ada box tambahan).
+  if (S.motion?.emphasis === 'underline' && titleRes.accent) {
+    // Box garis TIDAK masuk `boxes`: garis hidup DI DALAM area box judul
+    // (di bawah baseline baris accent, di atas baris berikut) — box judul
+    // sudah mencakup areanya. Memasukkannya sebagai box sendiri akan
+    // self-flag "tumpang tindih title <-> title-underline" (bug pass 2 awal).
+    drawTitleUnderline(g, titleRes.accent, S.underlineProgress ?? 1);
+  }
   boxes.push(drawKey(g, S.key, X0, 300, CW).box);
   const inner = [];
   const preset = PRESETS[S.preset];
@@ -92,9 +113,13 @@ export function composeShot(pen, S) {
     box: cameoBox,
   } : null;
   const innerCheck = inner.length ? validateLayout(inner) : { ok: true, issues: [] };
+  // Tutup clip wipe (lihat atas fungsi) SEBELUM window.__layout — clip
+  // hanya memengaruhi gambar, bukan data layout.
+  if (wiping) g.restore();
   // Hasil cek layout per frame — dibaca driver uji (bukan bagian gambar).
   window.__layout = {
     shot: S.id, preset: S.preset, theme: S.theme || 'alt1',
+    motion: S.motion || null, audio: S.audio ? { totalFrames: S.audio.totalFrames, beats: S.audio.beats.length } : null,
     boxes, issues: check.issues, cameo: cameoCheck, inner: innerCheck,
   };
   if (check.issues.length) console.warn('[layout] ' + S.id + ': ' + check.issues.join(' | '));
@@ -578,9 +603,20 @@ function contentEkonomiB(g, S, inner) {
 }
 // Sehari-hari B — adegan berurutan: 3 panel kecil horizontal bernomor
 // (bukan 3 kartu warna Alt 3 — §3.3 catatan).
+// Tahap 3 pass 2: jumlah langkah BISA bervariasi (S.steps override —
+// default 3 seperti Tahap 3 pass 1; shot uji memakai 4 langkah untuk
+// membuktikan sistem menangani jumlah elemen berbeda). S.stepsY
+// menggeser panel langkah (default 688); 4 langkah = 144 px, jadi
+// stepsY 680 berakhir di 824 — masih di atas zona subtitle (833).
 function contentSehariB(g, S, inner) {
   const boxes = [];
   const p = S.progress;
+  const steps = S.steps || [
+    { num: '01', text: 'Kafein diserap tubuh' },
+    { num: '02', text: 'Reseptor kantuk tertutup' },
+    { num: '03', text: 'Fokus kembali terasa' },
+  ];
+  const stepsY = S.stepsY || 688;
   const pw = (CW - 24) / 3;
   const scenes = [
     { num: '1', label: 'PAGI', text: 'Bangun, masih ngantuk.' },
@@ -596,11 +632,7 @@ function contentSehariB(g, S, inner) {
     drawBody(g, sc.text, x + 12, 620, pw - 24, 2);
   });
   boxes.push({ name: 'panels-adegan', x0: X0, y0: 372, x1: X1, y1: 672 });
-  boxes.push(drawSteps(g, X0, 688, CW, [
-    { num: '01', text: 'Kafein diserap tubuh' },
-    { num: '02', text: 'Reseptor kantuk tertutup' },
-    { num: '03', text: 'Fokus kembali terasa' },
-  ], p));
+  boxes.push(drawSteps(g, X0, stepsY, CW, steps, p));
   return { boxes, inner };
 }
 

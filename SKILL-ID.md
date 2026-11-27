@@ -392,6 +392,36 @@ adalah uji end-to-end dengan audio dan frame sungguhan (Fase 0).
   telur sains-B + simpul psikologi-B). Aturan pakai tema + rotasi di
   `templates/PLAN.md`. Yang masih belum ada: video pertama end-to-end
   dengan VO sungguhan (Tahap 4, setelah review Tahap 3).
+- **Tahap 3 pass 2 selesai 27 Nov 2026 (§5–§10):** (1) MOTION sebagai
+  kemampuan sistem — `engine/shot-motion.js` (BARU): 4 kamera
+  (dolly/push/pan/settle), 3 transisi (cut/wipe/flash), underline
+  tumbuh 1 kata kunci per shot; story uji kini 14 shot / 450 frame
+  (shot 11 cutaway push+wipe, 12 rekonstruksi pan+flash+underline,
+  13 audio-driven 60 frame, 14 sehari-b 4 langkah). REVISI selama
+  pass 2: pan lama (look.x ±0,5) memotong judul + menyilang zona
+  subtitle — diganti geser lateral kamera (look tetap di tengah
+  kartu); wipe lama (geser kartu x −2,2) membuat kartu keluar layar
+  + tepi bawah menyilang zona subtitle — diganti clip-reveal
+  kiri→kanan di `composeShot`. (2) AUDIO-DRIVEN + VOICE-AGNOSTIC —
+  `engine/audio-timing.js` (BARU): `scheduleFromPhrases` mengubah
+  `phrases.json` (daftar frasa + start/end/durasi + jeda) menjadi
+  jadwal shot/elemen tempo-agnostic (durasi shot + kemunculan elemen
+  dari frasa, tanpa nama voice, tanpa asumsi kecepatan bicara);
+  `audioProgress` menggerakkan draw-on shot 13 (dummy slow 2,0 dtk
+  → 60 frame vs fast 1,0 dtk → 30 frame — terbukti angka). Arsitektur
+  + diagram alir di `templates/PLAN.md` §6. Whisper multilingual
+  end-to-end TETAP belum terverifikasi — jangan klaim analisis VO
+  berhasil sebelum diuji audio nyata. (3) TEMUAN: piksel frame
+  bergantung pada RIWAYAT render di sesi yang sama — f29 berbeda
+  0,414% bila urutan render beda ([0,29] vs [0,24,29]), 0% bila
+  urutan sama (garis chord putus-putus airfoil ter-raster 1–2 px
+  berbeda; state konteks setelah draw identik — kemungkinan
+  rasterizer canvas). BUKAN regresi pass 2 (kode sama menghasilkan
+  kedua varian). Akibatnya: regresi piksel HANYA valid bila urutan
+  render sama; determinisme dalam satu riwayat tetap terbukti
+  (f330 2× identik). (4) Semua preset cadangan kini terrender
+  (teknologi-b, sejarah-b, ekonomi-b, sehari-b — shot 11–14);
+  `drawDataRow` masih belum dipakai shot mana pun.
 - **Integrasi `finish.sh` + stem SUDAH beres di Fase 1** (oleh agen
   paralel): `finish.sh` mendahulukan `mix.wav` hasil `mix.py` dan
   membakar subtitle SRT bila ada; `example/soldier/audio.py` sekarang
@@ -422,7 +452,10 @@ adalah uji end-to-end dengan audio dan frame sungguhan (Fase 0).
   (cek tabrakan + zona subtitle kosong + zona cameo maskot). Tahap 3:
   warna `TYPE` memakai nama peran (bukan hex) supaya mengikuti tema
   aktif lewat proxy `P` di `themes.js`; `drawTitle` memakai
-  `titleSpec` tema (Alt 2: SANS caps; Alt 3: SANS).
+  `titleSpec` tema (Alt 2: SANS caps; Alt 3: SANS). Tahap 3 pass 2:
+  `drawTitle` juga mengembalikan geometri kata kunci baris accent
+  pertama (`accent`) + `drawTitleUnderline(g, accent, progress)` —
+  garis bawah terracotta yang tumbuh (1 kata kunci per shot).
 - `engine/diagram.js` — diagram fleksibel (Tahap 1): airfoil, grafik
   batang (cap "ilustrasi, bukan data nyata" bila tanpa data), timeline
   vertikal, flow node-panah, alur uang, peta abstrak, cangkir kopi,
@@ -440,6 +473,28 @@ adalah uji end-to-end dengan audio dan frame sungguhan (Fase 0).
   `validateLayout` otomatis) + `stackBlocks` (blok generik) +
   `drawColorBlock`/`monoLabel`/`drawDataRow` + registry `PRESETS`
   (2 komposisi per kategori, matriks §3.3) + `rotationCheck`.
+  Tahap 3 pass 2: hook wipe-reveal (`S.wipeProgress` → clip
+  kiri→kanan, kartu tidak digeser) + hook underline tumbuh
+  (`S.underlineProgress`, box garis TIDAK masuk `boxes` karena
+  hidup di dalam box judul) + `contentSehariB` menerima `S.steps`
+  override / `S.stepsY` (variasi jumlah elemen).
+- `engine/audio-timing.js` — jadwal audio-driven (Tahap 3 pass 2,
+  BARU): `scheduleFromPhrases(phrases, { fps })` →
+  `{ totalFrames, beats: [{ text, startFrame, endFrame, emphasis }] }`
+  (tempo-agnostic: durasi shot + kemunculan elemen dari frasa);
+  `audioProgress(plan, f)` (0 di awal shot, 1 di frame terakhir,
+  mengikuti beat + jeda, BUKAN ramp linier); `planToShot(plan, a,
+  shotFields)`; `validatePhrases`; dummy `EXAMPLE_PHRASES_SLOW`
+  (2,0 dtk → 60 frame) / `EXAMPLE_PHRASES_FAST` (1,0 dtk → 30
+  frame). TIDAK bergantung nama voice; TIDAK menganalisis audio
+  (inputnya `phrases.json` dari `tools/timing.py` — whisper
+  end-to-end belum terverifikasi).
+- `engine/shot-motion.js` — signature motion per shot (Tahap 3
+  pass 2, BARU): `CAMERAS` (dolly/push/pan/settle — pan = geser
+  lateral kamera, look tetap di tengah kartu), `cameraFor(S, f)`,
+  `transitionOffset(S, f)` (cut / wipe-reveal 6 frame /
+  flash 4 frame), `underlineProgress(S, f)` (a+8..a+20),
+  `describeMotion(S)`. Semua deterministik (motion.js, tanpa acak).
 - `engine/editorial-set.js` — set editorial (Tahap 0, direvisi Tahap 3):
   `buildThemeSets(scene)` membangun 1 set per tema + `showThemeSet`
   mengaktifkan 1 set per shot; `buildEditorialSet` dipertahankan
@@ -452,13 +507,18 @@ adalah uji end-to-end dengan audio dan frame sungguhan (Fase 0).
   HARNESS-ONLY (Tahap 3): painter + dunia Romawi dipindah dari
   `engine/` ke sini. TIDAK diimpor jalur produksi; hanya driver uji
   soldier yang merakitnya ke `web/`.
-- `example/editorial-test/story.js` — story uji 10 shot / 300 frame
-  (Tahap 3, menggantikan 6 shot / 180 frame Tahap 1-2): 6 komposisi
+- `example/editorial-test/story.js` — story uji 14 shot / 450 frame
+  (Tahap 3 pass 2, dari 10 shot / 300 frame pass 1): 6 komposisi
   dasar (pesawat, teknologi, sejarah, ekonomi, psikologi, sehari-hari)
   + wifi (teknologi Alt 2) + uang jajan (ekonomi Alt 3) + telur
-  (sains varian B) + simpul (psikologi varian B). Story TIPIS — semua
-  komposisi tinggal di `engine/layout.js`; `camAt`/`actorsAt`
-  VERBATIM dari Tahap 2 supaya regresi bit-identik terjaga.
+  (sains varian B) + simpul (psikologi varian B) + 4 shot baru:
+  cutaway (teknologi-b, push+wipe), rekonstruksi (sejarah-b,
+  pan+flash+underline), alur-uang (ekonomi-b, AUDIO-DRIVEN 60 frame
+  dari jadwal frasa dummy), kopi-sore (sehari-b, 4 langkah).
+  Shot 1–10 VERBATIM pass 1 (regresi bit-identik vs frames-t3).
+  Story TIPIS — semua komposisi tinggal di `engine/layout.js`;
+  `camAt`/`actorsAt` memakai `engine/shot-motion.js` bila
+  `S.motion` ada, kalau tidak rumus VERBATIM Tahap 2.
 - `engine/fonts.js` + `engine/fonts/` — font produksi (Tahap 1): Lora +
   Source Sans 3 (SIL OFL 1.1, subset latin, total 65 KB) sebagai bundle
   JS base64 + `registerProductionFonts()` (FontFace API); `.woff2`

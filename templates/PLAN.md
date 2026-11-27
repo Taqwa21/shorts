@@ -176,3 +176,102 @@ mengulang Tahap 3 (timing) dan Tahap 4 (storyboard).
 - [ ] Jumlah shot berurutan dengan layout sama: ___ (maks. 1)
 - [ ] Semua angka di layar terverifikasi (sumber dicatat): ___
 - [ ] Kemunculan maskot Benih: ___ dari maks. 3 (hanya momen relevan)
+
+## Motion per shot — aturan sistem (Tahap 3 pass 2, §5)
+
+> Motion adalah KEMAMPUAN SISTEM (`engine/shot-motion.js`), bukan
+> animasi sekali pakai per shot. Setiap shot mendeklarasikan SATU
+> signature: kamera + transisi + emphasis (+ sumber timing).
+> Implementasi: `cameraFor` / `transitionOffset` /
+> `underlineProgress` / `describeMotion` — semua deterministik
+> (motion.js, tanpa acak), 1 gerakan utama per shot.
+
+| Kemampuan | Pilihan | Aturan |
+|---|---|---|
+| Kamera | `dolly` (default, z 9,5→9,3) / `push` (z→8,8 + fov→38, close-up detail) / `pan` (geser lateral kamera x −0,3→+0,3, look TETAP di tengah kartu — latar ber-parallax) / `settle` (hampir diam) | Halus (smootherstep), masuk 6–12 frame, tanpa putaran / zoom dramatis / bounce. Pan DILARANG menggeser look (pan lama look.x ±0,5 memotong judul + menyilang zona subtitle — diperbaiki pass 2). |
+| Transisi | `cut` (default) / `wipe` (reveal kiri→kanan 6 frame, clip di `composeShot`) / `flash` (kilat putih 4 frame) | Sesuai fungsi: cut untuk lompat tempat/waktu, wipe untuk kelanjutan penjelasan, flash untuk lompatan waktu. Wipe DILARANG menggeser kartu (geser lama x −2,2 membuat kartu keluar layar + tepi bawah menyilang zona subtitle — diganti clip-reveal pass 2; reveal mulai 1 frame sebelum shot supaya frame pertama sudah ada selipan kartu, bukan latar kosong). |
+| Draw-on | Progres 0..1 per elemen (diagram/garis mengikuti arah penjelasan) | Elemen muncul bertahap sinkron frasa — bukan semua sekaligus. |
+| Penekanan | `underline` — garis bawah terracotta tumbuh di bawah 1 kata kunci judul (frame a+8..a+20) | Maks. 1 kata kunci per shot. Garis hidup DI DALAM box judul (tidak masuk `boxes` validateLayout — self-flag bila dimasukkan). |
+| Karakter | idle / blink / goyang tunas / lompat kecil (sudah ada di `cast.js`) | Hemat: maks. 1 gerakan utama per shot. Benih tetap pendukung (maks. 3x/video), tidak menutupi informasi penting. |
+
+- Gerakan tidak boleh membuat teks/diagram tidak terbaca di frame
+  mana pun; zona subtitle tetap kosong di semua frame (termasuk
+  frame transisi — selama wipe zona boleh menampilkan latar set,
+  tapi TANPA elemen gelap: garis/teks/diagram).
+- Contoh signature yang sudah dirender (story uji, 14 shot):
+  `push+wipe` (cutaway sinyal), `pan+flash+underline` (rekonstruksi
+  rempah), `dolly+cut+audio-driven` (alur uang), `dolly+wipe`
+  (kopi sore 4 langkah).
+
+## Arsitektur audio-driven + voice-agnostic (Tahap 3 pass 2, §6)
+
+> Audio aktual = sumber kebenaran timing. Storyboard/animasi
+> menyesuaikan VO — BUKAN VO dipaksa mengikuti durasi template.
+> Ganti voice tidak boleh mengharuskan pembangunan ulang sistem
+> visual. Implementasi: `engine/audio-timing.js` (diimpor
+> story/layout, BUKAN main.js produksi).
+
+```
+phrases.json ──> scheduleFromPhrases ──> planToShot ──> shot (a, b, audio)
+ (tools/timing.py)   (durasi + jeda        (durasi shot     (durasi + progres
+  frasa + start/end   frasa -> totalFrames   + beat frasa)    draw-on mengikuti
+  + jeda, tanpa       + beat per frasa)                       beat, bukan ramp
+  nama voice)                                                tetap)
+        │                                                        │
+        └──────── audioProgress(plan, f) ── draw-on ────────────┘
+```
+
+- Input: `phrases.json` dari `tools/timing.py` —
+  `{ duration, frames30, source, segments, phrases: [{ text, s, e }] }`.
+  Modul ini TIDAK menganalisis audio (tidak ada whisper di sini);
+  whisper multilingual end-to-end TETAP BELUM terverifikasi.
+- Tempo-agnostic (terbukti angka, dummy teks sama): tempo lambat
+  2,0 dtk → 60 frame, langkah muncul frame 0/21/44; tempo cepat
+  1,0 dtk → 30 frame, langkah muncul frame 0/11/22. Field `voice`
+  diabaikan — jadwal sama untuk voice berbeda / tanpa voice.
+- `audioProgress` = 0 di awal shot, 1 di frame terakhir, monoton
+  naik mengikuti beat + jeda (berbeda dari ramp linier karena jeda
+  frasa menggeser beat). Shot audio-driven di story uji: shot 13
+  alur-uang (60 frame, 3 beat → 3 langkah "Uang masuk / berputar /
+  Dampak kembali").
+- Yang BELUM disiapkan (rencana, bukan klaim lolos): analisis VO
+  nyata end-to-end (whisper base ~140 MB belum di-download),
+  pemakaian `emphasis` frasa untuk penekanan visual otomatis,
+  sinkronisasi subtitle burn-in dengan font produksi (masih
+  DejaVu Sans 42).
+
+## Risiko + pekerjaan belum selesai (Tahap 3 pass 2, §8)
+
+- Review visual Tahap 1 & 2 oleh Ageel BELUM dilakukan (limit
+  upload) — beberapa hasil hanya dinilai dari laporan + angka tes.
+- Whisper multilingual end-to-end BELUM terverifikasi (model base
+  ~140 MB belum di-download — kabari ukuran dulu sebelum download).
+- Render penuh 592 frame belum pernah dijalankan (yang dirender:
+  frame sampel per shot).
+- Burn-in subtitle masih DejaVu Sans 42 (belum selaras Lora /
+  Source Sans 3); `.woff2` kanonis TIDAK ada di repo (hanya bundle
+  base64 di `engine/fonts.js`); `qa_sheet.jpg` belum terverifikasi
+  di video full-length; isi VO MP3 (`GimanaSih_Chris...` +
+  `Talya.mp3`) belum dianalisis — Talya hanya kandidat sementara.
+- `engine/roman.js` MASIH ADA di branch (push-files tidak bisa
+  hapus) — penghapusan butuh `git rm` oleh Ageel. Jalur produksi
+  editorial sudah tidak mengimpornya (terbukti render tanpa
+  roman.js/roman-world.js).
+- `drawDataRow` (layout.js) sudah diimplementasi tapi BELUM dipakai
+  shot mana pun.
+- TEMUAN BARU pass 2 — piksel frame bergantung riwayat render:
+  f29 berbeda 0,414% bila urutan render beda ([0,29] vs
+  [0,24,29]), 0% bila urutan sama. Penyebab: garis chord
+  putus-putus airfoil ter-raster 1–2 px berbeda (terbukti di
+  canvas 2D terisolasi: 335 px, 312 di antaranya di pita chord;
+  state konteks setelah draw identik). 91% piksel yang berbeda
+  hanya beda 1–5 unit (noise JPEG) — tidak terlihat mata.
+  BUKAN regresi pass 2. Akibatnya: regresi piksel HANYA valid
+  bila urutan render sama (driver kini merender daftar lengkap
+  27 frame pass 1); determinisme dalam satu riwayat tetap
+  terbukti (f330 2× identik). Akar penyebab di level rasterizer
+  belum dipastikan — jangan klaim sudah diperbaiki.
+- Risiko desain karakter tersisa (dari review Tahap 2): ekspresi
+  "berpikir" Ilmuwan masih sedikit mengantuk; view 3/4 Benih
+  beda tipis dari depan; badan karakter manusia agak lebar —
+  menunggu review visual Ageel.
