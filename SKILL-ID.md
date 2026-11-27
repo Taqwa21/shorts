@@ -267,7 +267,18 @@ lokal di proyek.
   maks. ~15% tinggi frame, tidak pernah menutupi diagram/judul/subtitle
   (dicek `validateLayout` + `placeCameo`). `engine/roman.js` + dunia
   Romawi contoh dipertahankan HANYA sebagai harness regresi pipeline
-  (bukan konten channel); penghapusan penuh dijadwalkan Tahap 4.
+  (bukan konten channel). CATATAN Tahap 4 Fase A: `engine/roman.js`
+  MASIH ADA di branch (duplikat mati — salinan hidupnya
+  `example/soldier/roman.js`, dipakai harness lewat
+  `cat toonbase.js roman.js > toon.js`); penghapusan butuh `git rm`
+  oleh Ageel, bukan push-files:
+  `git checkout tahap-0-kertas-editorial && git rm engine/roman.js &&
+  git commit -m "Hapus engine/roman.js (duplikat mati; sudah dipindah
+  ke example/soldier/roman.js di Tahap 3)" && git push`.
+  Aman dihapus: tidak ada `import`/`require`/dynamic-import ke
+  `engine/roman.js` di jalur mana pun (satu-satunya import Romawi di
+  kode adalah `main.js:69` dynamic import `roman-world.js`, dan itu
+  hanya berjalan bila WORLD === 'soldier').
 - Gerakan: pakai `web/motion.js` (easing, spline Catmull-Rom,
   `camFromKeys`, `idle`, `blinkAt`, `walk`) — file ini sempat dead code
   di repo lama; di kanal ini ia dipakai, jangan mendefinisikan ulang
@@ -390,8 +401,9 @@ adalah uji end-to-end dengan audio dan frame sungguhan (Fase 0).
   `PRESETS` 2 komposisi per kategori + `rotationCheck`) — story uji
   kini 10 shot / 300 frame (6 dasar + wifi Alt 2 + uang jajan Alt 3 +
   telur sains-B + simpul psikologi-B). Aturan pakai tema + rotasi di
-  `templates/PLAN.md`. Yang masih belum ada: video pertama end-to-end
-  dengan VO sungguhan (Tahap 4, setelah review Tahap 3).
+  `templates/PLAN.md`. Tahap 3 DISETUJUI Ageel 27 Nov 2026 setelah
+  review visual langsung; Tahap 4 (finalisasi + integrasi + uji
+  end-to-end + persiapan merge) dimulai setelahnya.
 - **Tahap 3 pass 2 selesai 27 Nov 2026 (§5–§10):** (1) MOTION sebagai
   kemampuan sistem — `engine/shot-motion.js` (BARU): 4 kamera
   (dolly/push/pan/settle), 3 transisi (cut/wipe/flash), underline
@@ -420,18 +432,69 @@ adalah uji end-to-end dengan audio dan frame sungguhan (Fase 0).
   kedua varian). Akibatnya: regresi piksel HANYA valid bila urutan
   render sama; determinisme dalam satu riwayat tetap terbukti
   (f330 2× identik). (4) Semua preset cadangan kini terrender
-  (teknologi-b, sejarah-b, ekonomi-b, sehari-b — shot 11–14);
-  `drawDataRow` masih belum dipakai shot mana pun.
+  (teknologi-b, sejarah-b, ekonomi-b, sehari-b — shot 11–14).
+- **Tahap 4 Fase A selesai 27 Nov 2026 (§2 + §6 + §7 + §8, tanpa VO,
+  tanpa download besar):** (1) PEMBERSIHAN — `drawDataRow`
+  (layout.js) DIHAPUS karena terbukti tidak dipakai shot mana pun
+  (hanya definisi + sebutan di dok; tidak dipaksa terpakai). Audit
+  ekspor lain: yang tampak tak terpakai (`RULES`/`accentFor`,
+  `SUBTITLE_ZONE_PX`/`toScreenX`/`toScreenY`/`fitSize`/`drawQuote`,
+  `VIEWS`, `FONT_FILES`, `camFromKeys`/`walk`, `transitionInfo`)
+  DIPERTAHANKAN sebagai API publik/kompatibilitas (dipakai unit test
+  atau didokumentasikan di SKILL.md) — bukan mati, jadi tidak dihapus;
+  `buildEditorialSet` dipertahankan sebagai alias Alt 1. Satu-satunya
+  referensi kode ke dunia Romawi adalah dynamic import
+  `roman-world.js` di `main.js` yang hanya berjalan bila
+  WORLD === 'soldier'; `engine/roman.js` tidak diimpor apa pun —
+  perintah `git rm`-nya ada di bagian "Dunia dan karakter" di atas.
+  Regresi membuktikan penghapusan `drawDataRow` mengubah 0 piksel
+  (41 frame editorial + 2 theme-override 0 diff vs Tahap 3 pass 2).
+  (2) DETERMINISME — reproduksi ulang Fase A: riwayat render sama →
+  0,000% (B `[0,24,29]` bit-identik dengan baseline); riwayat beda →
+  0,414% (A `[0,29]`) / 0,706% (C `[29]` saja). Dua pita yang
+  terpengaruh: garis horizontal header (y layar 175–192, beda ≤16
+  unit) + garis chord putus-putus airfoil (y ~935–940, 383 px beda
+  >10, maks 150); 91–99% piksel beda hanya 1–5 unit; 0 piksel beda
+  di judul dan zona subtitle; state konteks setelah draw identik
+  (diag-card2: diff 335 px, sama seperti pass 2). Penyebab di level
+  rasterizer Skia (SwiftShader), bukan kebocoran state kode — TIDAK
+  diperbaiki dengan mengubah pipeline (dilarang: hasil yang
+  disetujui tidak boleh dikorbankan demi kesamaan piksel).
+  Mitigasi: regresi piksel hanya valid dengan urutan render sama +
+  daftar frame tetap; selidiki bila diff >0,5% atau piksel >30 unit
+  di luar 2 pita yang diketahui. (3) UJI §7 — `node --check` semua
+  JS lolos; `bash -n` setup.sh/finish.sh lolos; `py_compile`
+  tools/*.py lolos; unit audio-timing 21/21, motion 26/26, cast
+  40/40; editorial 41 frame 3,44 dtk/frame, `validateLayout`
+  0 issues, zona subtitle 0,000% asing, font produksi aktif
+  (lora+sourceSans3 true), determinisme f330 2× identik,
+  theme-override 0 issues; soldier 5 frame 11,83 dtk/frame,
+  0 diff vs baseline Fase 0; smoke test setup.sh → web/ tanpa
+  roman.js/roman-world.js → render sukses. (4) FONT — audit Fase A:
+  bundle base64 `engine/fonts.js` MENCUKUPI untuk renderer
+  (FontFace API; decode terbukti byte-identik dengan `.woff2`
+  kanonis: Lora 37.788 byte SHA ddb8c660…, SS3 28.872 byte SHA
+  19143dca…); burn-in `finish.sh` TIDAK bisa memakai base64
+  (ffmpeg/libass butuh file fisik via fontconfig) — TAPI terbukti
+  bisa tanpa file biner di repo: decode bundle → folder font
+  sementara → filter `ass` `fontsdir=` (diuji: Lora + Source Sans 3
+  terbakar benar, 0 error; fontconfig mesin ini mengindeks woff2
+  langsung, tanpa konversi TTF). Finalisasi subtitle di Fase B.
+  (5) Yang TETAP menunggu Fase B: VO nyata, whisper end-to-end
+  (model base ~140 MB), subtitle font produksi, render penuh.
 - **Integrasi `finish.sh` + stem SUDAH beres di Fase 1** (oleh agen
   paralel): `finish.sh` mendahulukan `mix.wav` hasil `mix.py` dan
   membakar subtitle SRT bila ada; `example/soldier/audio.py` sekarang
   menulis stem (`music.wav`, `sfx.wav`). Yang belum adalah uji
   end-to-end dengan audio dan frame sungguhan (Fase 0).
-- **Validasi end-to-end belum dilakukan:** contoh soldier belum pernah
-  terbukti ter-render dari repo ini saja (tidak ada `voice.mp3` contoh),
-  dan `setup.sh` baru belum diuji end-to-end dengan download (three.js +
-  `toon.ts` + Playwright Chromium belum ada di mesin ini). Uji itu
-  adalah Fase 0 sebelum video pilot — lihat README.
+- **Validasi end-to-end SEBAGIAN sudah dilakukan (Fase 0 + Tahap 3):**
+  contoh soldier terbukti ter-render (5 frame sampel, 0 diff vs
+  baseline Fase 0; render penuh 592 frame belum pernah dijalankan —
+  ≈1,9 jam CPU); `setup.sh` sudah diuji end-to-end (Fase 0: download
+  three.js + toon.ts + Playwright Chromium; Tahap 3: smoke test
+  editorial tanpa roman.js). Yang BELUM adalah uji end-to-end dengan
+  VO + frame sungguhan video pertama (Fase B) — tidak ada `voice.mp3`
+  contoh di repo.
 - **Model whisper perlu diunduh sekali** (faster-whisper/openai-whisper
   + model `base` multilingual). Ukurannya dikabari dulu sebelum download.
 - `motion.js` sempat dead code di repo lama — di skill ini ia dipakai;
@@ -471,8 +534,9 @@ adalah uji end-to-end dengan audio dan frame sungguhan (Fase 0).
 - `engine/layout.js` — sistem komposisi (Tahap 3, BARU): `composeShot`
   (kartu tema + header + judul + kunci + preset + footer +
   `validateLayout` otomatis) + `stackBlocks` (blok generik) +
-  `drawColorBlock`/`monoLabel`/`drawDataRow` + registry `PRESETS`
+  `drawColorBlock`/`monoLabel` + registry `PRESETS`
   (2 komposisi per kategori, matriks §3.3) + `rotationCheck`.
+  Tahap 4 Fase A: `drawDataRow` DIHAPUS (tidak dipakai shot mana pun).
   Tahap 3 pass 2: hook wipe-reveal (`S.wipeProgress` → clip
   kiri→kanan, kartu tidak digeser) + hook underline tumbuh
   (`S.underlineProgress`, box garis TIDAK masuk `boxes` karena

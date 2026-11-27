@@ -175,16 +175,6 @@ export function drawColorBlock(g, x, y, w, h, { num, label, sub, color }) {
   }
   return { name: 'color-block-' + num, x0: x, y0: y, x1: x + w, y1: y + h };
 }
-// Baris data Alt 2: titik warna + label mono + nilai mono.
-export function drawDataRow(g, x, y, w, { label, value, color }) {
-  g.fillStyle = color || PALETTE.blueGrey;
-  g.beginPath(); g.arc(x + 8, y - 4, 5, 0, Math.PI * 2); g.fill();
-  monoLabel(g, label, x + 22, y, 13);
-  const vw = g.measureText(value).width;
-  monoLabel(g, value, x + w - vw - 4, y, 13);
-  return { name: 'data-row', x0: x, y0: y - 14, x1: x + w, y1: y + 4 };
-}
-
 // ---------- anti-template (§3.4) ----------
 // prev/next: { preset, theme }. Mengembalikan { ok, issues }.
 export function rotationCheck(prev, next) {

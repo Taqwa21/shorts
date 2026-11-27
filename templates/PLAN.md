@@ -238,39 +238,66 @@ phrases.json ──> scheduleFromPhrases ──> planToShot ──> shot (a, b, 
   nyata end-to-end (whisper base ~140 MB belum di-download),
   pemakaian `emphasis` frasa untuk penekanan visual otomatis,
   sinkronisasi subtitle burn-in dengan font produksi (masih
-  DejaVu Sans 42).
+  DejaVu Sans 42 — audit Fase A: burn-in BISA pakai Lora /
+  Source Sans 3 tanpa file biner di repo, lewat decode bundle
+  base64 → folder font sementara + filter `ass` `fontsdir=`;
+  finalisasi di Fase B).
 
-## Risiko + pekerjaan belum selesai (Tahap 3 pass 2, §8)
+## Risiko + pekerjaan belum selesai (Tahap 4 Fase A, §8)
 
-- Review visual Tahap 1 & 2 oleh Ageel BELUM dilakukan (limit
-  upload) — beberapa hasil hanya dinilai dari laporan + angka tes.
+- Tahap 3 DISETUJUI Ageel 27 Nov 2026 setelah review visual
+  langsung (Alt 1/2/3, komposisi, karakter, motion, transisi
+  dipertahankan — jangan redesign tanpa alasan teknis kuat +
+  persetujuan).
 - Whisper multilingual end-to-end BELUM terverifikasi (model base
   ~140 MB belum di-download — kabari ukuran dulu sebelum download).
 - Render penuh 592 frame belum pernah dijalankan (yang dirender:
   frame sampel per shot).
 - Burn-in subtitle masih DejaVu Sans 42 (belum selaras Lora /
   Source Sans 3); `.woff2` kanonis TIDAK ada di repo (hanya bundle
-  base64 di `engine/fonts.js`); `qa_sheet.jpg` belum terverifikasi
-  di video full-length; isi VO MP3 (`GimanaSih_Chris...` +
-  `Talya.mp3`) belum dianalisis — Talya hanya kandidat sementara.
+  base64 di `engine/fonts.js` — keputusan Ageel: jangan tambah file
+  biner untuk sementara). Audit Fase A: bundle MENCUKUPI untuk
+  renderer (FontFace API; decode byte-identik dengan `.woff2`
+  kanonis), dan burn-in terbukti BISA memakai font produksi tanpa
+  file biner di repo (decode bundle → folder font sementara +
+  `ass` filter `fontsdir=`; fontconfig mengindeks woff2 langsung).
+  `qa_sheet.jpg` belum terverifikasi di video full-length; isi VO
+  MP3 (`GimanaSih_Chris...` + `Talya.mp3`) belum dianalisis —
+  Talya hanya kandidat sementara.
 - `engine/roman.js` MASIH ADA di branch (push-files tidak bisa
-  hapus) — penghapusan butuh `git rm` oleh Ageel. Jalur produksi
-  editorial sudah tidak mengimpornya (terbukti render tanpa
-  roman.js/roman-world.js).
-- `drawDataRow` (layout.js) sudah diimplementasi tapi BELUM dipakai
-  shot mana pun.
-- TEMUAN BARU pass 2 — piksel frame bergantung riwayat render:
-  f29 berbeda 0,414% bila urutan render beda ([0,29] vs
-  [0,24,29]), 0% bila urutan sama. Penyebab: garis chord
-  putus-putus airfoil ter-raster 1–2 px berbeda (terbukti di
-  canvas 2D terisolasi: 335 px, 312 di antaranya di pita chord;
-  state konteks setelah draw identik). 91% piksel yang berbeda
-  hanya beda 1–5 unit (noise JPEG) — tidak terlihat mata.
-  BUKAN regresi pass 2. Akibatnya: regresi piksel HANYA valid
-  bila urutan render sama (driver kini merender daftar lengkap
-  27 frame pass 1); determinisme dalam satu riwayat tetap
-  terbukti (f330 2× identik). Akar penyebab di level rasterizer
-  belum dipastikan — jangan klaim sudah diperbaiki.
+  hapus) — penghapusan butuh `git rm` oleh Ageel:
+  `git checkout tahap-0-kertas-editorial && git rm engine/roman.js
+  && git commit -m "Hapus engine/roman.js (duplikat mati; sudah
+  dipindah ke example/soldier/roman.js di Tahap 3)" && git push`.
+  Aman dihapus: tidak ada import ke `engine/roman.js` di jalur mana
+  pun (satu-satunya import Romawi di kode adalah dynamic import
+  `roman-world.js` di `main.js`, hanya bila WORLD === 'soldier').
+  Jalur produksi editorial sudah tidak mengimpornya (terbukti render
+  tanpa roman.js/roman-world.js).
+- `drawDataRow` (layout.js) DIHAPUS di Tahap 4 Fase A — terbukti
+  tidak dipakai shot mana pun (hanya definisi); regresi membuktikan
+  penghapusan mengubah 0 piksel.
+- TEMUAN determinisme — piksel frame bergantung riwayat render
+  (direproduksi ulang Tahap 4 Fase A, BUKAN regresi): f29 berbeda
+  0,414% bila urutan render beda ([0,29] vs [0,24,29]), 0,706% bila
+  dirender sendiri tanpa frame sebelumnya ([29]), 0% bila urutan
+  sama (bit-identik dengan baseline). Dua pita yang terpengaruh:
+  garis horizontal header (y layar 175–192, beda ≤16 unit —
+  anti-aliasing garis 1 px) + garis chord putus-putus airfoil
+  (y layar ~935–940, 383 px beda >10 unit, maks 150 — dash
+  ter-raster 1–2 px lebih lebar). Terbukti di canvas 2D terisolasi:
+  335 px (diag-card2, sama seperti pass 2); state konteks setelah
+  draw identik. 91–99% piksel yang berbeda hanya beda 1–5 unit
+  (noise JPEG) — tidak terlihat mata; 0 piksel beda di judul dan
+  zona subtitle. Penyebab di level rasterizer Skia (SwiftShader),
+  bukan kebocoran state kode — jangan klaim sudah diperbaiki,
+  jangan ubah pipeline/desain demi kesamaan piksel.
+  MITIGASI (aturan regresi mendatang): (1) driver SELALU merender
+  daftar lengkap frame dalam urutan tetap; (2) regresi piksel HANYA
+  valid bila urutan render sama; (3) selidiki bila diff >0,5%
+  atau ada piksel beda >30 unit di luar 2 pita yang diketahui
+  (header y 175–192 + chord y ~935–940); (4) determinisme dalam
+  satu riwayat tetap terbukti (f330 2× identik).
 - Risiko desain karakter tersisa (dari review Tahap 2): ekspresi
   "berpikir" Ilmuwan masih sedikit mengantuk; view 3/4 Benih
   beda tipis dari depan; badan karakter manusia agak lebar —

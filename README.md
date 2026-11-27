@@ -1,25 +1,54 @@
 # cartoon-short-kit — dipakai untuk kanal "Gimana Sih?"
 
-Audio in, finished vertical cartoon short out. 2D bean-head cards in an inked, painted 3D world
-(three.js in headless Chromium, no Remotion and no GPU needed), with a synthesized music bed and SFX.
+Audio in, finished vertical cartoon short out. Renderer three.js di
+headless Chromium (tanpa Remotion, tanpa GPU), kartu 2D flat
+"Kertas Editorial" untuk kanal Gimana Sih?, dengan musik/SFX stem.
 
-- `engine/` renderer: world helpers, cards, ink pass, lens blur, grade (`main.js`), painted textures (`paint.js`),
-  cast drawing (`roman.js` on top of the Pen library from mromidev/claude-animated-shorts, fetched by setup),
-  motion helpers (`motion.js`).
-- `example/soldier/` the worked example "The Soldier Who Never Left" (story.js shot plan + audio.py cue table).
-- `tools/` setup.sh (new project), timing.py (word timings), render.mjs (frames), sheet.py (contact sheets), finish.sh (encode + QA).
+- `engine/` renderer: pipeline 4-pass (`main.js`), tekstur (`paint.js`),
+  dan sistem editorial — palet (`palette.js`), tipografi (`type.js`),
+  diagram (`diagram.js`), karakter (`cast.js`), tema Alt 2/3
+  (`themes.js`), komposisi (`layout.js`), motion (`shot-motion.js`),
+  jadwal audio-driven (`audio-timing.js`), font produksi (`fonts.js`),
+  helper motion (`motion.js`).
+- `example/editorial-test/` story uji produksi Gimana Sih?
+  (14 shot / 450 frame).
+- `example/soldier/` contoh lama "The Soldier Who Never Left" —
+  HARNESS REGRESI test-only, bukan konten channel. `roman.js` +
+  `roman-world.js` tinggal di sini; jalur editorial tidak mengimpornya.
+- `tools/` setup.sh (proyek baru), timing.py (timing VO), render.mjs
+  (frame), sheet.py (contact sheet), finish.sh (encode + QA), mix.py,
+  subtitles.py.
 
 Quick start: `bash tools/setup.sh ~/shorts/my-short && cd ~/shorts/my-short && python3 timing.py voice.mp3 script.txt --out work`
 Built on github.com/mromidev/claude-animated-shorts (MIT): toon.ts, look values and readability rules.
 
-## Gimana Sih? (Fase 1)
+## Gimana Sih?
 
-Kanal YouTube Shorts edukasi berbahasa Indonesia — animasi 2D flat design vertikal 9:16,
-subtitle wajib. Skill yang berlaku untuk kanal ini adalah **`SKILL-ID.md`** (bukan
-`SKILL.md` asli yang berbahasa Inggris). Alur produksi bertahap dengan persetujuan
-Ageel di tiap tahap:
+Kanal YouTube Shorts edukasi berbahasa Indonesia — animasi 2D flat design
+vertikal 9:16, subtitle wajib. Skill yang berlaku untuk kanal ini adalah
+**`SKILL-ID.md`** (bukan `SKILL.md` asli yang berbahasa Inggris). Alur
+produksi bertahap dengan persetujuan Ageel di tiap tahap:
 
 IDE → NASKAH → VO ElevenLabs (Ageel yang buat) → ANALISIS AUDIO → STORYBOARD → ANIMASI → QC
+
+### Status (Tahap 4 Fase A, 27 Nov 2026 — branch `tahap-0-kertas-editorial`)
+
+Tahap 3 **DISETUJUI Ageel 27 Nov 2026** setelah review visual langsung
+(Alt 1/2/3, komposisi, karakter, motion, transisi dipertahankan).
+Tahap 4 adalah finalisasi + integrasi + uji end-to-end + persiapan merge.
+**Jangan merge ke `main` sebelum Ageel menyetujui laporan final Tahap 4.**
+
+| Bagian | Status |
+|---|---|
+| Sistem visual Kertas Editorial (Alt 1 + Alt 2/3, 14 preset komposisi, motion, karakter Benih) | Sudah diimplementasikan + diuji render nyata (41 frame, regresi 0 piksel beda vs Tahap 3) |
+| Audio-driven + voice-agnostic (`audio-timing.js`) | Sudah diimplementasikan + unit 21/21 + bukti tempo-agnostic (dummy slow 2,0 dtk → 60 frame vs fast 1,0 dtk → 30 frame) |
+| Unit test (audio-timing 21/21, shot-motion 26/26, cast 40/40) | Lolos |
+| Regresi soldier (harness terpisah, 5 frame) | Lolos, 0 piksel beda vs baseline Fase 0 |
+| Determinisme render | Dalam satu riwayat render: eksak (f330 2× identik). Antar-riwayat: ada variasi rasterisasi kecil — lihat "Keterbatasan yang diketahui" |
+| Whisper multilingual end-to-end + VO nyata | **BELUM** — model `base` ~140 MB belum di-download; VO video pertama belum tersedia. Fase B, kabari ukuran dulu |
+| Subtitle burn-in font produksi | **BELUM** — masih DejaVu Sans 42. Audit Fase A membuktikan burn-in BISA memakai Lora/Source Sans 3 tanpa file biner di repo (decode bundle base64 → folder font sementara + `fontsdir` filter `ass`); finalisasi di Fase B |
+| Render video penuh end-to-end | **BELUM** — baru frame sampel per shot (render penuh soldier 592 frame ≈ 1,9 jam CPU). Fase B |
+| `engine/roman.js` | **MASIH ADA di branch** (duplikat mati; push-files tidak bisa hapus). Hapus dengan `git rm` oleh Ageel — lihat `SKILL-ID.md` |
 
 ### Yang baru di Fase 1
 
@@ -40,7 +69,9 @@ IDE → NASKAH → VO ElevenLabs (Ageel yang buat) → ANALISIS AUDIO → STORYB
   disimpan di cache `$HOME/.cache/gimana-sih/vendor/toon.ts` dan disalin
   ke `$P/vendor/toon.ts` di proyek baru. Error strip tipe tidak lagi
   disembunyikan, dan prasyarat (Node >= 22.6, python3, ffmpeg, git)
-  diperiksa di awal.
+  diperiksa di awal. Tahap 3: story default kini
+  `example/editorial-test/story.js`; `web/toon.js` = `toonbase.js`
+  saja (roman.js TIDAK ikut ke proyek baru).
 - `templates/naskah-gimana-sih.md` — template naskah + contoh terisi
   ("Gimana Sih Pesawat Bisa Terbang?", 68 kata, estimasi ±28,6 detik).
 - `templates/PLAN.md` — template storyboard + contoh shot hook (soldier
@@ -56,16 +87,36 @@ di-download oleh `timing.py`. Klaim lama "No network is needed" itu salah
 dan sudah dihapus di `SKILL-ID.md`. Kabari dulu ukuran download sebelum
 menjalankan setup/install di koneksi berkuota.
 
-### Yang BELUM selesai (baca sebelum video pilot)
+### Keterbatasan yang diketahui (Tahap 4 Fase A)
 
-- Integrasi audio/subtitle SUDAH beres di Fase 1 (oleh agen paralel):
-  `finish.sh` mendahulukan `mix.wav` hasil `mix.py` (fallback
-  `mix_raw.wav` lama dengan peringatan) dan membakar `subtitles.srt`
-  bila ada; `example/soldier/audio.py` sekarang menulis stem
-  (`music.wav`, `sfx.wav`), bukan campuran. Yang belum adalah uji
-  end-to-end dengan audio dan frame sungguhan.
-- Contoh soldier belum pernah terbukti ter-render end-to-end dari repo
-  ini saja (tidak ada `voice.mp3` contoh), dan `setup.sh` baru belum
-  diuji end-to-end dengan download. Validasi itu adalah Fase 0.
-- Maskot Kepo belum final dan dunia generik per topik belum ada (Fase 2).
-  Detail lengkap: `SKILL-ID.md` bagian "Yang belum ada / batasan".
+- **Determinisme piksel antar-riwayat render:** frame yang sama dapat
+  berbeda 0,414–0,706% piksel bila urutan render dalam satu sesi
+  berbeda (terbukti ulang Fase A: `[0,29]` vs `[0,24,29]` vs `[29]`,
+  urutan sama = 0,000%). Perbedaan terlokalisasi di 2 pita: garis
+  horizontal header (y layar 175–192, beda ≤16 unit — anti-aliasing
+  garis 1 px) dan garis chord putus-putus airfoil (y layar ~935–940,
+  383 px beda >10 unit, maks 150 — dash ter-raster 1–2 px lebih lebar).
+  91–99% piksel yang berbeda hanya beda 1–5 unit (noise JPEG); 0 piksel
+  beda di area judul dan zona subtitle. State konteks canvas setelah
+  draw identik — penyebab di level rasterizer Skia (SwiftShader),
+  bukan kebocoran state kode. **Tidak terlihat mata; tidak mengganggu
+  produksi.** Mitigasi: regresi piksel HANYA valid bila urutan render
+  sama (driver merender daftar lengkap tetap); toleransi: selidiki bila
+  diff >0,5% atau ada piksel >30 unit di luar 2 pita yang diketahui.
+  Jangan mengubah desain/pipeline demi kesamaan piksel.
+- **Font subtitle:** renderer memakai Lora + Source Sans 3 dari bundle
+  base64 `engine/fonts.js` (FontFace API — terbukti aktif di semua
+  frame uji); burn-in subtitle `finish.sh` masih DejaVu Sans 42 karena
+  ffmpeg/libass butuh file font fisik (fontconfig), bukan base64.
+  `.woff2` kanonis TIDAK ada di repo (hanya bundle base64 + file lokal
+  `engine/fonts/`) — keputusan Ageel: jangan tambah file biner ke repo
+  untuk sementara. Jalur yang terbukti: decode bundle → folder font
+  sementara → `ass` filter `fontsdir=` (diuji Fase A: Lora + Source
+  Sans 3 terbakar dengan benar, 0 error). `qa_sheet.jpg` belum
+  terverifikasi di video full-length.
+- **Lainnya:** nama kerja maskot "Benih" belum final; isi VO MP3
+  (`GimanaSih_Chris...` + `Talya.mp3`) belum dianalisis — Talya hanya
+  kandidat sementara; `drawDataRow` (layout.js) DIHAPUS di Fase A
+  karena tidak dipakai shot mana pun (bukan karena dipaksa terpakai).
+
+Detail lengkap: `SKILL-ID.md` bagian "Yang belum ada / batasan".
