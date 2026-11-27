@@ -265,17 +265,19 @@ lokal di proyek.
   daun `#7A8B74`, perut krem, outline charcoal. Preset: `BENIH`,
   `PENANYA`, `ILMUWAN`, `PEDAGANG`. Aturan cameo: maks. 3x per video,
   maks. ~15% tinggi frame, tidak pernah menutupi diagram/judul/subtitle
+  (dicek `validateLayout` + `placeCameo`). Maskot Benih (**NAMA FINAL** —
+  keputusan Ageel 27 Nov 2026 ~19:44 WIB; filosofi: pertanyaan = benih
+  yang diolah jadi pengetahuan): badan tetes sage `#A8B5A0`, tunas
+  daun `#7A8B74`, perut krem, outline charcoal. Preset: `BENIH`,
+  `PENANYA`, `ILMUWAN`, `PEDAGANG`. Aturan cameo: maks. 3x per video,
+  maks. ~15% tinggi frame, tidak pernah menutupi diagram/judul/subtitle
   (dicek `validateLayout` + `placeCameo`). `engine/roman.js` + dunia
   Romawi contoh dipertahankan HANYA sebagai harness regresi pipeline
-  (bukan konten channel). CATATAN Tahap 4 Fase A: `engine/roman.js`
-  MASIH ADA di branch (duplikat mati — salinan hidupnya
-  `example/soldier/roman.js`, dipakai harness lewat
-  `cat toonbase.js roman.js > toon.js`); penghapusan butuh `git rm`
-  oleh Ageel, bukan push-files:
-  `git checkout tahap-0-kertas-editorial && git rm engine/roman.js &&
-  git commit -m "Hapus engine/roman.js (duplikat mati; sudah dipindah
-  ke example/soldier/roman.js di Tahap 3)" && git push`.
-  Aman dihapus: tidak ada `import`/`require`/dynamic-import ke
+  (bukan konten channel). CATATAN Tahap 4: `engine/roman.js` **DIHAPUS**
+  27 Nov 2026 (commit 939a74c6, via MCP `delete_file` — duplikat mati,
+  salinan hidupnya `example/soldier/roman.js`, dipakai harness lewat
+  `cat toonbase.js roman.js > toon.js`). `git rm` oleh Ageel TIDAK lagi
+  diperlukan. Aman: tidak ada `import`/`require`/dynamic-import ke
   `engine/roman.js` di jalur mana pun (satu-satunya import Romawi di
   kode adalah `main.js:69` dynamic import `roman-world.js`, dan itu
   hanya berjalan bila WORLD === 'soldier').
@@ -334,12 +336,17 @@ tidak ada tapi `mix_raw.wav` lama ada, barulah `mix_raw.wav` di-loudnorm
 jadi `mix.wav` dengan peringatan; kalau keduanya tidak ada, berhenti
 dengan error. Subtitle dibakar bila ada file SRT (argumen ke-2
 `finish.sh "Judul" subtitles.srt`, atau `subtitles.srt` di cwd) dengan
-filter `subtitles` ffmpeg (DejaVu Sans tebal, putih + outline hitam,
-tengah bawah); bila tidak ada SRT, encode jalan tanpa burn-in dan
-dicatat. `example/soldier/audio.py` juga SUDAH diubah: sekarang menulis
+filter `ass` ffmpeg — font produksi **Source Sans 3** tebal 42, putih +
+outline hitam, tengah bawah (dipilih pilot 1 setelah uji vs Lora/
+DejaVu Sans; Style ditulis via python, font didecode dari bundle
+`engine/fonts.js` ke folder sementara + `fontsdir=`, SHA-256
+diverifikasi; env `SUBTITLE_FONT` memilih Lora bila diinginkan);
+bila tidak ada SRT, encode jalan tanpa burn-in dan dicatat.
+`example/soldier/audio.py` juga SUDAH diubah: sekarang menulis
 stem terpisah (`music.wav`, `sfx.wav`), bukan campuran `mix_raw.wav`.
-Alur audio/subtitle di atas sudah end-to-end di level file — yang belum
-adalah uji end-to-end dengan audio dan frame sungguhan (Fase 0).
+Alur audio/subtitle di atas sudah end-to-end di level file — dan
+TERBUKTI end-to-end di pilot 1 (VO Eric nyata + 2093 frame + subtitle
+27/27 terdeteksi di video final).
 
 ## Tahap 6: Quality Control (sebelum diserahkan)
 
@@ -482,6 +489,42 @@ adalah uji end-to-end dengan audio dan frame sungguhan (Fase 0).
   langsung, tanpa konversi TTF). Finalisasi subtitle di Fase B.
   (5) Yang TETAP menunggu Fase B: VO nyata, whisper end-to-end
   (model base ~140 MB), subtitle font produksi, render penuh.
+- **Tahap 4 Fase B — PILOT 1 SELESAI 27 Nov 2026 (Mode 2 FULL AUTONOMOUS,
+  branch `dev`):** video pertama "Kenapa Pesawat Bisa Terbang Padahal
+  Berat Banget?" LENGKAP + LOLOS QC (69,75 dtk, 2093 frame, 1080×1920
+  30fps, 17,7 MB; `pilot-pesawat/work/qa_report.json`). Yang baru:
+  `tools/director.py` v1 rule-based deterministik (intent → pendekatan
+  visual maks 2/shot → rakitan 3 tingkat A/B/C → anti-template skor +
+  `history.json` + trace `why`; `--phrases` memakai timing Whisper
+  nyata; jeda akhir shot = gap alami VO; `episode` dari brief.json),
+  `tools/elevenlabs.py` (REST, env var `ELEVENLABS_API_KEY`, estimasi
+  biaya + cache hash), `config/voice.yaml` + `.env.example` +
+  baris `.env` di `.gitignore`. VO: **Eric sementara pilot**
+  (`cjVigY5qzO86Huf0OWal`, dipilih Ageel) — Talya (`rh16DBXwtscjdPFeMBYf`)
+  TETAP final, terblokir 402 Free plan sampai upgrade Starter.
+  Whisper: faster-whisper `base` end-to-end TERBUKTI (`whisper-id`,
+  157 kata; teks dari naskah + timestamp Whisper — base salah baca
+  angka). **Bug yang diperbaiki pilot:** (1) `timing.py` jatuh diam-diam
+  ke silence-align karena PyAV 19 menolak kwarg `metadata_errors` —
+  ditambah shim `av.open`; (2) `director.py --phrases` (tanpanya video
+  1,15 dtk lebih pendek dari audio); (3) nomor episode memakai nomor
+  shot (EP. 01–06) → kini dari brief (EP. 01); re-render penuh;
+  (4) sed pengganti Style ASS di `finish.sh` rusak SEJAK FASE 1
+  (`&` dimakan sed → subtitle tidak ter-render; bukti burn-in Fase 1/
+  Fase A memakai fallback libass, bukan style yang dimaksud) → diganti
+  python + decode bundle font (SHA-256) + `fontsdir`; (5) ekstraksi
+  base64 regex memakan kutip chunk terakhir (Lora 37.725 byte) →
+  ekstraksi berbasis baris (37.788 byte, SHA cocok). Subtitle burn-in
+  kini **Source Sans 3 42** (dipilih vs Lora/DejaVu Sans — paling
+  terbaca di layar HP vertikal); 27/27 subtitle terdeteksi di video
+  final. QC: 2093/2093 frame, 0 hilang/hitam, 0 layout issue, zona
+  subtitle bersih (maks 0,0208% noise; 0 piksel gelap), sinkronisasi
+  ≤0,01 dtk, loudness −15,2 LUFS (target −14), fakta F1–F7 terverifikasi
+  (mitos equal-transit TIDAK dipakai). Mode produksi kini **Mode 2 FULL
+  AUTONOMOUS** (keputusan Ageel 27 Nov 2026 ~19:44 WIB) — alur bertahap
+  dengan persetujuan per tahap sudah diganti. Sisa: VO Talya setelah
+  upgrade Starter (re-generate + re-time + re-render); merge `dev` →
+  `main` hanya setelah laporan final Tahap 4 disetujui Ageel.
 - **Integrasi `finish.sh` + stem SUDAH beres di Fase 1** (oleh agen
   paralel): `finish.sh` mendahulukan `mix.wav` hasil `mix.py` dan
   membakar subtitle SRT bila ada; `example/soldier/audio.py` sekarang

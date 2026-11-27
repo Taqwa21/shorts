@@ -234,43 +234,34 @@ phrases.json ──> scheduleFromPhrases ──> planToShot ──> shot (a, b, 
   frasa menggeser beat). Shot audio-driven di story uji: shot 13
   alur-uang (60 frame, 3 beat → 3 langkah "Uang masuk / berputar /
   Dampak kembali").
-- Yang BELUM disiapkan (rencana, bukan klaim lolos): analisis VO
-  nyata end-to-end (whisper base ~140 MB belum di-download),
-  pemakaian `emphasis` frasa untuk penekanan visual otomatis,
-  sinkronisasi subtitle burn-in dengan font produksi (masih
-  DejaVu Sans 42 — audit Fase A: burn-in BISA pakai Lora /
-  Source Sans 3 tanpa file biner di repo, lewat decode bundle
-  base64 → folder font sementara + filter `ass` `fontsdir=`;
-  finalisasi di Fase B).
+- Yang BELUM disiapkan (rencana, bukan klaim lolos): pemakaian
+  `emphasis` frasa untuk penekanan visual otomatis. Yang SUDAH
+  disiapkan pilot 1: analisis VO nyata end-to-end (Whisper base
+  terinstal + terverifikasi `whisper-id`) dan sinkronisasi subtitle
+  burn-in dengan font produksi (Source Sans 3, 27/27 terdeteksi).
 
-## Risiko + pekerjaan belum selesai (Tahap 4 Fase A, §8)
+## Risiko + pekerjaan belum selesai (Tahap 4 Fase B — pilot 1 selesai, §8)
 
 - Tahap 3 DISETUJUI Ageel 27 Nov 2026 setelah review visual
   langsung (Alt 1/2/3, komposisi, karakter, motion, transisi
   dipertahankan — jangan redesign tanpa alasan teknis kuat +
   persetujuan).
-- Whisper multilingual end-to-end BELUM terverifikasi (model base
-  ~140 MB belum di-download — kabari ukuran dulu sebelum download).
-- Render penuh 592 frame belum pernah dijalankan (yang dirender:
-  frame sampel per shot).
-- Burn-in subtitle masih DejaVu Sans 42 (belum selaras Lora /
-  Source Sans 3); `.woff2` kanonis TIDAK ada di repo (hanya bundle
-  base64 di `engine/fonts.js` — keputusan Ageel: jangan tambah file
-  biner untuk sementara). Audit Fase A: bundle MENCUKUPI untuk
-  renderer (FontFace API; decode byte-identik dengan `.woff2`
-  kanonis), dan burn-in terbukti BISA memakai font produksi tanpa
-  file biner di repo (decode bundle → folder font sementara +
-  `ass` filter `fontsdir=`; fontconfig mengindeks woff2 langsung).
-  `qa_sheet.jpg` belum terverifikasi di video full-length; isi VO
-  MP3 (`GimanaSih_Chris...` + `Talya.mp3`) belum dianalisis —
-  Talya hanya kandidat sementara.
-- `engine/roman.js` MASIH ADA di branch (push-files tidak bisa
-  hapus) — penghapusan butuh `git rm` oleh Ageel:
-  `git checkout tahap-0-kertas-editorial && git rm engine/roman.js
-  && git commit -m "Hapus engine/roman.js (duplikat mati; sudah
-  dipindah ke example/soldier/roman.js di Tahap 3)" && git push`.
-  Aman dihapus: tidak ada import ke `engine/roman.js` di jalur mana
-  pun (satu-satunya import Romawi di kode adalah dynamic import
+- **PILOT 1 SELESAI 27 Nov 2026** (Mode 2 FULL AUTONOMOUS): video
+  "Kenapa Pesawat Bisa Terbang Padahal Berat Banget?" lengkap 69,75
+  dtk, 2093 frame, LOLOS QC (`pilot-pesawat/work/qa_report.json`).
+  Whisper end-to-end TERVERIFIKASI (faster-whisper `base`, model
+  ~142 MB di `.cache-hf` pilot); render penuh 2093 frame dijalankan
+  (2,31 dtk/frame); burn-in subtitle kini **Source Sans 3** (bukan
+  DejaVu Sans); `qa_sheet.jpg` terverifikasi di video full-length.
+  VO pilot = **Eric sementara** (dipilih Ageel); **Talya
+  (`rh16DBXwtscjdPFeMBYf`) TETAP voice final** — terblokir 402 Free
+  plan sampai upgrade Starter. Isi VO MP3 (`GimanaSih_Chris...` +
+  `Talya.mp3`) belum dianalisis (hanya metadata repo) — voice ID
+  Talya diketahui dari API, bukan dari MP3.
+- `engine/roman.js` **DIHAPUS** 27 Nov 2026 (commit 939a74c6, via MCP
+  `delete_file`); `git rm` oleh Ageel TIDAK lagi diperlukan. Aman:
+  tidak ada import ke `engine/roman.js` di jalur mana pun
+  (satu-satunya import Romawi di kode adalah dynamic import
   `roman-world.js` di `main.js`, hanya bila WORLD === 'soldier').
   Jalur produksi editorial sudah tidak mengimpornya (terbukti render
   tanpa roman.js/roman-world.js).

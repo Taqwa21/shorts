@@ -102,6 +102,20 @@ def whisper_words(path, lang="id", model="base"):
         # hanya dilatih untuk bahasa Inggris.
         model_name = "base" if model in ("base", "base.en") else model
     try:
+        # Compat PyAV >= 19: faster-whisper 1.2.1 memanggil
+        # av.open(..., metadata_errors="ignore"), tapi kwarg itu sudah
+        # tidak ada di PyAV 19 -> TypeError (dulu ditelan diam-diam lalu
+        # jatuh ke silence-align). Buang kwarg yang tidak dikenal.
+        import av
+        if not getattr(av.open, "_gimana_patched", False):
+            _orig_open = av.open
+
+            def _open_compat(*a, **k):
+                k.pop("metadata_errors", None)
+                return _orig_open(*a, **k)
+
+            _open_compat._gimana_patched = True
+            av.open = _open_compat
         from faster_whisper import WhisperModel
         m = WhisperModel(model_name, compute_type="int8")
         segs, _ = m.transcribe(path, language=lang, word_timestamps=True)

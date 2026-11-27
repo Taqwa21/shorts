@@ -1,0 +1,75 @@
+# Voice utama kanal "GIMANA SIH?" — config BOLEH masuk repo (tidak berisi secret).
+# Secret HANYA di env var ELEVENLABS_API_KEY (lihat .env.example).
+# Keputusan final Ageel 27 Nov 2026: VOICE-OVER WAJIB TALYA (suara utama
+# + konsisten). JANGAN ganti ke Chris atau suara lain tanpa persetujuan Ageel.
+
+voice:
+  name: Talya
+  role: utama
+  # BELUM DIKETAHUI — jangan diisi karangan.
+  # voice_id Talya TIDAK ADA di repo dan TIDAK BISA dipulihkan dari file
+  # Talya.mp3. Resolusi hanya lewat API begitu key valid:
+  #   python3 ~/workspace/custom-connectors/custom.elevenlabs/bin/elevenlabs.py voices
+  # lalu cocokkan name == "Talya", atau GET /v1/history (bila MP3 dibuat
+  # lewat akun ini, tiap item menyimpan voice_id).
+  # Status 27 Nov 2026 ~20:06 WIB (update parent): KONEKSI BEKERJA — key
+  # "Gimana Sih" tersimpan benar, GET /v1/voices BERHASIL (24 voice).
+  # TALYA DITEMUKAN: voice_id rh16DBXwtscjdPFeMBYf, kategori professional,
+  # deskripsi "Talya - Human-like Arabic AI Bot" (tercatat 27 Nov 2026
+  # ~20:06 WIB — JANGAN ganti voice ini).
+  # BLOCKER: generate dengan Talya mengembalikan HTTP 402 paid_plan_required
+  # ("Free users cannot use library voices via the API") — akun masih Free
+  # plan; Talya (library voice) butuh paket berbayar (Starter ~$5/bulan)
+  # untuk dipakai via API. VO Talya menunggu keputusan upgrade Ageel.
+  # TTS terbukti jalan (diagnostik parent: MP3 1,3 detik voice Sarah —
+  # BUKAN pengganti Talya, hanya bukti jalur TTS bekerja).
+  # PERUBAHAN KEPUTUSAN Ageel 27 Nov 2026 ~20:08 WIB: TALYA TETAP voice
+  # final jangka panjang (Ageel akan upgrade ke Starter begitu ada uang).
+  # UNTUK PILOT INI SAJA, diizinkan voice ALTERNATIF GRATIS sementara
+  # (Talya terblokir 402 di Free plan) — perintah langsung Ageel, hanya
+  # untuk pilot ini. Alternatif harus TIDAK PASARAN dan COCOK UNTUK BENIH
+  # (hangat, penasaran, ramah, narasi edukasi). Voice sementara TIDAK
+  # dipilih sendiri — parent menyiapkan klip tes beberapa kandidat untuk
+  # dipilih Ageel berdasarkan pendengaran.
+  # KEPUTUSAN VOICE Ageel 27 Nov 2026 ~20:12 WIB: ERIC DIPILIH sebagai
+  # voice SEMENTARA untuk pilot. Voice ID cjVigY5qzO86Huf0OWal ("Smooth,
+  # Trustworthy", premade, gratis via API). ERIC = voice sementara pilot;
+  # TALYA (rh16DBXwtscjdPFeMBYf) TETAP voice final dan mengambil alih
+  # begitu Ageel upgrade ke Starter. JANGAN pakai voice lain.
+  voice_id: cjVigY5qzO86Huf0OWal
+  pilot_voice_name: Eric
+  pilot_voice_note: "SEMENTARA pilot saja — Talya tetap final setelah upgrade Starter"
+  final_voice_id: rh16DBXwtscjdPFeMBYf
+  final_voice_name: Talya
+  model: eleven_multilingual_v2
+  language: id
+  # Alasan model default: stabil untuk narasi panjang, mendukung
+  # <break time="0.5s" /> bila enableSsmlParsing aktif (jeda naskah bisa
+  # dikontrol dari template), tarif sama dengan v3 ($0,08/1.000 karakter,
+  # snapshot Nov 2026), batas 10.000 karakter jauh di atas naskah ~900 karakter.
+  # eleven_v3 = varian bila Ageel mau delivery lebih dramatis (tanpa
+  # <break>; jeda lewat tanda baca + elipsis). eleven_v4 JANGAN jadi
+  # default sebelum diuji — jalurnya berbeda (Text to Dialogue).
+  # Sumber: RENCANA-AI-SHORTS-PIPELINE.md §2.3.
+
+settings:
+  # Titik awal dari SKILL-ID.md (stability ~45–55%, speed ~1,05–1,1).
+  # Nilai final ditentukan Ageel setelah uji dengar buta (lihat
+  # RENCANA-AI-SHORTS-PIPELINE.md §2.6) dan dicatat di sini + tanggal pengujian.
+  stability: 0.5          # 0–1; 0,5 = seimbang antara konsisten dan variasi intonasi
+  similarity_boost: 0.75  # 0–1; 0,75 = dekat dengan karakter voice asli tanpa kaku
+  style: 0.0              # 0–1; 0,0 = netral (emosi dari konteks + tanda baca, bukan gaya paksa)
+  use_speaker_boost: true # perkuat kemiripan speaker; default helper konektor = on
+  speed: 1.05             # multilingual v2: kecepatan bicara; 1,05 ≈ 2,6 kata/detik target naskah
+
+# Cadangan (hanya bila Talya tidak bisa dipakai — keputusan Ageel):
+# - Chris (file GimanaSih_Chris_OriginalVoice_v1.mp3, 951.911 byte,
+#   main a546855) — voice_id JUGA belum diketahui, resolusi sama.
+# - Voice library berbahasa Indonesia (cari lewat `voices` + filter bahasa).
+# Voice-agnostic tetap dijaga: voice_id hanya hidup di file ini;
+# engine/audio-timing.js mengabaikan identitas voice.
+
+# Riwayat pengujian voice (diisi setelah uji dengar buta):
+# tested_on: null
+# tested_by: null
+# notes: null

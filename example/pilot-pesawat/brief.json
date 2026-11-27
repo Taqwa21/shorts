@@ -1,0 +1,43 @@
+{
+ "slug": "pesawat-terbang",
+ "title": "Kenapa Pesawat Bisa Terbang Padahal Berat Banget?",
+ "episode": 1,
+ "mode": "Mode 2 FULL AUTONOMOUS",
+ "target_duration_s": 60,
+ "words_per_second": 2.6,
+ "angle": "Bukan sekadar 'sayap menghasilkan gaya angkat' — visualisasikan BAGAIMANA aliran udara, bentuk sayap, dan gerakan pesawat berkontribusi.",
+ "audience": "Penonton awam, Bahasa Indonesia",
+ "visual_identity": "Kertas Editorial 2D flat, Alt 1 utama; Benih (nama final) cameo maks 3",
+ "sources": [
+  {
+   "id": "blackjet-747",
+   "url": "https://blackjet.com/post/how-fast-does-747-fly",
+   "what": "Kecepatan lepas landas 747, MTOW 747-400/747-8, flap/slat"
+  },
+  {
+   "id": "eurocontrol-b742",
+   "url": "https://learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=B742&NameFilter=B",
+   "what": "747-200 V2 173 kts, MTOW 374850 kg"
+  },
+  {
+   "id": "aopa-stall",
+   "url": "https://www.aopa.org/news-and-media/all-news/2007/february/flight-training-magazine/stall-expectations",
+   "what": "Bernoulli + Newton, angle of attack, stall"
+  },
+  {
+   "id": "pilots-nz-lift",
+   "url": "https://www.pilots.nz/training/ground-school/how-lift-is-created?pathway=technical-knowledge",
+   "what": "Tekanan atas/bawah, downwash, equal-transit MITOS (jangan pakai)"
+  },
+  {
+   "id": "pilotinst-airfoil",
+   "url": "https://pilotinstitute.com/what-is-an-airfoil/",
+   "what": "Lift proporsional v^2 (2x cepat = 4x gaya angkat)"
+  },
+  {
+   "id": "pilotinst-lift",
+   "url": "https://pilotinstitute.com/the-curious-story-of-airplane-lift/",
+   "what": "Bernoulli + Newton saling melengkapi"
+  }
+ ]
+}

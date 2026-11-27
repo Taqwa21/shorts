@@ -1,0 +1,46 @@
+{
+ "claims": [
+  {
+   "id": "F1",
+   "claim": "Boeing 747-400 MTOW 875.000 lbs (~397 ton); 747-8 ~987.000 lbs (~448 ton). 'Hampir 400 ton' benar untuk 747-400.",
+   "status": "terverifikasi",
+   "source": "blackjet-747"
+  },
+  {
+   "id": "F2",
+   "claim": "Kecepatan rotasi/lepas landas 747 umumnya ~160 knot (~296 km/jam); rentang 747-400 155-180 knot tergantung berat/konfigurasi.",
+   "status": "terverifikasi",
+   "source": "blackjet-747"
+  },
+  {
+   "id": "F3",
+   "claim": "Gaya angkat sebanding kuadrat kecepatan: kecepatan 2x lipat -> gaya angkat 4x lipat.",
+   "status": "terverifikasi",
+   "source": "pilotinst-airfoil"
+  },
+  {
+   "id": "F4",
+   "claim": "Dua penjelasan gaya angkat saling melengkapi (bukan bersaing): perbedaan tekanan Bernoulli (udara atas lebih cepat, tekanan lebih rendah) + defleksi udara ke bawah / downwash (Newton, aksi-reaksi).",
+   "status": "terverifikasi",
+   "source": "aopa-stall"
+  },
+  {
+   "id": "F5",
+   "claim": "Mitos equal-transit (udara atas HARUS menyusul udara bawah di trailing edge) adalah SALAH — jangan dipakai.",
+   "status": "terverifikasi (negatif)",
+   "source": "pilots-nz-lift"
+  },
+  {
+   "id": "F6",
+   "claim": "Sudut serang (angle of attack) menambah gaya angkat sampai sudut kritis; melewatinya aliran terlepas -> stall, gaya angkat turun drastis.",
+   "status": "terverifikasi",
+   "source": "aopa-stall"
+  },
+  {
+   "id": "F7",
+   "claim": "Flap/slat (high-lift devices) memungkinkan lepas landas pada kecepatan lebih rendah.",
+   "status": "terverifikasi",
+   "source": "blackjet-747"
+  }
+ ]
+}

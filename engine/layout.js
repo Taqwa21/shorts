@@ -626,6 +626,170 @@ function contentSehariB(g, S, inner) {
   return { boxes, inner };
 }
 
+// ---------- komposisi kustom pilot (Director v1 — SATU fungsi baru) ----------
+// contentPilotCustom: SATU fungsi konten baru untuk pilot "Kenapa Pesawat
+// Bisa Terbang..." — 4 komposisi yang tidak ada preset-nya, dispatch lewat
+// S.custom ('hook' | 'downwash' | 'speed' | 'closing'). Alasan satu fungsi
+// (bukan 4): tugas pilot mengizinkan SATU fungsi konten baru di layout.js;
+// keempat komposisi pilot berbagi scaffolding panel+langkah yang sama dan
+// semuanya tercatat di plan.json (tingkat C, custom: true). Preset lama
+// TIDAK diubah. Mengembalikan { boxes, inner } seperti preset stack
+// (kotak panel/langkah di `boxes` — divalidasi composeShot; label di
+// `inner` — divalidasi terpisah; keduanya tidak boleh tumpang tindih
+// di dalam daftarnya masing-masing).
+function contentPilotCustom(g, S, inner) {
+  const p = S.progress;
+  const boxes = [];
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const arrowLocal = (x0, y0, x1, y1, color, wdt, head) => {
+    const a = Math.atan2(y1 - y0, x1 - x0);
+    const h = head || 9;
+    g.strokeStyle = color; g.fillStyle = color; g.lineWidth = wdt || 3;
+    g.lineCap = 'round';
+    g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+    g.beginPath();
+    g.moveTo(x1, y1);
+    g.lineTo(x1 - h * Math.cos(a - 0.45), y1 - h * Math.sin(a - 0.45));
+    g.lineTo(x1 - h * Math.cos(a + 0.45), y1 - h * Math.sin(a + 0.45));
+    g.closePath(); g.fill();
+  };
+  const kind = S.custom || 'hook';
+
+  if (kind === 'hook') {
+    // Shot 1 — hook kuantitas: Benih menunjuk angka besar 400 TON +
+    // perbandingan gajah. Benih karakter UTAMA di panel (bukan cameo).
+    boxes.push({ name: 'panel-hook', x0: X0, y0: 372, x1: X1, y1: 632 });
+    panel(g, X0, 372, CW, 260, 6);
+    const charBox = drawCharacter(g, BENIH.spec, {
+      x: 76, y: 400, w: 120, h: 150, pose: 'menunjuk', expression: 'terkejut',
+      view: 'depan', pointDir: 'kanan', f: S.frame, progress: p,
+    });
+    inner.push(charBox);
+    // Angka besar "400 TON" (58px tebal) + label + chip.
+    g.save();
+    g.font = `700 58px ${SANS}`;
+    g.fillStyle = PALETTE.charcoal; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    g.fillText('400 TON', 216, 468);
+    g.restore();
+    const numW = measure(g, '400 TON', { font: SANS, weight: 700, size: 58, color: 'charcoal' }, 58);
+    inner.push({ name: 'label-400ton', x0: 216, y0: 410, x1: 216 + numW, y1: 472 });
+    inner.push(drawLabel(g, '\u2248 PULUHAN GAJAH DEWASA', 216, 512));
+    inner.push(drawChip(g, 'BOEING 747', 216, 556));
+    boxes.push(drawSteps(g, X0, 648, CW, [
+      { num: '01', text: 'Bayangkan: 400 ton' },
+      { num: '02', text: 'Setara puluhan gajah' },
+      { num: '03', text: 'Tapi bisa terbang' },
+    ], p));
+    return { boxes, inner };
+  }
+
+  if (kind === 'downwash') {
+    // Shot 4 — defleksi Newton: udara masuk horizontal, sayap membelokkan
+    // ke bawah (panah biru-abu), reaksi ke atas (panah terracotta).
+    // BUKAN drawAirfoil: itu menjelaskan tekanan (Bernoulli, shot 3).
+    boxes.push({ name: 'panel-downwash', x0: X0, y0: 372, x1: X1, y1: 632 });
+    panel(g, X0, 372, CW, 260, 6);
+    // Aliran masuk (3 panah horizontal, muncul bertahap).
+    [462, 492, 522].forEach((yy, i) => {
+      if (p < 0.1 + i * 0.12) return;
+      arrowLocal(64, yy, 138, yy, PALETTE.blueGrey, 3, 9);
+    });
+    // Sayap: lengkung atas + bawah datar + garis chord putus-putus.
+    g.beginPath();
+    g.moveTo(150, 505);
+    g.quadraticCurveTo(300, 438, 455, 492);
+    g.quadraticCurveTo(300, 512, 150, 505);
+    g.closePath();
+    g.fillStyle = PALETTE.paper; g.fill();
+    g.strokeStyle = PALETTE.charcoal; g.lineWidth = 2; g.stroke();
+    g.save();
+    g.setLineDash([6, 5]);
+    g.strokeStyle = PALETTE.blueGrey; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(150, 505); g.lineTo(455, 492); g.stroke();
+    g.restore();
+    // Downwash: 3 panah dari trailing edge mengarah ke bawah-kanan.
+    const downs = [[455, 492, 505, 560], [430, 500, 470, 578], [400, 505, 425, 572]];
+    downs.forEach(([x0, y0, x1, y1], i) => {
+      if (p < 0.45 + i * 0.12) return;
+      arrowLocal(x0, y0, x1, y1, PALETTE.blueGrey, 3, 9);
+    });
+    // Reaksi: panah terracotta ke atas dari tengah sayap.
+    const tUp = clamp01((p - 0.7) / 0.25);
+    if (tUp > 0) {
+      const y0 = 462, y1 = 462 - tUp * 60;
+      arrowLocal(300, y0, 300, y1, PALETTE.terracotta, 4, 11);
+    }
+    if (tUp > 0.7) inner.push(drawLabel(g, 'REAKSI: SAYAP KE ATAS', 316, 400));
+    if (p > 0.6) inner.push(drawLabel(g, 'UDARA DIBELOKKAN KE BAWAH', 300, 612));
+    boxes.push(drawSteps(g, X0, 648, CW, [
+      { num: '01', text: 'Sayap membelokkan udara' },
+      { num: '02', text: 'Udara terdorong ke bawah' },
+      { num: '03', text: 'Reaksi mendorong sayap ke atas' },
+    ], p));
+    return { boxes, inner };
+  }
+
+  if (kind === 'speed') {
+    // Shot 5 — grafik kuadrat kecepatan (F3 terverifikasi, RELATIF):
+    // 1x cepat -> 1x gaya angkat, 2x cepat -> 4x gaya angkat.
+    // BUKAN data pengukuran: caption "PERBANDINGAN RELATIF" wajib tampil.
+    boxes.push({ name: 'panel-speed', x0: X0, y0: 372, x1: X1, y1: 644 });
+    panel(g, X0, 372, CW, 272, 6);
+    const chart = { x: X0 + 16, y: 396, w: CW - 32, h: 190 };
+    drawBarChart(g, chart, {
+      bars: [
+        { label: '1x CEPAT', v: 0.25, color: PALETTE.sage },
+        { label: '2x CEPAT', v: 1.0, color: PALETTE.terracotta },
+      ],
+      // TANPA panah tren: panah drawBarChart menyilang label nilai
+      // "1x GAYA ANGKAT" di atas batang kecil (temuan smoke test pilot).
+      unverified: false, arrow: false,
+    }, p);
+    // Label nilai di atas tiap batang (mengikuti tinggi batang saat tumbuh).
+    // Geometri drawBarChart: labelH 34, capH 0, plotH = h-34-8, plotY = y+6.
+    const plotH = chart.h - 34 - 8, plotY = chart.y + 6;
+    const gap = 14, bw = (chart.w - gap) / 2;
+    [['1x GAYA ANGKAT', 0.25, 0], ['4x GAYA ANGKAT', 1.0, 1]].forEach(([txt, v, i]) => {
+      const grow = clamp01(p * 1.4 - i * 0.08);
+      if (grow < 0.85) return;
+      const bh = Math.max(6, v * plotH * grow);
+      const bx = chart.x + i * (bw + gap);
+      inner.push(drawLabel(g, txt, bx + 8, plotY + plotH - bh - 8));
+    });
+    inner.push(drawLabel(g, 'PERBANDINGAN RELATIF', X0 + 16, 636));
+    boxes.push(drawSteps(g, X0, 660, CW, [
+      { num: '01', text: 'Dua kali lebih cepat' },
+      { num: '02', text: 'Empat kali gaya angkat' },
+      { num: '03', text: 'Lari sampai 300 km/jam' },
+    ], p));
+    return { boxes, inner };
+  }
+
+  if (kind === 'closing') {
+    // Shot 6 — penutup: kutipan payoff + ringkasan 3 langkah + blok
+    // "400 TON MELAYANG" + cameo Benih (maks 3/video — ini #3).
+    boxes.push(drawQuoteCard(g, X0, 372, CW,
+      'Saat gaya angkat mengalahkan berat, 400 ton pun melayang.', p));
+    boxes.push(drawSteps(g, X0, 454, 380, [
+      { num: '01', text: 'Tekanan mendorong ke atas' },
+      { num: '02', text: 'Udara didorong ke bawah' },
+      { num: '03', text: 'Cepat, gaya angkat membesar' },
+    ], p));
+    boxes.push(drawColorBlock(g, X0, 584, 380, 170, {
+      num: '400 TON', label: 'MELAYANG', sub: 'gaya angkat > berat',
+      color: PALETTE.sage,
+    }));
+    const cp = clamp((p - 0.6) / 0.2, 0, 1);
+    S.cameoBox = placeCameo(g, {
+      character: BENIH, pose: 'menunjuk', expression: 'senang',
+      pointDir: 'kiri', f: S.frame, progress: cp, hop: true, hopFrame: S.a + 22,
+    });
+    return { boxes, inner };
+  }
+
+  throw new Error('[layout] contentPilotCustom: S.custom tidak dikenal: ' + kind);
+}
+
 // ---------- registry preset (matriks §3.3: 2 komposisi per kategori) ----------
 export const PRESETS = {
   'sains-a': { category: 'sains', variant: 'A', name: 'Diagram aliran penuh', layout: contentPesawat },
@@ -643,4 +807,10 @@ export const PRESETS = {
   // Tema (bukan kategori baru — preset tema meminjam komposisi kategori):
   'teknologi-alt2': { category: 'teknologi', variant: 'Alt 2', name: 'Momen data blueprint', layout: contentTeknologiAlt2 },
   'ekonomi-alt3': { category: 'ekonomi', variant: 'Alt 3', name: 'Modul geometris 3 blok', layout: contentEkonomiAlt3 },
+  // Pilot "Kenapa Pesawat Bisa Terbang..." (Director v1, tingkat C):
+  // 4 komposisi kustom dari SATU fungsi contentPilotCustom (dispatch S.custom).
+  'pesawat-hook': { category: 'sains', variant: 'C-pilot', name: 'Hook kuantitas + karakter', layout: contentPilotCustom },
+  'sains-downwash': { category: 'sains', variant: 'C-pilot', name: 'Defleksi udara Newton', layout: contentPilotCustom },
+  'sains-speed': { category: 'sains', variant: 'C-pilot', name: 'Grafik kuadrat kecepatan', layout: contentPilotCustom },
+  'sains-closing': { category: 'sains', variant: 'C-pilot', name: 'Kutipan + ringkasan + cameo', layout: contentPilotCustom },
 };

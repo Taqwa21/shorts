@@ -22,6 +22,10 @@ __pycache__/
 .DS_Store
 *.log
 
+# Secret (kredensial — tidak pernah masuk git)
+# ELEVENLABS_API_KEY hanya lewat env var / file .env lokal (lihat .env.example).
+.env
+
 # PENGECUALIAN — file contoh yang HARUS tetap masuk git:
 # Pola /stills/*.jpg di atas hanya mengenai folder stills/ di root
 # (stills contact sheet per proyek), BUKAN example/soldier/stills.jpg,

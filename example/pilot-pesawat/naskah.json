@@ -1,0 +1,76 @@
+{
+ "title": "Kenapa Pesawat Bisa Terbang Padahal Berat Banget?",
+ "language": "id",
+ "words_per_second": 2.6,
+ "total_words": 154,
+ "estimated_duration_s": 61.3,
+ "shots": [
+  {
+   "shot": 1,
+   "role": "hook",
+   "intent": "question",
+   "text": "Bayangkan ini. Pesawat Boeing 747 beratnya hampir 400 ton — setara puluhan gajah dewasa. Tapi benda sebesar itu bisa terbang. Kok bisa?",
+   "emphasis": [
+    "400 ton",
+    "bisa terbang"
+   ],
+   "pause_after_s": 0.4
+  },
+  {
+   "shot": 2,
+   "role": "setup",
+   "intent": "mechanism",
+   "text": "Rahasianya ada di sayap. Saat pesawat bergerak maju, sayap membelah udara jadi dua aliran — satu lewat atas sayap, satu lewat bawah.",
+   "emphasis": [
+    "sayap",
+    "dua aliran"
+   ],
+   "pause_after_s": 0.3
+  },
+  {
+   "shot": 3,
+   "role": "explain-pressure",
+   "intent": "mechanism",
+   "text": "Bentuk sayap itu melengkung di atas. Udara yang lewat atas bergerak lebih cepat, tekanannya turun. Di bawah sayap, tekanannya lebih tinggi. Selisih tekanan ini mendorong sayap ke atas — itulah gaya angkat.",
+   "emphasis": [
+    "lebih cepat",
+    "tekanan",
+    "gaya angkat"
+   ],
+   "pause_after_s": 0.3
+  },
+  {
+   "shot": 4,
+   "role": "explain-newton",
+   "intent": "mechanism",
+   "text": "Tapi itu baru separuh cerita. Sayap juga membelokkan udara ke bawah. Dan setiap aksi ada reaksi: udara yang didorong ke bawah, mendorong sayap ke atas.",
+   "emphasis": [
+    "ke bawah",
+    "reaksi"
+   ],
+   "pause_after_s": 0.3
+  },
+  {
+   "shot": 5,
+   "role": "explain-speed",
+   "intent": "quantity",
+   "text": "Semakin cepat pesawat, semakin besar gaya angkatnya. Gaya angkat naik mengikuti kuadrat kecepatan — dua kali lebih cepat, empat kali lebih besar. Makanya pesawat harus berlari sampai sekitar 300 kilometer per jam sebelum lepas landas.",
+   "emphasis": [
+    "kuadrat kecepatan",
+    "300 kilometer per jam"
+   ],
+   "pause_after_s": 0.3
+  },
+  {
+   "shot": 6,
+   "role": "closing",
+   "intent": "concept",
+   "text": "Jadi, pesawat terbang bukan karena keajaiban. Sayap mengubah kecepatan menjadi gaya angkat — dan saat gaya angkat mengalahkan berat, 400 ton pun melayang.",
+   "emphasis": [
+    "bukan karena keajaiban",
+    "melayang"
+   ],
+   "pause_after_s": 0.5
+  }
+ ]
+}

@@ -1,0 +1,694 @@
+{
+  "slug": "pesawat-terbang",
+  "title": "Kenapa Pesawat Bisa Terbang Padahal Berat Banget?",
+  "episode": 1,
+  "director": "director-v1.0-rule-based",
+  "timing_source": "Whisper nyata (faster-whisper base int8, lang id): timestamp kata Whisper + teks naskah (difflib align) — VO Eric sementara pilot; jeda akhir shot dari naskah.json",
+  "facts_checked": [
+    {
+      "id": "F1",
+      "status": "terverifikasi",
+      "ok": true,
+      "claim": "Boeing 747-400 MTOW 875.000 lbs (~397 ton); 747-8 ~987.000 lbs (~448 ton). 'Hamp"
+    },
+    {
+      "id": "F2",
+      "status": "terverifikasi",
+      "ok": true,
+      "claim": "Kecepatan rotasi/lepas landas 747 umumnya ~160 knot (~296 km/jam); rentang 747-4"
+    },
+    {
+      "id": "F3",
+      "status": "terverifikasi",
+      "ok": true,
+      "claim": "Gaya angkat sebanding kuadrat kecepatan: kecepatan 2x lipat -> gaya angkat 4x li"
+    },
+    {
+      "id": "F4",
+      "status": "terverifikasi",
+      "ok": true,
+      "claim": "Dua penjelasan gaya angkat saling melengkapi (bukan bersaing): perbedaan tekanan"
+    },
+    {
+      "id": "F5",
+      "status": "terverifikasi (negatif)",
+      "ok": true,
+      "claim": "Mitos equal-transit (udara atas HARUS menyusul udara bawah di trailing edge) ada"
+    },
+    {
+      "id": "F6",
+      "status": "terverifikasi",
+      "ok": true,
+      "claim": "Sudut serang (angle of attack) menambah gaya angkat sampai sudut kritis; melewat"
+    },
+    {
+      "id": "F7",
+      "status": "terverifikasi",
+      "ok": true,
+      "claim": "Flap/slat (high-lift devices) memungkinkan lepas landas pada kecepatan lebih ren"
+    },
+    {
+      "id": "F5-larangan",
+      "ok": true,
+      "note": "naskah tidak memakai mitos equal-transit"
+    },
+    {
+      "id": "angka-F1",
+      "ok": true,
+      "note": "'400 ton' dipakai, terverifikasi (F1)"
+    },
+    {
+      "id": "angka-F2",
+      "ok": true,
+      "note": "'300 kilometer per jam' dipakai, terverifikasi (F2)"
+    },
+    {
+      "id": "angka-F3",
+      "ok": true,
+      "note": "'dua kali lebih cepat' dipakai, terverifikasi (F3)"
+    },
+    {
+      "id": "angka-F3",
+      "ok": true,
+      "note": "'empat kali' dipakai, terverifikasi (F3)"
+    }
+  ],
+  "total_words_counted": 154,
+  "total_words_naskah_json": 154,
+  "estimated_duration_s": 69.767,
+  "total_frames": 2093,
+  "fps": 30,
+  "cameo_total": 3,
+  "cameo_max": 3,
+  "history_prior_videos": 0,
+  "history_note": "history kosong sebelum pilot ini (video pertama) — skoring penalti berjalan dengan penalti 0; entri pilot ini ditulis ke history.json",
+  "diversity": {
+    "ok": true,
+    "distinct_approaches": [
+      "diagram",
+      "grafik",
+      "karakter",
+      "metafora"
+    ],
+    "approach_counts": {
+      "karakter": 2,
+      "metafora": 2,
+      "diagram": 3,
+      "grafik": 1
+    },
+    "tier_c_shots": 4,
+    "max_approach_share": 0.5,
+    "rotation_exception": "shot 2 dan 3 memakai preset sains-a berurutan — pengecualian tercatat di why shot 3, untuk gate manusia",
+    "notes": "diversity ok; pengecualian rotasi di atas tidak menggugurkan anggaran (pendekatan diagram dipakai 2/6 shot = 33%)"
+  },
+  "shots": [
+    {
+      "shot": 1,
+      "role": "hook",
+      "intent": "feeling",
+      "intent_raw": "question",
+      "entities": [
+        "berat",
+        "400 ton",
+        "gajah",
+        "747",
+        "boeing"
+      ],
+      "emphasis": [
+        "400 ton",
+        "bisa terbang"
+      ],
+      "text": "Bayangkan ini. Pesawat Boeing 747 beratnya hampir 400 ton — setara puluhan gajah dewasa. Tapi benda sebesar itu bisa terbang. Kok bisa?",
+      "approach": [
+        "karakter",
+        "metafora"
+      ],
+      "preset": "pesawat-hook",
+      "tier": "C",
+      "custom": "hook",
+      "theme": "alt1",
+      "motion": {
+        "camera": "dolly",
+        "transition": "cut",
+        "emphasis": "underline"
+      },
+      "cameo": false,
+      "character": "Benih (karakter utama di panel, bukan cameo)",
+      "title": [
+        {
+          "t": "Gimana sih"
+        },
+        {
+          "t": "400 ton bisa",
+          "accent": "400 ton"
+        },
+        {
+          "t": "terbang?",
+          "accent": "terbang?"
+        }
+      ],
+      "key": "Pesawat Boeing 747 beratnya hampir 400 ton — tapi benda sebesar itu bisa terbang.",
+      "frames": {
+        "a": 0,
+        "b": 343,
+        "total": 344
+      },
+      "timing": {
+        "speech_end_s": 10.54,
+        "pause_after_s": 0.92,
+        "total_s": 11.46
+      },
+      "scores": [
+        {
+          "preset": "pesawat-hook",
+          "tier": "C",
+          "custom": "hook",
+          "approaches": [
+            "karakter",
+            "metafora"
+          ],
+          "relevance": 9,
+          "penalty": 0,
+          "score": 9,
+          "reason": "hook kuantitas: Benih + angka besar 400 TON + perbandingan gajah mengikuti entitas [400 ton, gajah] dan emosi penasaran",
+          "penalty_notes": []
+        },
+        {
+          "preset": "psikologi-a",
+          "tier": "A",
+          "custom": null,
+          "approaches": [
+            "karakter"
+          ],
+          "relevance": 7,
+          "penalty": 0,
+          "score": 7,
+          "reason": "dua karakter bertanya (Penanya penasaran + Ilmuwan berpikir) membawa pertanyaan, tapi langkahnya berbingkai keputusan, bukan pesawat",
+          "penalty_notes": []
+        },
+        {
+          "preset": "sains-a",
+          "tier": "A",
+          "custom": null,
+          "approaches": [
+            "diagram"
+          ],
+          "relevance": 4,
+          "penalty": 0,
+          "score": 4,
+          "reason": "diagram airfoil terlalu dini untuk hook — mekanisme belum diperkenalkan",
+          "penalty_notes": []
+        }
+      ],
+      "why": "intent=feeling entities=['berat', '400 ton', 'gajah', '747', 'boeing']; pendekatan=karakter+metafora; hook kuantitas: Benih + angka besar 400 TON + perbandingan gajah mengikuti entitas [400 ton, gajah] dan emosi penasaran; preset pesawat-hook (tingkat C) skor 9 = relevansi 9 - penalti 0; Benih (karakter utama di panel, bukan cameo)"
+    },
+    {
+      "shot": 2,
+      "role": "setup",
+      "intent": "mechanism",
+      "intent_raw": "mechanism",
+      "entities": [
+        "sayap",
+        "udara",
+        "aliran"
+      ],
+      "emphasis": [
+        "sayap",
+        "dua aliran"
+      ],
+      "text": "Rahasianya ada di sayap. Saat pesawat bergerak maju, sayap membelah udara jadi dua aliran — satu lewat atas sayap, satu lewat bawah.",
+      "approach": [
+        "diagram"
+      ],
+      "preset": "sains-a",
+      "tier": "A",
+      "custom": null,
+      "theme": "alt1",
+      "motion": {
+        "camera": "settle",
+        "transition": "wipe"
+      },
+      "cameo": true,
+      "character": null,
+      "title": [
+        {
+          "t": "Gimana sih"
+        },
+        {
+          "t": "sayap",
+          "accent": "sayap"
+        },
+        {
+          "t": "membelah udara?"
+        }
+      ],
+      "key": "Saat pesawat bergerak maju, sayap membelah udara jadi dua aliran.",
+      "frames": {
+        "a": 344,
+        "b": 625,
+        "total": 282
+      },
+      "timing": {
+        "speech_end_s": 8.8,
+        "pause_after_s": 0.6,
+        "total_s": 9.4
+      },
+      "scores": [
+        {
+          "preset": "sains-a",
+          "tier": "A",
+          "custom": null,
+          "approaches": [
+            "diagram"
+          ],
+          "relevance": 10,
+          "penalty": 0,
+          "score": 10,
+          "reason": "airfoil + aliran atas/bawah = visual harfiah 'sayap membelah udara'",
+          "penalty_notes": []
+        },
+        {
+          "preset": "sains-b",
+          "tier": "A",
+          "custom": null,
+          "approaches": [
+            "diagram"
+          ],
+          "relevance": 3,
+          "penalty": 0,
+          "score": 3,
+          "reason": "eksperimen telur tidak ada hubungannya dengan aliran sayap",
+          "penalty_notes": []
+        },
+        {
+          "preset": "sains-downwash",
+          "tier": "C",
+          "custom": "downwash",
+          "approaches": [
+            "diagram"
+          ],
+          "relevance": 2,
+          "penalty": 0,
+          "score": 2,
+          "reason": "defleksi ke bawah belum dibahas di shot ini",
+          "penalty_notes": []
+        }
+      ],
+      "why": "intent=mechanism entities=['sayap', 'udara', 'aliran']; pendekatan=diagram; airfoil + aliran atas/bawah = visual harfiah 'sayap membelah udara'; preset sains-a (tingkat A) skor 10 = relevansi 10 - penalti 0; cameo Benih #1 dari maks 3"
+    },
+    {
+      "shot": 3,
+      "role": "explain-pressure",
+      "intent": "mechanism",
+      "intent_raw": "mechanism",
+      "entities": [
+        "sayap",
+        "udara",
+        "tekanan",
+        "gaya angkat",
+        "ke atas",
+        "lebih cepat",
+        "lebih tinggi"
+      ],
+      "emphasis": [
+        "lebih cepat",
+        "tekanan",
+        "gaya angkat"
+      ],
+      "text": "Bentuk sayap itu melengkung di atas. Udara yang lewat atas bergerak lebih cepat, tekanannya turun. Di bawah sayap, tekanannya lebih tinggi. Selisih tekanan ini mendorong sayap ke atas — itulah gaya angkat.",
+      "approach": [
+        "diagram"
+      ],
+      "preset": "sains-a",
+      "tier": "A",
+      "custom": null,
+      "theme": "alt1",
+      "motion": {
+        "camera": "settle",
+        "transition": "cut",
+        "emphasis": "underline"
+      },
+      "cameo": true,
+      "character": null,
+      "title": [
+        {
+          "t": "Gimana sih"
+        },
+        {
+          "t": "tekanan",
+          "accent": "tekanan"
+        },
+        {
+          "t": "mendorong ke atas?"
+        }
+      ],
+      "key": "Udara atas lebih cepat, tekanannya turun — selisih tekanan mendorong sayap ke atas.",
+      "frames": {
+        "a": 626,
+        "b": 1038,
+        "total": 413
+      },
+      "timing": {
+        "speech_end_s": 13.34,
+        "pause_after_s": 0.42,
+        "total_s": 13.76
+      },
+      "scores": [
+        {
+          "preset": "sains-a",
+          "tier": "A",
+          "custom": null,
+          "approaches": [
+            "diagram"
+          ],
+          "relevance": 10,
+          "penalty": 2,
+          "score": 8,
+          "reason": "airfoil + chip tekanan atas rendah / bawah tinggi + panah gaya angkat = isi narasi persis (klaim F4 terverifikasi)",
+          "penalty_notes": [
+            "preset sama dengan shot sebelumnya dalam video ini (-2)"
+          ]
+        },
+        {
+          "preset": "sains-b",
+          "tier": "A",
+          "custom": null,
+          "approaches": [
+            "diagram"
+          ],
+          "relevance": 2,
+          "penalty": 0,
+          "score": 2,
+          "reason": "eksperimen telur tidak menjelaskan tekanan sayap",
+          "penalty_notes": []
+        }
+      ],
+      "why": "intent=mechanism entities=['sayap', 'udara', 'tekanan', 'gaya angkat', 'ke atas', 'lebih cepat', 'lebih tinggi']; pendekatan=diagram; airfoil + chip tekanan atas rendah / bawah tinggi + panah gaya angkat = isi narasi persis (klaim F4 terverifikasi); preset sains-a (tingkat A) skor 8 = relevansi 10 - penalti 2; penalti: preset sama dengan shot sebelumnya dalam video ini (-2); PENGECUALIAN ROTASI: preset sama dengan shot sebelumnya (sains-a shot 2); diterima karena diagram airfoil+tekanan adalah inti mekanisme F4 dan kandidat lain <=2 — dicatat untuk gate manusia; kamera settle (bukan push): push memotong header + cameo Benih di ujung shot — aturan director: push hanya untuk shot tanpa cameo; cameo Benih #2 dari maks 3"
+    },
+    {
+      "shot": 4,
+      "role": "explain-newton",
+      "intent": "mechanism",
+      "intent_raw": "mechanism",
+      "entities": [
+        "sayap",
+        "udara",
+        "reaksi",
+        "ke bawah",
+        "ke atas"
+      ],
+      "emphasis": [
+        "ke bawah",
+        "reaksi"
+      ],
+      "text": "Tapi itu baru separuh cerita. Sayap juga membelokkan udara ke bawah. Dan setiap aksi ada reaksi: udara yang didorong ke bawah, mendorong sayap ke atas.",
+      "approach": [
+        "diagram"
+      ],
+      "preset": "sains-downwash",
+      "tier": "C",
+      "custom": "downwash",
+      "theme": "alt1",
+      "motion": {
+        "camera": "settle",
+        "transition": "wipe"
+      },
+      "cameo": false,
+      "character": null,
+      "title": [
+        {
+          "t": "Gimana sih"
+        },
+        {
+          "t": "udara",
+          "accent": "udara"
+        },
+        {
+          "t": "didorong ke bawah?"
+        }
+      ],
+      "key": "Sayap membelokkan udara ke bawah — dan setiap aksi ada reaksi ke atas.",
+      "frames": {
+        "a": 1039,
+        "b": 1342,
+        "total": 304
+      },
+      "timing": {
+        "speech_end_s": 9.66,
+        "pause_after_s": 0.48,
+        "total_s": 10.14
+      },
+      "scores": [
+        {
+          "preset": "sains-downwash",
+          "tier": "C",
+          "custom": "downwash",
+          "approaches": [
+            "diagram"
+          ],
+          "relevance": 9,
+          "penalty": 2,
+          "score": 7,
+          "reason": "tidak ada preset untuk defleksi udara ke bawah + reaksi ke atas; sains-a menjelaskan tekanan (Bernoulli), bukan defleksi (Newton)",
+          "penalty_notes": [
+            "pendekatan 'diagram' sudah dipakai >=2x di video ini (-2)"
+          ]
+        },
+        {
+          "preset": "teknologi-a",
+          "tier": "A",
+          "custom": null,
+          "approaches": [
+            "diagram"
+          ],
+          "relevance": 3,
+          "penalty": 2,
+          "score": 1,
+          "reason": "flow kotak-panah internet, isinya salah topik",
+          "penalty_notes": [
+            "pendekatan 'diagram' sudah dipakai >=2x di video ini (-2)"
+          ]
+        },
+        {
+          "preset": "sains-a",
+          "tier": "A",
+          "custom": null,
+          "approaches": [
+            "diagram"
+          ],
+          "relevance": 4,
+          "penalty": 4,
+          "score": 0,
+          "reason": "airfoil yang sama, tapi pesannya tekanan — bukan aksi-reaksi",
+          "penalty_notes": [
+            "preset sama dengan shot sebelumnya dalam video ini (-2)",
+            "pendekatan 'diagram' sudah dipakai >=2x di video ini (-2)"
+          ]
+        }
+      ],
+      "why": "intent=mechanism entities=['sayap', 'udara', 'reaksi', 'ke bawah', 'ke atas']; pendekatan=diagram; tidak ada preset untuk defleksi udara ke bawah + reaksi ke atas; sains-a menjelaskan tekanan (Bernoulli), bukan defleksi (Newton); preset sains-downwash (tingkat C) skor 7 = relevansi 9 - penalti 2; penalti: pendekatan 'diagram' sudah dipakai >=2x di video ini (-2)"
+    },
+    {
+      "shot": 5,
+      "role": "explain-speed",
+      "intent": "quantity",
+      "intent_raw": "quantity",
+      "entities": [
+        "gaya angkat",
+        "kecepatan",
+        "kuadrat",
+        "300 kilometer per jam",
+        "lebih cepat"
+      ],
+      "emphasis": [
+        "kuadrat kecepatan",
+        "300 kilometer per jam"
+      ],
+      "text": "Semakin cepat pesawat, semakin besar gaya angkatnya. Gaya angkat naik mengikuti kuadrat kecepatan — dua kali lebih cepat, empat kali lebih besar. Makanya pesawat harus berlari sampai sekitar 300 kilometer per jam sebelum lepas landas.",
+      "approach": [
+        "grafik"
+      ],
+      "preset": "sains-speed",
+      "tier": "C",
+      "custom": "speed",
+      "theme": "alt1",
+      "motion": {
+        "camera": "settle",
+        "transition": "wipe"
+      },
+      "cameo": false,
+      "character": null,
+      "title": [
+        {
+          "t": "Gimana sih"
+        },
+        {
+          "t": "makin cepat,",
+          "accent": "cepat,"
+        },
+        {
+          "t": "makin terangkat?"
+        }
+      ],
+      "key": "Gaya angkat naik mengikuti kuadrat kecepatan — dua kali lebih cepat, empat kali lebih besar.",
+      "frames": {
+        "a": 1343,
+        "b": 1800,
+        "total": 458
+      },
+      "timing": {
+        "speech_end_s": 14.62,
+        "pause_after_s": 0.64,
+        "total_s": 15.26
+      },
+      "scores": [
+        {
+          "preset": "sains-speed",
+          "tier": "C",
+          "custom": "speed",
+          "approaches": [
+            "grafik"
+          ],
+          "relevance": 9,
+          "penalty": 0,
+          "score": 9,
+          "reason": "tidak ada preset untuk grafik 1x->1x / 2x->4x; ekonomi-a memakai data warung/pasar yang salah; proporsi F3 terverifikasi, relatif",
+          "penalty_notes": []
+        },
+        {
+          "preset": "ekonomi-a",
+          "tier": "A",
+          "custom": null,
+          "approaches": [
+            "grafik"
+          ],
+          "relevance": 3,
+          "penalty": 0,
+          "score": 3,
+          "reason": "grafik batang ada tapi datanya (Warung/Pasar/Toko) bukan kecepatan",
+          "penalty_notes": []
+        },
+        {
+          "preset": "sains-b",
+          "tier": "A",
+          "custom": null,
+          "approaches": [
+            "diagram"
+          ],
+          "relevance": 2,
+          "penalty": 2,
+          "score": 0,
+          "reason": "eksperimen telur tidak menjelaskan kuadrat kecepatan",
+          "penalty_notes": [
+            "pendekatan 'diagram' sudah dipakai >=2x di video ini (-2)"
+          ]
+        }
+      ],
+      "why": "intent=quantity entities=['gaya angkat', 'kecepatan', 'kuadrat', '300 kilometer per jam', 'lebih cepat']; pendekatan=grafik; tidak ada preset untuk grafik 1x->1x / 2x->4x; ekonomi-a memakai data warung/pasar yang salah; proporsi F3 terverifikasi, relatif; preset sains-speed (tingkat C) skor 9 = relevansi 9 - penalti 0"
+    },
+    {
+      "shot": 6,
+      "role": "closing",
+      "intent": "concept",
+      "intent_raw": "concept",
+      "entities": [
+        "sayap",
+        "gaya angkat",
+        "kecepatan",
+        "melayang",
+        "keajaiban",
+        "berat",
+        "400 ton"
+      ],
+      "emphasis": [
+        "bukan karena keajaiban",
+        "melayang"
+      ],
+      "text": "Jadi, pesawat terbang bukan karena keajaiban. Sayap mengubah kecepatan menjadi gaya angkat — dan saat gaya angkat mengalahkan berat, 400 ton pun melayang.",
+      "approach": [
+        "metafora",
+        "karakter"
+      ],
+      "preset": "sains-closing",
+      "tier": "C",
+      "custom": "closing",
+      "theme": "alt1",
+      "motion": {
+        "camera": "dolly",
+        "transition": "wipe",
+        "emphasis": "underline"
+      },
+      "cameo": true,
+      "character": null,
+      "title": [
+        {
+          "t": "Gimana sih"
+        },
+        {
+          "t": "400 ton",
+          "accent": "400 ton"
+        },
+        {
+          "t": "pun melayang."
+        }
+      ],
+      "key": "Jadi, pesawat terbang bukan karena keajaiban — sayap mengubah kecepatan menjadi gaya angkat.",
+      "frames": {
+        "a": 1801,
+        "b": 2092,
+        "total": 292
+      },
+      "timing": {
+        "speech_end_s": 9.52,
+        "pause_after_s": 0.213,
+        "total_s": 9.733
+      },
+      "scores": [
+        {
+          "preset": "sains-closing",
+          "tier": "C",
+          "custom": "closing",
+          "approaches": [
+            "metafora",
+            "karakter"
+          ],
+          "relevance": 9,
+          "penalty": 0,
+          "score": 9,
+          "reason": "kutipan payoff + ringkasan 3 langkah + cameo Benih; tidak ada preset penutup — sains-a akan mengulang panel airfoil untuk ke-3 kalinya",
+          "penalty_notes": []
+        },
+        {
+          "preset": "sains-a",
+          "tier": "A",
+          "custom": null,
+          "approaches": [
+            "diagram",
+            "karakter"
+          ],
+          "relevance": 5,
+          "penalty": 2,
+          "score": 3,
+          "reason": "punya kutipan + langkah + cameo, tapi panel airfoil sudah dipakai shot 2 dan 3 — pengulangan ke-3 melemahkan penutup",
+          "penalty_notes": [
+            "pendekatan 'diagram' sudah dipakai >=2x di video ini (-2)"
+          ]
+        },
+        {
+          "preset": "psikologi-b",
+          "tier": "A",
+          "custom": null,
+          "approaches": [
+            "metafora"
+          ],
+          "relevance": 2,
+          "penalty": 0,
+          "score": 2,
+          "reason": "simpul kusut tidak ada hubungannya dengan penutup pesawat",
+          "penalty_notes": []
+        }
+      ],
+      "why": "intent=concept entities=['sayap', 'gaya angkat', 'kecepatan', 'melayang', 'keajaiban', 'berat', '400 ton']; pendekatan=metafora+karakter; kutipan payoff + ringkasan 3 langkah + cameo Benih; tidak ada preset penutup — sains-a akan mengulang panel airfoil untuk ke-3 kalinya; preset sains-closing (tingkat C) skor 9 = relevansi 9 - penalti 0; cameo Benih #3 dari maks 3"
+    }
+  ]
+}
