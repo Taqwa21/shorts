@@ -1,0 +1,98 @@
+{
+  "video": "poc2-shot",
+  "variant": "frugal",
+  "frame_size": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "thresholds": {
+    "freeze_diff": 0.5,
+    "freeze_max_run_frames": 3,
+    "contract_stride": 10,
+    "contract_min_mean_diff": 0.5,
+    "camera_min_mean_diff": 0.2
+  },
+  "text_regions": [],
+  "shots": [
+    {
+      "id": 1,
+      "name": "SHOT",
+      "start": 0,
+      "end": 149,
+      "elements": [
+        {
+          "name": "benih_leaves",
+          "role": "benih_leaves",
+          "region": [
+            470,
+            840,
+            680,
+            970
+          ]
+        },
+        {
+          "name": "benih_head",
+          "role": "benih_head",
+          "region": [
+            380,
+            1080,
+            700,
+            1260
+          ]
+        },
+        {
+          "name": "benih_body",
+          "role": "benih_body",
+          "region": [
+            340,
+            960,
+            810,
+            1430
+          ]
+        },
+        {
+          "name": "lengan_melambai",
+          "role": "hero",
+          "region": [
+            675,
+            1080,
+            810,
+            1240
+          ]
+        },
+        {
+          "name": "awan",
+          "role": "environment",
+          "region": [
+            540,
+            0,
+            1080,
+            160
+          ]
+        },
+        {
+          "name": "rumput_kanan",
+          "role": "environment",
+          "region": [
+            810,
+            960,
+            1080,
+            1290
+          ]
+        },
+        {
+          "name": "camera_probe",
+          "role": "camera",
+          "region": [
+            0,
+            800,
+            270,
+            960
+          ],
+          "min_mean_diff": 0.2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "voice_id": "cjVigY5qzO86Huf0OWal",
+  "voice_name": "Eric",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity": 0.75,
+    "style": 0.0,
+    "speed": 1.05
+  },
+  "characters": 782,
+  "credits_estimate": 860,
+  "out": "/home/hatch/workspace/gimana-sih-audit/tahap3/shorts/example/poc3-langit-biru/voice-5a7184303ebb87fe.mp3",
+  "duration_s": 50.82,
+  "cached": true,
+  "words_script": 121,
+  "words_whisper": 117
+}

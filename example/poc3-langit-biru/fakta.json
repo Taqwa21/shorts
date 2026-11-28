@@ -1,0 +1,61 @@
+{
+  "claims": [
+    {
+      "id": "F1",
+      "claim": "Cahaya matahari yang tampak putih sebenarnya campuran semua warna tampak, dari merah sampai ungu.",
+      "source": "umsu-langit-biru",
+      "status": "terverifikasi",
+      "keywords": [
+        "cahaya putih",
+        "campuran semua warna"
+      ]
+    },
+    {
+      "id": "F2",
+      "claim": "Hamburan Rayleigh: molekul nitrogen dan oksigen di atmosfer menghamburkan cahaya; intensitas hamburan berbanding terbalik dengan pangkat empat panjang gelombang, jadi cahaya biru (sekitar 450 nm) dihamburkan jauh lebih kuat daripada cahaya merah (sekitar 700 nm).",
+      "source": "nasa-sky-blue",
+      "status": "terverifikasi",
+      "keywords": [
+        "hamburan Rayleigh",
+        "dihamburkan paling kuat",
+        "450 nanometer"
+      ]
+    },
+    {
+      "id": "F3",
+      "claim": "Cahaya biru yang dihamburkan tersebar ke segala arah di seluruh langit, sehingga langit tampak biru dari mana saja kita melihatnya.",
+      "source": "umsu-langit-biru",
+      "status": "terverifikasi",
+      "keywords": [
+        "tersebar ke segala arah"
+      ]
+    },
+    {
+      "id": "F4",
+      "claim": "Ungu gelombangnya lebih pendek daripada biru sehingga seharusnya lebih mudah dihamburkan, tetapi langit tetap tampak biru karena mata manusia lebih sensitif terhadap biru daripada ungu, dan sebagian cahaya ungu diserap lapisan ozon.",
+      "source": "wirabuana-rayleigh",
+      "status": "terverifikasi",
+      "keywords": [
+        "bukan ungu",
+        "lebih peka pada biru",
+        "ozon"
+      ]
+    },
+    {
+      "id": "F5",
+      "claim": "Saat matahari terbit atau terbenam, cahaya menempuh lapisan atmosfer yang lebih tebal; sebagian besar cahaya biru sudah tersebar habis di perjalanan, sehingga yang tersisa sampai ke mata adalah merah dan jingga.",
+      "source": "nasa-sky-blue",
+      "status": "terverifikasi",
+      "keywords": [
+        "lebih tebal",
+        "tersisa merah dan jingga"
+      ]
+    },
+    {
+      "id": "F6",
+      "claim": "Mitos 'langit biru karena memantulkan warna laut' adalah SALAH — jangan dipakai. Langit biru karena hamburan cahaya di atmosfer, bukan pantulan laut.",
+      "source": "umsu-langit-biru",
+      "status": "terverifikasi (negatif)"
+    }
+  ]
+}

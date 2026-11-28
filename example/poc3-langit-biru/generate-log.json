@@ -1,0 +1,32 @@
+[
+  {
+    "step": "title-analysis",
+    "status": "OK",
+    "note": "slug=kenapa-langit-berwarna-biru kata-konten=langit,berwarna,biru",
+    "at": "2026-11-28T02:27:03.432243+00:00"
+  },
+  {
+    "step": "research",
+    "status": "OK",
+    "note": "dari --findings",
+    "at": "2026-11-28T02:27:03.504614+00:00"
+  },
+  {
+    "step": "script",
+    "status": "OK",
+    "note": "117 kata (~45.0 dtk), 7 shot",
+    "at": "2026-11-28T02:27:03.598918+00:00"
+  },
+  {
+    "step": "director-estimate",
+    "status": "OK",
+    "note": "7 shot, 1484 frame (~49.5 dtk), komposisi ['closeup', 'floating', 'kinetic', 'papercut', 'split', 'timeline']",
+    "at": "2026-11-28T02:27:03.794264+00:00"
+  },
+  {
+    "step": "scene-json-draft",
+    "status": "OK",
+    "note": "scene.json (estimasi)",
+    "at": "2026-11-28T02:27:03.868063+00:00"
+  }
+]

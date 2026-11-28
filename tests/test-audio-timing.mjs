@@ -69,6 +69,28 @@ const pAt400 = audioProgress(shot.audio, 400);
 check('progres audio != ramp linier (jeda frasa memengaruhi)', Math.abs(pAt400 - (400 - 360) / 60) > 0.005,
   `audio=${pAt400.toFixed(3)} vs linier=${((400 - 360) / 60).toFixed(3)}`);
 
+console.log('== audioProgress: monoton di jeda antar-frasa ==');
+// Frasa nyata (Whisper) punya jeda hening antar-frasa; progres TIDAK BOLEH
+// melompat ke beat terakhir lalu jatuh kembali (temuan TEST 1, 28 Nov 2026:
+// gajah scale hanya muncul di frame jeda f0095-105 lalu hilang lagi;
+// progres 0,333 -> 0,667 -> 0,335 dalam 15 frame).
+const gapPhrases = [
+  { text: 'Satu.', s: 0.0, e: 1.0 },
+  { text: 'Dua.', s: 1.5, e: 2.5 },
+  { text: 'Tiga.', s: 3.0, e: 4.0 },
+];
+const gapPlan = scheduleFromPhrases(gapPhrases, { fps: 30 });
+const gapShot = planToShot(gapPlan, 0, { id: 'gap' });
+let prevP = -1, mono = true, gapVal = null;
+for (let f = 0; f < gapPlan.totalFrames; f++) {
+  const p = audioProgress(gapShot.audio, f);
+  if (p < prevP - 1e-9) mono = false;
+  prevP = p;
+  if (f === 35) gapVal = p; // di tengah jeda beat 0 -> beat 1
+}
+check('progress monoton naik di semua frame (termasuk jeda)', mono);
+check('progress di jeda = akhir beat sebelumnya (1/3)', gapVal !== null && Math.abs(gapVal - 1 / 3) < 1e-9, `dapat ${gapVal}`);
+
 console.log('== determinisme ==');
 const again = scheduleFromPhrases(EXAMPLE_PHRASES_SLOW, { fps: 30 });
 check('jadwal sama bila dihitung 2x', JSON.stringify(again) === JSON.stringify(slow));

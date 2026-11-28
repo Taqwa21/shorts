@@ -1,0 +1,172 @@
+{
+ "source": "whisper-id word timestamps + teks naskah (difflib align)",
+ "duration_s": 50.82,
+ "frames30": 1525,
+ "total_words_script": 121,
+ "total_words_whisper": 117,
+ "shots": [
+  {
+   "shot": 1,
+   "role": "hook",
+   "phrases": [
+    {
+     "text": "Lihat ke atas di siang hari — langit berwarna biru.",
+     "s": 0.0,
+     "e": 3.26,
+     "emphasis": false
+    },
+    {
+     "text": "Tapi kenapa biru?",
+     "s": 3.66,
+     "e": 4.62,
+     "emphasis": true
+    },
+    {
+     "text": "Kenapa bukan hijau,",
+     "s": 5.06,
+     "e": 5.98,
+     "emphasis": false
+    },
+    {
+     "text": "atau ungu?",
+     "s": 5.98,
+     "e": 6.64,
+     "emphasis": false
+    }
+   ]
+  },
+  {
+   "shot": 2,
+   "role": "setup",
+   "phrases": [
+    {
+     "text": "Jawabannya ada di cahaya matahari.",
+     "s": 7.22,
+     "e": 9.0,
+     "emphasis": true
+    },
+    {
+     "text": "Cahaya putih itu sebenarnya campuran semua warna — dari merah sampai ungu.",
+     "s": 9.56,
+     "e": 14.06,
+     "emphasis": true
+    }
+   ]
+  },
+  {
+   "shot": 3,
+   "role": "explain",
+   "phrases": [
+    {
+     "text": "Begitu masuk atmosfer,",
+     "s": 14.56,
+     "e": 15.74,
+     "emphasis": false
+    },
+    {
+     "text": "cahaya itu dihamburkan oleh molekul udara.",
+     "s": 16.3,
+     "e": 18.54,
+     "emphasis": true
+    },
+    {
+     "text": "Cahaya biru dihamburkan paling kuat,",
+     "s": 19.3,
+     "e": 21.1,
+     "emphasis": true
+    },
+    {
+     "text": "karena panjang gelombangnya paling pendek.",
+     "s": 21.66,
+     "e": 23.76,
+     "emphasis": false
+    }
+   ]
+  },
+  {
+   "shot": 4,
+   "role": "explain",
+   "phrases": [
+    {
+     "text": "Lalu kenapa bukan ungu?",
+     "s": 24.28,
+     "e": 25.85,
+     "emphasis": true
+    },
+    {
+     "text": "Ungu gelombangnya lebih pendek lagi,",
+     "s": 25.85,
+     "e": 27.94,
+     "emphasis": false
+    },
+    {
+     "text": "tapi mata kita lebih peka pada biru — dan sebagian ungu diserap ozon.",
+     "s": 27.94,
+     "e": 32.4,
+     "emphasis": true
+    }
+   ]
+  },
+  {
+   "shot": 5,
+   "role": "insight",
+   "phrases": [
+    {
+     "text": "Saat matahari terbenam,",
+     "s": 33.14,
+     "e": 34.52,
+     "emphasis": false
+    },
+    {
+     "text": "cahaya menempuh atmosfer yang lebih tebal.",
+     "s": 34.72,
+     "e": 36.96,
+     "emphasis": true
+    },
+    {
+     "text": "Biru sudah tersebar habis di perjalanan — yang tersisa merah dan jingga.",
+     "s": 37.6,
+     "e": 41.74,
+     "emphasis": true
+    }
+   ]
+  },
+  {
+   "shot": 6,
+   "role": "conclusion",
+   "phrases": [
+    {
+     "text": "Jadi,",
+     "s": 42.2,
+     "e": 42.38,
+     "emphasis": false
+    },
+    {
+     "text": "langit biru bukan karena laut memantulkannya.",
+     "s": 42.48,
+     "e": 44.98,
+     "emphasis": true
+    },
+    {
+     "text": "Langit biru karena cahaya biru paling banyak dihamburkan ke segala arah.",
+     "s": 45.6,
+     "e": 49.12,
+     "emphasis": true
+    }
+   ]
+  },
+  {
+   "shot": 7,
+   "role": "closing",
+   "phrases": [
+    {
+     "text": "Coba lihat ke atas siang ini.",
+     "s": 49.56,
+     "e": 50.82,
+     "emphasis": true
+    }
+   ]
+  }
+ ],
+ "voice": "Eric"
+}

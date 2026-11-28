@@ -74,11 +74,19 @@ Lalu QC zona subtitle + cek visual tiap frame (lihat laporan FASE 1-E).
 
 ## Keterbatasan yang diketahui
 
-- Selama ~8 frame entrance expand (shot 5), teks footer kecil
+- ~~Selama ~8 frame entrance expand (shot 5), teks footer kecil
   ("GIMANA SIH? • EP. 01") melintas zona subtitle (maks 0,8% piksel
   zona, f0272/f0275) — teks terang kecil, subtitle tetap terbaca.
   Menghilangkannya butuh pivot skala di `main.js` (di luar mandat
-  Fase 1-E); dicatat untuk Fase 2/3.
+  Fase 1-E); dicatat untuk Fase 2/3.~~
+  DIPERBAIKI FASE 3: footer expand disembunyikan selama entrance
+  (overpaint warna latar via `maskFooter` + `expandFooterAlpha` di
+  `engine/shot-motion.js`, diterapkan di `story.js` + bucket key
+  `-ff`) lalu fade-in 6 frame. Investigasi Fase 3 membuktikan TIDAK
+  ADA pivot yang bisa menghindarinya (jendela desain di zona selama
+  entrance selalu lebih lebar dari pita kosong 833-956) — pivot bawah
+  malah lebih buruk (17,3% di f0270). Verifikasi smoke ulang f0270-
+  f0281: zona subtitle 0,0000% piksel asing di semua frame entrance.
 - Gajah di shot scale memang mungil (19 m vs 3 m) — zoom panel x7
   hanya muncul untuk Benih (objek <16 px); gajah 22 px tanpa panel.
 

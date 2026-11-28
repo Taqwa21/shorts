@@ -1,0 +1,118 @@
+{
+  "title": "Kenapa Langit Berwarna Biru?",
+  "language": "id",
+  "total_words": 117,
+  "words_per_second": 2.6,
+  "estimated_duration_s": 45.0,
+  "shots": [
+    {
+      "shot": 1,
+      "role": "hook",
+      "intent": "question",
+      "text": "Lihat ke atas di siang hari — langit berwarna biru. Tapi kenapa biru? Kenapa bukan hijau, atau ungu?",
+      "emphasis": [
+        "langit biru",
+        "kenapa biru"
+      ],
+      "pause_after_s": 0.4,
+      "facts": [
+        "F1"
+      ],
+      "tts_text": "Lihat ke atas di siang hari — langit berwarna biru. Tapi kenapa biru? Kenapa bukan hijau, atau ungu?"
+    },
+    {
+      "shot": 2,
+      "role": "setup",
+      "intent": "mechanism",
+      "text": "Jawabannya ada di cahaya matahari. Cahaya putih itu sebenarnya campuran semua warna — dari merah sampai ungu.",
+      "emphasis": [
+        "cahaya matahari",
+        "campuran semua warna"
+      ],
+      "pause_after_s": 0.3,
+      "facts": [
+        "F1"
+      ],
+      "tts_text": "Jawabannya ada di cahaya matahari. Cahaya putih itu sebenarnya campuran semua warna — dari merah sampai ungu."
+    },
+    {
+      "shot": 3,
+      "role": "explain",
+      "intent": "mechanism",
+      "text": "Begitu masuk atmosfer, cahaya itu dihamburkan oleh molekul udara. Cahaya biru dihamburkan paling kuat, karena panjang gelombangnya paling pendek.",
+      "emphasis": [
+        "dihamburkan",
+        "paling kuat"
+      ],
+      "pause_after_s": 0.3,
+      "facts": [
+        "F2"
+      ],
+      "tts_text": "Begitu masuk atmosfer, cahaya itu dihamburkan oleh molekul udara. Cahaya biru dihamburkan paling kuat, karena panjang gelombangnya paling pendek."
+    },
+    {
+      "shot": 4,
+      "role": "explain",
+      "intent": "mechanism",
+      "text": "Lalu kenapa bukan ungu? Ungu gelombangnya lebih pendek lagi, tapi mata kita lebih peka pada biru — dan sebagian ungu diserap ozon.",
+      "emphasis": [
+        "bukan ungu",
+        "lebih peka pada biru"
+      ],
+      "pause_after_s": 0.3,
+      "facts": [
+        "F4"
+      ],
+      "tts_text": "Lalu kenapa bukan ungu? Ungu gelombangnya lebih pendek lagi, tapi mata kita lebih peka pada biru — dan sebagian ungu diserap ozon."
+    },
+    {
+      "shot": 5,
+      "role": "insight",
+      "intent": "sequence",
+      "text": "Saat matahari terbenam, cahaya menempuh atmosfer yang lebih tebal. Biru sudah tersebar habis di perjalanan — yang tersisa merah dan jingga.",
+      "emphasis": [
+        "lebih tebal",
+        "tersisa merah dan jingga"
+      ],
+      "pause_after_s": 0.3,
+      "facts": [
+        "F5"
+      ],
+      "tts_text": "Saat matahari terbenam, cahaya menempuh atmosfer yang lebih tebal. Biru sudah tersebar habis di perjalanan — yang tersisa merah dan jingga."
+    },
+    {
+      "shot": 6,
+      "role": "conclusion",
+      "intent": "concept",
+      "text": "Jadi, langit biru bukan karena laut memantulkannya. Langit biru karena cahaya biru paling banyak dihamburkan ke segala arah.",
+      "emphasis": [
+        "bukan karena laut",
+        "cahaya biru"
+      ],
+      "pause_after_s": 0.4,
+      "facts": [
+        "F6",
+        "F3"
+      ],
+      "tts_text": "Jadi, langit biru bukan karena laut memantulkannya. Langit biru karena cahaya biru paling banyak dihamburkan ke segala arah."
+    },
+    {
+      "shot": 7,
+      "role": "closing",
+      "intent": "concept",
+      "text": "Coba lihat ke atas siang ini.",
+      "emphasis": [
+        "lihat ke atas"
+      ],
+      "pause_after_s": 0.5,
+      "facts": [
+        "F3"
+      ],
+      "tts_text": "Coba lihat ke atas siang ini."
+    }
+  ],
+  "tts_normalization": {
+    "note": "tts_text adalah teks KHUSUS TTS; 'text' asli tidak diubah.",
+    "replacements": []
+  }
+}

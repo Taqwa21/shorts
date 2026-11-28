@@ -23,7 +23,8 @@ import { EDITORIAL_LIGHTS, EDITORIAL_GRADE } from './palette.js';
 import { themeLights } from './themes.js';
 import { composeScene } from './compositions.js';
 import { registerProductionFonts } from './fonts.js';
-import { cameraFor, transitionOffset, underlineProgress, describeMotion } from './shot-motion.js';
+import { cameraFor, transitionOffset, underlineProgress, describeMotion, expandFooterAlpha, maskFooter } from './shot-motion.js';
+import { P as PALETTE } from './themes.js';
 import { overlapWipe, morph, expand } from './transitions.js';
 
 export const smooth = M.smooth;
@@ -202,7 +203,11 @@ export function actorsAt(f) {
   const anim = S.cameo ? `-a${Math.floor((f - S.a) / 5)}` : '';
   const wipeB = ((S.motion?.transition === 'wipe' || S.motion?.transition === 'overlap') && f <= S.a + 6)
     ? `-w${Math.floor((tr.wipeProgress ?? 0) * 6)}` : '';
-  const key = `${S.id}-${themeKey}-${q(progress, 1)}${anim}${wipeB}`;
+  // FASE 3: bucket footer-alpha untuk expand — kanvas kartu di-cache per
+  // key, jadi perubahan visibilitas footer (mask) butuh key ikut berubah,
+  // kalau tidak fade-in footer tertahan di cache lama.
+  const ffB = S.motion?.transition === 'expand' ? `-ff${Math.floor(expandFooterAlpha(S, f) * 3)}` : '';
+  const key = `${S.id}-${themeKey}-${q(progress, 1)}${anim}${wipeB}${ffB}`;
   // Skala aktor dari transisi baru: morph (objek "mendarat" dari skala
   // awal shared -> 1) dan expand (kartu membesar 0.6 -> 1) selama
   // 12 frame pertama shot. Bukan zoom dramatis (morph 0.94 -> 1).
@@ -220,7 +225,19 @@ export function actorsAt(f) {
   }
   const actors = [{
     key,
-    draw: (pen) => drawShot(pen, S2),
+    draw: (pen) => {
+      const res = drawShot(pen, S2);
+      // FASE 3 — footer expand: selama entrance, footer (desain 978-996)
+      // menyapu zona subtitle (terukur 0,54-0,80% piksel asing f0271-
+      // f0275); tidak ada pivot yang menghindarinya (lihat
+      // expandFooterAlpha di shot-motion.js). Footer disembunyikan
+      // dengan overpaint warna latar selama entrance + fade-in 6 frame
+      // setelahnya. Warna latar = cream (full-bleed) / paper ('card').
+      if (S.motion?.transition === 'expand') {
+        maskFooter(pen, res, expandFooterAlpha(S, f),
+          S.composition === 'card' ? PALETTE.paper : PALETTE.cream);
+      }
+    },
     x: 0, y, z: 0, s, blob: false, tint: '#ffffff', order: 2,
   }];
   // Transisi overlap: gambar juga kartu shot sebelumnya — di belakang

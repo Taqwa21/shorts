@@ -4,8 +4,9 @@
     {
       "slug": "pesawat-terbang",
       "title": "Kenapa Pesawat Bisa Terbang Padahal Berat Banget?",
-      "director": "director-v1.0-rule-based",
-      "opening_preset": "pesawat-hook",
+      "director": "director-v2.0-generic",
+      "opening_preset": null,
+      "opening_composition": "fullscreen",
       "themes": [
         "alt1",
         "alt1",
@@ -14,94 +15,109 @@
         "alt1",
         "alt1"
       ],
-      "cameo_total": 3,
+      "cameo_total": 2,
       "shots": [
         {
           "shot": 1,
-          "preset": "pesawat-hook",
-          "tier": "C",
+          "preset": null,
+          "composition": "fullscreen",
+          "section": "HOOK",
+          "tier": "A",
           "theme": "alt1",
           "motion": {
-            "camera": "dolly",
+            "camera": "dollyWide",
             "transition": "cut",
             "emphasis": "underline"
           },
           "approach": [
-            "karakter",
+            "objek",
             "metafora"
           ],
-          "character": true
+          "character": false
         },
         {
           "shot": 2,
-          "preset": "sains-a",
+          "preset": null,
+          "composition": "closeup",
+          "section": "SETUP",
           "tier": "A",
           "theme": "alt1",
           "motion": {
             "camera": "settle",
-            "transition": "wipe"
+            "transition": "morph"
           },
           "approach": [
-            "diagram"
+            "diagram",
+            "objek"
           ],
           "character": false
         },
         {
           "shot": 3,
-          "preset": "sains-a",
+          "preset": null,
+          "composition": "split",
+          "section": "EXPLANATION",
           "tier": "A",
           "theme": "alt1",
           "motion": {
-            "camera": "settle",
-            "transition": "cut",
+            "camera": "pan",
+            "transition": "overlap",
             "emphasis": "underline"
           },
           "approach": [
-            "diagram"
-          ],
-          "character": false
-        },
-        {
-          "shot": 4,
-          "preset": "sains-downwash",
-          "tier": "C",
-          "theme": "alt1",
-          "motion": {
-            "camera": "settle",
-            "transition": "wipe"
-          },
-          "approach": [
-            "diagram"
-          ],
-          "character": false
-        },
-        {
-          "shot": 5,
-          "preset": "sains-speed",
-          "tier": "C",
-          "theme": "alt1",
-          "motion": {
-            "camera": "settle",
-            "transition": "wipe"
-          },
-          "approach": [
+            "diagram",
             "grafik"
           ],
           "character": false
         },
         {
-          "shot": 6,
-          "preset": "sains-closing",
-          "tier": "C",
+          "shot": 4,
+          "preset": null,
+          "composition": "before-after",
+          "section": "EXPLANATION",
+          "tier": "A",
           "theme": "alt1",
           "motion": {
-            "camera": "dolly",
-            "transition": "wipe",
+            "camera": "settle",
+            "transition": "morph"
+          },
+          "approach": [
+            "diagram",
+            "comparison"
+          ],
+          "character": false
+        },
+        {
+          "shot": 5,
+          "preset": null,
+          "composition": "kinetic",
+          "section": "DEEPER_INSIGHT",
+          "tier": "A",
+          "theme": "alt1",
+          "motion": {
+            "camera": "settle",
+            "transition": "cut"
+          },
+          "approach": [
+            "grafik",
+            "karakter"
+          ],
+          "character": false
+        },
+        {
+          "shot": 6,
+          "preset": null,
+          "composition": "wide",
+          "section": "CLOSING",
+          "tier": "A",
+          "theme": "alt1",
+          "motion": {
+            "camera": "reframe",
+            "transition": "overlap",
             "emphasis": "underline"
           },
           "approach": [
-            "metafora",
-            "karakter"
+            "metafora"
           ],
           "character": false
         }

@@ -1,0 +1,207 @@
+{
+ "duration": 51.22322,
+ "frames30": 1537,
+ "source": "whisper-id",
+ "segments": [
+  [
+   0.0,
+   1.643673
+  ],
+  [
+   2.008481,
+   3.259433
+  ],
+  [
+   3.584739,
+   3.682789
+  ],
+  [
+   3.803946,
+   4.615918
+  ],
+  [
+   5.036871,
+   6.673764
+  ],
+  [
+   7.183673,
+   9.024218
+  ],
+  [
+   9.477483,
+   12.370816
+  ],
+  [
+   12.766848,
+   14.068662
+  ],
+  [
+   14.592653,
+   15.850045
+  ],
+  [
+   16.243129,
+   18.634603
+  ],
+  [
+   19.244989,
+   21.036531
+  ],
+  [
+   21.794739,
+   23.680567
+  ],
+  [
+   24.398118,
+   25.519433
+  ],
+  [
+   26.389093,
+   28.021088
+  ],
+  [
+   28.339683,
+   30.053991
+  ],
+  [
+   30.570839,
+   32.345147
+  ],
+  [
+   33.244036,
+   36.94619
+  ],
+  [
+   37.652971,
+   39.578685
+  ],
+  [
+   40.0261,
+   41.762834
+  ],
+  [
+   42.189297,
+   45.022132
+  ],
+  [
+   45.571338,
+   49.017528
+  ],
+  [
+   49.579841,
+   50.877483
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Lihat ke atas di siang hari,",
+   "s": 0.0,
+   "e": 1.56
+  },
+  {
+   "text": "langit perwarna biru.",
+   "s": 2.14,
+   "e": 3.26
+  },
+  {
+   "text": "Tapi kenapa biru?",
+   "s": 3.66,
+   "e": 4.62
+  },
+  {
+   "text": "Kenapa bukan hijau atau umu?",
+   "s": 5.06,
+   "e": 6.64
+  },
+  {
+   "text": "Jawabannya ada di Cahaya Matahari.",
+   "s": 7.22,
+   "e": 9.0
+  },
+  {
+   "text": "Cahaya putih itu sebenarnya campuran semua warna dari merah sampai umu.",
+   "s": 9.56,
+   "e": 14.06
+  },
+  {
+   "text": "Begitu masuk atmosfer,",
+   "s": 14.56,
+   "e": 15.74
+  },
+  {
+   "text": "Cahaya itu dihamburkan oleh molekul udara.",
+   "s": 16.3,
+   "e": 18.54
+  },
+  {
+   "text": "Cahaya biru dihamburkan paling kuat.",
+   "s": 19.3,
+   "e": 21.1
+  },
+  {
+   "text": "Karena panjang gelombangnya paling pendek.",
+   "s": 21.66,
+   "e": 23.76
+  },
+  {
+   "text": "Lalu kenapa bukan umu?",
+   "s": 24.28,
+   "e": 25.52
+  },
+  {
+   "text": "Umu gelombangnya lebih pendek lagi.",
+   "s": 26.2,
+   "e": 27.94
+  },
+  {
+   "text": "Tapi mata kita lebih peka pada biru,",
+   "s": 27.94,
+   "e": 30.08
+  },
+  {
+   "text": "dan sebagian umu diserap ozon.",
+   "s": 30.4,
+   "e": 32.4
+  },
+  {
+   "text": "Saat Matahari terbenam,",
+   "s": 33.14,
+   "e": 34.52
+  },
+  {
+   "text": "Cahaya menempuh atmosfer yang lebih tebal.",
+   "s": 34.72,
+   "e": 36.96
+  },
+  {
+   "text": "Biru sudah tersebar habis di perjalanan,",
+   "s": 37.6,
+   "e": 39.6
+  },
+  {
+   "text": "yang tersisa merah dan jingga.",
+   "s": 40.02,
+   "e": 41.74
+  },
+  {
+   "text": "Jadi,",
+   "s": 42.2,
+   "e": 42.38
+  },
+  {
+   "text": "langit biru bukan karena laut memantulkannya,",
+   "s": 42.48,
+   "e": 44.98
+  },
+  {
+   "text": "langit biru karena Cahaya biru paling banyak dihamburkan ke segala arah.",
+   "s": 45.6,
+   "e": 49.12
+  },
+  {
+   "text": "Coba lihat ke atas siang ini.",
+   "s": 49.56,
+   "e": 50.82
+  }
+ ]
+}

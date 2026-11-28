@@ -3,22 +3,32 @@
 
 Usage:
     python3 tools/mix.py voice.mp3 music.wav sfx.wav [--out mix.wav]
+    python3 tools/mix.py voice.mp3 music.wav sfx.wav --no-duck
+    python3 tools/mix.py voice.mp3 music.wav sfx.wav --duck-depth-db 12
 
-Kontrak (SKILL.md §4.7):
+Kontrak (SKILL.md §4.7 + Fase 4 §10):
   * Input : voice (MP3/WAV, sumber timing), music.wav dan sfx.wav
-            (stem mono 48 kHz 16-bit dari audio.py — BUKAN campuran).
+            (stem mono 48 kHz 16-bit dari bgm.py / sfx.py — BUKAN campuran).
   * Output: mix.wav, mono 48 kHz 16-bit, durasi = durasi voice.
             finish.sh nanti menjalankan loudnorm di atas mix.wav ini
             (mix.wav lama di finish.sh adalah hasil loudnorm, bukan
             input — lihat catatan di akhir file ini / laporan Fase 1).
   * Musik tepat 50% level voice (-6.02 dB), SFX <= 50% level voice
     DAN peak-nya <= 0.7x peak voice.
-  * TANPA ducking, TANPA kompresi, TANPA tanh: satu gain linear
-    konstan per stem untuk seluruh durasi.
-  * Satu-satunya pemrosesan level akhir adalah peak limiter linear:
-    jika peak campuran > 0.99, SELURUH campuran dikali satu gain
-    yang sama sampai peak = 0.99, sehingga rasio antar stem tidak
-    berubah. Lalu fade out linear 0.04 detik di akhir.
+  * AUTO-DUCKING (Fase 4, default AKTIF): gain musik mengikuti
+    envelope VO — sidechain sederhana berbasis envelope follower,
+    BUKAN sekadar gain statis. Saat VO aktif, musik diturunkan
+    --duck-depth-db (default 12 dB); saat VO diam, musik kembali ke
+    level dasar sehingga jeda hening terisi BGM (bukan sunyi total).
+    Attack cepat (10 ms) supaya musik langsung mengalah saat VO
+    mulai; release lambat (300 ms) supaya musik naik perlahan dan
+    tidak "bernapas" di jeda antar kata. --no-duck mengembalikan
+    perilaku lama (satu gain linear konstan per stem).
+  * TANPA kompresi, TANPA tanh: satu-satunya pemrosesan level akhir
+    adalah peak limiter linear: jika peak campuran > 0.99, SELURUH
+    campuran dikali satu gain yang sama sampai peak = 0.99, sehingga
+    rasio antar stem tidak berubah. Lalu fade out linear 0.04 detik
+    di akhir.
 
 Rumus gated RMS (didokumentasikan di sini, dipakai untuk voice,
 music, dan sfx dengan cara yang sama, masing-masing memakai gate
@@ -69,6 +79,12 @@ SFX_RMS_RATIO = 0.5     # -6.02 dB
 SFX_PEAK_RATIO = 0.7
 PEAK_LIMIT = 0.99
 FADE_SEC = 0.04
+# Auto-ducking (Fase 4): envelope follower pada VO.
+DUCK_HOP = int(0.01 * SR)      # 10 ms per langkah envelope
+DUCK_DEPTH_DB = 12.0           # musik turun 12 dB saat VO aktif
+DUCK_ATTACK_MS = 10.0          # musik mengalah secepat ini
+DUCK_RELEASE_MS = 300.0        # musik kembali sepelan ini
+DUCK_VOICE_THRESH_DB = -35.0   # di bawah ini (relatif peak VO) = diam
 
 
 def fail(msg):
@@ -132,6 +148,50 @@ def fit_length(x, n):
     return out
 
 
+def ducking_gain(voice, depth_db=DUCK_DEPTH_DB,
+                 attack_ms=DUCK_ATTACK_MS, release_ms=DUCK_RELEASE_MS,
+                 voice_thresh_db=DUCK_VOICE_THRESH_DB):
+    """Kurva gain musik (0..1) yang mengikuti envelope VO.
+
+    Envelope follower: RMS per 10 ms -> target 10^(-depth/20) saat VO
+    aktif, 1.0 saat VO diam -> smoothing satu-pole dengan attack cepat
+    (musik langsung mengalah) dan release lambat (musik naik perlahan,
+    tidak "bernapas" di jeda antar kata). Kembalikan array gain per
+    sampel (float32), plus statistik (gain rata-rata saat VO aktif/diam).
+    """
+    n = len(voice)
+    if n == 0:
+        return np.ones(0, dtype=np.float32), 1.0, 1.0
+    peak = float(np.max(np.abs(voice)))
+    thresh = peak * 10 ** (voice_thresh_db / 20.0) if peak > 0 else 0.0
+    duck_factor = 10 ** (-depth_db / 20.0)
+    # Envelope RMS per hop.
+    n_hops = int(math.ceil(n / DUCK_HOP))
+    env = np.zeros(n_hops, dtype=np.float64)
+    for h in range(n_hops):
+        frame = voice[h * DUCK_HOP:(h + 1) * DUCK_HOP]
+        if len(frame):
+            env[h] = float(np.sqrt(np.mean(frame.astype(np.float64) ** 2)))
+    active = env >= thresh
+    # Smoothing satu-pole: koefisien per hop.
+    a_att = 1.0 - math.exp(-DUCK_HOP / SR / (attack_ms / 1000.0))
+    a_rel = 1.0 - math.exp(-DUCK_HOP / SR / (release_ms / 1000.0))
+    gain_hop = np.ones(n_hops, dtype=np.float64)
+    g = 1.0
+    for h in range(n_hops):
+        target = duck_factor if active[h] else 1.0
+        a = a_att if target < g else a_rel
+        g += a * (target - g)
+        gain_hop[h] = g
+    # Upsample ke per-sampel (interpolasi linier antar hop).
+    centers = (np.arange(n_hops) + 0.5) * DUCK_HOP
+    xs = np.arange(n)
+    gain = np.interp(xs, centers, gain_hop).astype(np.float32)
+    gain_active = float(np.mean(gain_hop[active])) if active.any() else 1.0
+    gain_silent = float(np.mean(gain_hop[~active])) if (~active).any() else 1.0
+    return gain, gain_active, gain_silent
+
+
 def write_wav(path, x):
     pcm = (np.clip(x, -1.0, 1.0) * 32767).astype(np.int16)
     with wave.open(path, "wb") as w:
@@ -143,12 +203,18 @@ def write_wav(path, x):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(
-        description="Mix voice + music stem + SFX stem (SKILL.md §4.7): "
-                    "musik -6.02 dB dari voice, tanpa ducking/kompresi.")
+        description="Mix voice + music stem + SFX stem (SKILL.md §4.7 + "
+                    "Fase 4: auto-ducking musik mengikuti envelope VO).")
     ap.add_argument("voice", help="voiceover, mis. voice.mp3")
     ap.add_argument("music", help="stem musik, mis. music.wav")
     ap.add_argument("sfx", help="stem SFX, mis. sfx.wav")
     ap.add_argument("--out", default="mix.wav", help="output WAV (default: mix.wav)")
+    ap.add_argument("--no-duck", action="store_true",
+                    help="matikan auto-ducking (perilaku lama: gain musik konstan)")
+    ap.add_argument("--duck-depth-db", type=float, default=DUCK_DEPTH_DB,
+                    help=f"penurunan musik saat VO aktif, dB (default {DUCK_DEPTH_DB})")
+    ap.add_argument("--duck-attack-ms", type=float, default=DUCK_ATTACK_MS)
+    ap.add_argument("--duck-release-ms", type=float, default=DUCK_RELEASE_MS)
     args = ap.parse_args(argv)
 
     import os
@@ -178,7 +244,24 @@ def main(argv=None):
     else:
         gain_s = 0.0
 
-    mix = voice + music * np.float32(gain_m) + sfx * np.float32(gain_s)
+    # Auto-ducking (Fase 4): musik dikali kurva gain mengikuti envelope VO.
+    # SFX TIDAK di-duck (pendek + disengaja di momen yang ditandai).
+    duck_info = ""
+    if args.no_duck or gain_m == 0.0:
+        music_mixed = music * np.float32(gain_m)
+        duck_info = "ducking: MATI (--no-duck / musik sunyi)"
+    else:
+        duck_curve, g_active, g_silent = ducking_gain(
+            voice, depth_db=args.duck_depth_db,
+            attack_ms=args.duck_attack_ms, release_ms=args.duck_release_ms)
+        music_mixed = music * np.float32(gain_m) * duck_curve
+        duck_info = (f"ducking: AKTIF depth={args.duck_depth_db:.0f}dB "
+                     f"attack={args.duck_attack_ms:.0f}ms "
+                     f"release={args.duck_release_ms:.0f}ms, "
+                     f"gain musik rata-rata saat VO aktif {g_active:.3f} "
+                     f"vs saat diam {g_silent:.3f}")
+
+    mix = voice + music_mixed + sfx * np.float32(gain_s)
 
     mix_peak_before = float(np.max(np.abs(mix))) if len(mix) else 0.0
     limiter_gain = 1.0
@@ -210,6 +293,7 @@ def main(argv=None):
     print(f"mix   : peak sebelum limiter {mix_peak_before:.4f}, "
           f"limiter gain {limiter_gain:.4f}, peak akhir {mix_peak:.4f} "
           f"(batas {PEAK_LIMIT})")
+    print(f"duck  : {duck_info}")
     print(f"durasi: {len(voice) / SR:.3f} detik, out: {args.out}")
     return 0
 

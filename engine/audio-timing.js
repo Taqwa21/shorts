@@ -121,7 +121,18 @@ export function audioProgress(plan, frame) {
   // sebelum shot berakhir (seperti ramp Tahap 2 yang mencapai 1 di b-2).
   if (f >= plan.totalFrames - 1) return 1;
   const n = plan.beats.length;
-  const beat = plan.beats.find((b) => f >= b.startFrame && f < b.endFrame) || plan.beats[n - 1];
+  const beat = plan.beats.find((b) => f >= b.startFrame && f < b.endFrame);
+  if (!beat) {
+    // Jeda antar-frasa (gap): TAHAN progres di akhir beat sebelumnya.
+    // Fallback lama (beat terakhir) membuat progres MELOMPAT ke (n-1)/n
+    // lalu JATUH kembali saat beat berikut mulai — draw-on mundur dan
+    // elemen berkedip di tiap jeda (temuan TEST 1, 28 Nov 2026: gajah
+    // scale hanya muncul di frame jeda f0095-105 lalu hilang lagi;
+    // progres 0,333 -> 0,667 -> 0,335 dalam 15 frame).
+    const prev = [...plan.beats].reverse().find((b) => f >= b.endFrame);
+    if (!prev) return 0; // sebelum beat pertama
+    return clamp01((prev.index + 1) / n);
+  }
   const within = clamp01((f - beat.startFrame) / Math.max(1, beat.endFrame - beat.startFrame));
   return clamp01((beat.index + smooth(within)) / n);
 }

@@ -1,0 +1,3471 @@
+{
+  "slug": "kenapa-langit-berwarna-biru",
+  "title": "Kenapa Langit Berwarna Biru?",
+  "episode": 3,
+  "category": "SAINS",
+  "director": "director-v2.0-generic",
+  "timing_source": "estimasi naskah: 2.6 kata/detik + jeda antar-frasa 0.15 dtk + jeda akhir shot dari naskah.json — BUKAN frasa Whisper; ganti setelah VO nyata",
+  "facts_checked": [
+    {
+      "id": "F1",
+      "status": "terverifikasi",
+      "ok": true,
+      "claim": "Cahaya matahari yang tampak putih sebenarnya campuran semua warna tampak, dari m"
+    },
+    {
+      "id": "F2",
+      "status": "terverifikasi",
+      "ok": true,
+      "claim": "Hamburan Rayleigh: molekul nitrogen dan oksigen di atmosfer menghamburkan cahaya"
+    },
+    {
+      "id": "F3",
+      "status": "terverifikasi",
+      "ok": true,
+      "claim": "Cahaya biru yang dihamburkan tersebar ke segala arah di seluruh langit, sehingga"
+    },
+    {
+      "id": "F4",
+      "status": "terverifikasi",
+      "ok": true,
+      "claim": "Ungu gelombangnya lebih pendek daripada biru sehingga seharusnya lebih mudah dih"
+    },
+    {
+      "id": "F5",
+      "status": "terverifikasi",
+      "ok": true,
+      "claim": "Saat matahari terbit atau terbenam, cahaya menempuh lapisan atmosfer yang lebih "
+    },
+    {
+      "id": "F6",
+      "status": "terverifikasi (negatif)",
+      "ok": true,
+      "claim": "Mitos 'langit biru karena memantulkan warna laut' adalah SALAH — jangan dipakai."
+    },
+    {
+      "id": "larangan-mitos",
+      "ok": true,
+      "note": "naskah tidak memakai istilah klaim negatif",
+      "forbidden_terms": [
+        "langit biru karena memantulkan warna laut"
+      ]
+    },
+    {
+      "id": "angka-disebut",
+      "ok": true,
+      "note": "tidak ada angka di naskah"
+    }
+  ],
+  "total_words_counted": 117,
+  "total_words_naskah_json": 117,
+  "estimated_duration_s": 49.467,
+  "total_frames": 1484,
+  "fps": 30,
+  "cameo_total": 2,
+  "cameo_max": 3,
+  "history_prior_videos": 2,
+  "history_note": "penalti diversity antar-video aktif (2 video sebelumnya di history)",
+  "diversity": {
+    "ok": false,
+    "distinct_approaches": [
+      "diagram",
+      "grafik",
+      "karakter",
+      "metafora",
+      "objek",
+      "timeline"
+    ],
+    "approach_counts": {
+      "metafora": 1,
+      "objek": 4,
+      "diagram": 3,
+      "grafik": 2,
+      "timeline": 1,
+      "karakter": 1
+    },
+    "distinct_compositions": [
+      "closeup",
+      "floating",
+      "kinetic",
+      "papercut",
+      "split",
+      "timeline"
+    ],
+    "composition_counts": {
+      "floating": 1,
+      "closeup": 2,
+      "split": 1,
+      "timeline": 1,
+      "papercut": 1,
+      "kinetic": 1
+    },
+    "max_approach_share": 0.571,
+    "max_composition_run": 1,
+    "tier_c_shots": 0,
+    "notes": "komposisi Fase 1 dipakai 6/7 shot; kartu lama 0x — diversity dinilai dari komposisi, bukan preset kartu"
+  },
+  "story_structure": {
+    "sections_present": [
+      "HOOK",
+      "SETUP",
+      "EXPLANATION",
+      "DEEPER_INSIGHT",
+      "CONCLUSION",
+      "CLOSING"
+    ],
+    "sections_missing": [],
+    "section_words": {
+      "HOOK": 17,
+      "SETUP": 16,
+      "EXPLANATION": 40,
+      "DEEPER_INSIGHT": 20,
+      "CONCLUSION": 18,
+      "CLOSING": 6
+    },
+    "section_budgets": {
+      "HOOK": 10,
+      "SETUP": 15,
+      "EXPLANATION": 45,
+      "DEEPER_INSIGHT": 25,
+      "CONCLUSION": 18,
+      "CLOSING": 12
+    },
+    "target_words": [
+      100,
+      125
+    ],
+    "target_duration_s": [
+      45,
+      55
+    ],
+    "warnings": [
+      "bagian HOOK: 17 kata > anggaran 10 kata",
+      "bagian SETUP: 16 kata > anggaran 15 kata"
+    ],
+    "beats": {
+      "progression": [
+        {
+          "shot": 1,
+          "section": "HOOK",
+          "escalation": "membuka rasa penasaran yang dijawab di bagian berikut"
+        },
+        {
+          "shot": 2,
+          "section": "SETUP",
+          "escalation": "memperkenalkan fenomena yang dijelaskan di bagian Explanation"
+        },
+        {
+          "shot": 3,
+          "section": "EXPLANATION",
+          "escalation": "menjelaskan mekanisme inti yang menjawab pertanyaan judul"
+        },
+        {
+          "shot": 4,
+          "section": "EXPLANATION",
+          "escalation": "menjelaskan mekanisme inti yang menjawab pertanyaan judul"
+        },
+        {
+          "shot": 5,
+          "section": "DEEPER_INSIGHT",
+          "escalation": "memberi bukti/fakta tambahan yang memperkuat penjelasan"
+        },
+        {
+          "shot": 6,
+          "section": "CONCLUSION",
+          "escalation": "mengikat penjelasan dan menjawab pertanyaan judul"
+        },
+        {
+          "shot": 7,
+          "section": "CLOSING",
+          "escalation": "menutup dengan payoff + ajakan partisipatif untuk penonton"
+        }
+      ],
+      "emotional_beat": {
+        "shot": 6,
+        "section": "CONCLUSION",
+        "signals": [
+          "payoff"
+        ]
+      },
+      "fiction_fact_separator": {
+        "shot": 6,
+        "sentence": "Jadi, langit biru bukan karena laut memantulkannya."
+      },
+      "participatory_cta": {
+        "shot": 7,
+        "text": "Coba lihat ke atas siang ini."
+      }
+    }
+  },
+  "shots": [
+    {
+      "shot": 1,
+      "role": "hook",
+      "section": "HOOK",
+      "intent": "feeling",
+      "intent_raw": "question",
+      "entities": [
+        "action",
+        "contrast",
+        "emphasis",
+        "environment",
+        "question",
+        "sky",
+        "time"
+      ],
+      "emphasis": [
+        "langit biru",
+        "kenapa biru"
+      ],
+      "text": "Lihat ke atas di siang hari — langit berwarna biru. Tapi kenapa biru? Kenapa bukan hijau, atau ungu?",
+      "approach": [
+        "metafora",
+        "objek"
+      ],
+      "composition": "floating",
+      "preset": null,
+      "tier": "A",
+      "custom": null,
+      "theme": "alt1",
+      "motion": {
+        "camera": "dolly",
+        "transition": "expand",
+        "emphasis": "underline"
+      },
+      "cameo": false,
+      "cameo_expression": null,
+      "cameo_pose": null,
+      "character": null,
+      "title": [
+        {
+          "t": "Gimana sih"
+        },
+        {
+          "t": "langit biru",
+          "accent": "langit biru"
+        },
+        {
+          "t": "Tapi kenapa biru?",
+          "accent": "Tapi kenapa biru?"
+        }
+      ],
+      "key": "Lihat ke atas di siang hari — langit berwarna biru.",
+      "visual": {
+        "floatItems": [
+          {
+            "object": "sun",
+            "cx": 0.3,
+            "cy": 0.28,
+            "w": 120,
+            "h": 120,
+            "phase": 0,
+            "rot": 0.05
+          },
+          {
+            "object": "cloud",
+            "cx": 0.72,
+            "cy": 0.24,
+            "w": 120,
+            "h": 60,
+            "phase": 2,
+            "rot": -0.04
+          },
+          {
+            "object": "benih",
+            "cx": 0.5,
+            "cy": 0.68,
+            "w": 110,
+            "h": 150,
+            "phase": 4,
+            "rot": 0.03
+          }
+        ]
+      },
+      "purpose": {
+        "explains": "Lihat ke atas di siang hari — langit berwarna biru.",
+        "shows": "floating: objek melayang naik-turun dengan bayangan lembut",
+        "main_object": "langit biru",
+        "visual_change": "objek melayang naik-turun mengikuti frame; bayangan lembut bergerak (kamera dolly, transisi expand)",
+        "narration_link": "membuka rasa penasaran yang dijawab di bagian berikut",
+        "next_transition": "expand ke shot berikut (cahaya matahari) — adegan membuka dari tengah"
+      },
+      "word_count": 17,
+      "section_budget_words": 10,
+      "over_budget": true,
+      "frames": {
+        "a": 0,
+        "b": 221,
+        "total": 222
+      },
+      "timing": {
+        "speech_end_s": 6.988,
+        "pause_after_s": 0.4,
+        "total_s": 7.388
+      },
+      "scores": [
+        {
+          "candidate": "floating",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "metafora",
+            "objek"
+          ],
+          "relevance": 21,
+          "penalty": 0,
+          "score": 21,
+          "eligible": true,
+          "reason": "objek melayang naik-turun dengan bayangan lembut",
+          "penalty_notes": [],
+          "why_not": [],
+          "visual": {
+            "floatItems": [
+              {
+                "object": "sun",
+                "cx": 0.3,
+                "cy": 0.28,
+                "w": 120,
+                "h": 120,
+                "phase": 0,
+                "rot": 0.05
+              },
+              {
+                "object": "cloud",
+                "cx": 0.72,
+                "cy": 0.24,
+                "w": 120,
+                "h": 60,
+                "phase": 2,
+                "rot": -0.04
+              },
+              {
+                "object": "benih",
+                "cx": 0.5,
+                "cy": 0.68,
+                "w": 110,
+                "h": 150,
+                "phase": 4,
+                "rot": 0.03
+              }
+            ]
+          }
+        },
+        {
+          "candidate": "interaction",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "karakter",
+            "objek"
+          ],
+          "relevance": 21,
+          "penalty": 0,
+          "score": 21,
+          "eligible": true,
+          "reason": "Benih berinteraksi dengan objek (menunjuk/mengamati)",
+          "penalty_notes": [],
+          "why_not": [],
+          "visual": {
+            "data": {
+              "object": "sun",
+              "objectLabel": "langit biru",
+              "expression": "terkejut"
+            }
+          }
+        },
+        {
+          "candidate": "kinetic",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "grafik",
+            "karakter"
+          ],
+          "relevance": 16,
+          "penalty": 0,
+          "score": 16,
+          "eligible": true,
+          "reason": "angka/kata besar muncul berurutan mengikuti narasi",
+          "penalty_notes": [],
+          "why_not": [],
+          "visual": {
+            "words": [
+              "LANGIT",
+              "BIRU",
+              "KENAPA"
+            ]
+          }
+        },
+        {
+          "candidate": "environmental",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "objek"
+          ],
+          "relevance": 9,
+          "penalty": 0,
+          "score": 9,
+          "eligible": true,
+          "reason": "lingkungan sebagai latar bercerita + objek kecil di dalamnya",
+          "penalty_notes": [],
+          "why_not": [],
+          "visual": {
+            "environment": "field",
+            "caption": "LANGIT BIRU"
+          }
+        },
+        {
+          "candidate": "split",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram",
+            "grafik"
+          ],
+          "relevance": 9,
+          "penalty": 0,
+          "score": 9,
+          "eligible": true,
+          "reason": "dua panel berdampingan dengan pembanding visual + label",
+          "penalty_notes": [],
+          "why_not": [],
+          "visual": {
+            "panels": [
+              {
+                "label": "ATAS",
+                "note": "Lihat ke atas di siang hari — langit berwarna biru.",
+                "object": "sun"
+              },
+              {
+                "label": "KENAPA BIRU",
+                "note": "kenapa biru? Kenapa bukan hijau, atau ungu?",
+                "object": "benih"
+              }
+            ]
+          }
+        },
+        {
+          "candidate": "before-after",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram",
+            "comparison"
+          ],
+          "relevance": 8,
+          "penalty": 0,
+          "score": 8,
+          "eligible": true,
+          "reason": "transformasi sebelum/sesudah dalam satu adegan",
+          "penalty_notes": [],
+          "why_not": [],
+          "visual": {
+            "data": {
+              "before": {
+                "kind": "bar-low",
+                "label": "SEBELUM"
+              },
+              "after": {
+                "kind": "bar-high",
+                "label": "SESUDAH"
+              },
+              "transformLabel": "BERUBAH"
+            }
+          }
+        },
+        {
+          "candidate": "timeline",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "timeline"
+          ],
+          "relevance": 9,
+          "penalty": 2,
+          "score": 7,
+          "eligible": true,
+          "reason": "garis waktu: peristiwa terungkap berurutan",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)"
+          ],
+          "why_not": [],
+          "visual": {
+            "data": {
+              "events": [
+                {
+                  "title": "Lihat ke atas",
+                  "desc": "di siang hari"
+                },
+                {
+                  "title": "langit berwarna biru",
+                  "desc": ""
+                },
+                {
+                  "title": "Tapi kenapa biru?",
+                  "desc": ""
+                },
+                {
+                  "title": "Kenapa bukan hijau,",
+                  "desc": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "candidate": "closeup",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram",
+            "objek"
+          ],
+          "relevance": 6,
+          "penalty": 2,
+          "score": 4,
+          "eligible": true,
+          "reason": "satu objek diperbesar memenuhi layar + 1 label penjelas",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)"
+          ],
+          "why_not": [],
+          "visual": {
+            "object": "timeline",
+            "closeupLabel": "Lihat ke atas di siang hari — langit berwarna biru.",
+            "events": [
+              {
+                "title": "Lihat ke atas",
+                "desc": "di siang hari"
+              },
+              {
+                "title": "langit berwarna biru",
+                "desc": ""
+              },
+              {
+                "title": "Tapi kenapa biru?",
+                "desc": ""
+              },
+              {
+                "title": "Kenapa bukan hijau,",
+                "desc": ""
+              }
+            ]
+          }
+        },
+        {
+          "candidate": "cutaway",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram"
+          ],
+          "relevance": 0,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "objek utuh + jendela zoom ke bagian dalam",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['inside']",
+            "butuh semua sinyal ['vehicle']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "diagram",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram"
+          ],
+          "relevance": 0,
+          "penalty": 2,
+          "score": -99,
+          "eligible": false,
+          "reason": "diagram berlabel generik yang tergambar bertahap",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['mechanism', 'flow']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "metaphor",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "metafora"
+          ],
+          "relevance": 19,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "metafora visual sebagai adegan (timbangan/pegas/balon)",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['metaphor', 'abstract']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "papercut",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "objek"
+          ],
+          "relevance": 26,
+          "penalty": 2,
+          "score": -99,
+          "eligible": false,
+          "reason": "pemandangan lapis kertas bertumpuk + Benih cutout",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)"
+          ],
+          "why_not": [
+            "komposisi pembuka video sebelumnya (gerbang anti-template)"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "wide",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "metafora"
+          ],
+          "relevance": 7,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "kata raksasa sebagai elemen desain + lanskap kecil di bawah",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['vehicle']",
+            "butuh semua sinyal ['vehicle']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "fullscreen",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "objek",
+            "metafora"
+          ],
+          "relevance": 24,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "ilustrasi full-bleed: langit + satu objek besar + aliran bergerak",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['vehicle']",
+            "butuh semua sinyal ['vehicle']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "process",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram",
+            "timeline"
+          ],
+          "relevance": 0,
+          "penalty": 2,
+          "score": -99,
+          "eligible": false,
+          "reason": "langkah berurutan sebagai adegan, dihubungkan panah alur",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['process', 'sequence', 'steps']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "scale",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "grafik",
+            "metafora"
+          ],
+          "relevance": 7,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "pembanding ukuran visual yang sesungguhnya, proporsional",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['scale-compare']"
+          ],
+          "visual": null
+        }
+      ],
+      "why": "intent=feeling entities=['action', 'contrast', 'emphasis', 'environment', 'question', 'sky', 'time']; bagian=HOOK (anggaran 10 kata, shot ini 17 kata); pendekatan=metafora+objek; objek melayang naik-turun dengan bayangan lembut; komposisi floating (tingkat A) skor 21 = relevansi 21 - penalti 0"
+    },
+    {
+      "shot": 2,
+      "role": "setup",
+      "section": "SETUP",
+      "intent": "mechanism",
+      "intent_raw": "mechanism",
+      "entities": [
+        "dialogue",
+        "emphasis",
+        "environment",
+        "experiment",
+        "mechanism",
+        "sky"
+      ],
+      "emphasis": [
+        "cahaya matahari",
+        "campuran semua warna"
+      ],
+      "text": "Jawabannya ada di cahaya matahari. Cahaya putih itu sebenarnya campuran semua warna — dari merah sampai ungu.",
+      "approach": [
+        "diagram",
+        "objek"
+      ],
+      "composition": "closeup",
+      "preset": null,
+      "tier": "A",
+      "custom": null,
+      "theme": "alt1",
+      "motion": {
+        "camera": "settle",
+        "transition": "morph"
+      },
+      "cameo": true,
+      "cameo_expression": "penasaran",
+      "cameo_pose": "menunjuk",
+      "character": null,
+      "title": [
+        {
+          "t": "Gimana sih"
+        },
+        {
+          "t": "cahaya matahari",
+          "accent": "cahaya matahari"
+        },
+        {
+          "t": "Cahaya putih sebenarnya?",
+          "accent": "Cahaya putih sebenarnya?"
+        }
+      ],
+      "key": "Cahaya putih itu sebenarnya campuran semua warna — dari merah sampai ungu.",
+      "visual": {
+        "object": "sun",
+        "closeupLabel": "Cahaya putih itu sebenarnya campuran semua warna — dari merah sampai ungu."
+      },
+      "purpose": {
+        "explains": "Cahaya putih itu sebenarnya campuran semua warna — dari merah sampai ungu.",
+        "shows": "closeup: satu objek diperbesar memenuhi layar + 1 label penjelas",
+        "main_object": "cahaya matahari",
+        "visual_change": "kamera mendekat ke objek; label penjelas muncul mengikuti narasi (kamera settle, transisi morph)",
+        "narration_link": "memperkenalkan fenomena yang dijelaskan di bagian Explanation",
+        "next_transition": "morph ke shot berikut (cahaya biru) — objek yang sama berubah bentuk melintasi cut"
+      },
+      "word_count": 16,
+      "section_budget_words": 15,
+      "over_budget": true,
+      "frames": {
+        "a": 222,
+        "b": 419,
+        "total": 198
+      },
+      "timing": {
+        "speech_end_s": 6.304,
+        "pause_after_s": 0.3,
+        "total_s": 6.604
+      },
+      "scores": [
+        {
+          "candidate": "closeup",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram",
+            "objek"
+          ],
+          "relevance": 32,
+          "penalty": 2,
+          "score": 30,
+          "eligible": true,
+          "reason": "satu objek diperbesar memenuhi layar + 1 label penjelas",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)"
+          ],
+          "why_not": [],
+          "visual": {
+            "object": "sun",
+            "closeupLabel": "Cahaya putih itu sebenarnya campuran semua warna — dari merah sampai ungu."
+          }
+        },
+        {
+          "candidate": "environmental",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "objek"
+          ],
+          "relevance": 24,
+          "penalty": 0,
+          "score": 24,
+          "eligible": true,
+          "reason": "lingkungan sebagai latar bercerita + objek kecil di dalamnya",
+          "penalty_notes": [],
+          "why_not": [],
+          "visual": {
+            "environment": "field",
+            "caption": "CAHAYA MATAHARI"
+          }
+        },
+        {
+          "candidate": "diagram",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram"
+          ],
+          "relevance": 25,
+          "penalty": 2,
+          "score": 23,
+          "eligible": true,
+          "reason": "diagram berlabel generik yang tergambar bertahap",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)"
+          ],
+          "why_not": [],
+          "visual": {
+            "data": {
+              "kind": "flow",
+              "nodes": [
+                {
+                  "title": "Jawabannya ada di",
+                  "sub": "cahaya matahari"
+                },
+                {
+                  "title": "Cahaya putih itu",
+                  "sub": "sebenarnya campuran semua warna"
+                },
+                {
+                  "title": "dari merah sampai",
+                  "sub": "ungu"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "candidate": "papercut",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "objek"
+          ],
+          "relevance": 22,
+          "penalty": 2,
+          "score": 20,
+          "eligible": true,
+          "reason": "pemandangan lapis kertas bertumpuk + Benih cutout",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)"
+          ],
+          "why_not": [],
+          "visual": {
+            "caption": "CAHAYA MATAHARI"
+          }
+        },
+        {
+          "candidate": "kinetic",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "grafik",
+            "karakter"
+          ],
+          "relevance": 8,
+          "penalty": 0,
+          "score": 8,
+          "eligible": true,
+          "reason": "angka/kata besar muncul berurutan mengikuti narasi",
+          "penalty_notes": [],
+          "why_not": [],
+          "visual": {
+            "words": [
+              "CAHAYA",
+              "MATAHARI",
+              "CAMPURAN"
+            ]
+          }
+        },
+        {
+          "candidate": "floating",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "metafora",
+            "objek"
+          ],
+          "relevance": 7,
+          "penalty": 4,
+          "score": 3,
+          "eligible": true,
+          "reason": "objek melayang naik-turun dengan bayangan lembut",
+          "penalty_notes": [
+            "komposisi sama dengan shot sebelumnya (-4)"
+          ],
+          "why_not": [],
+          "visual": {
+            "floatItems": [
+              {
+                "object": "sun",
+                "cx": 0.3,
+                "cy": 0.28,
+                "w": 120,
+                "h": 120,
+                "phase": 0,
+                "rot": 0.05
+              },
+              {
+                "object": "cloud",
+                "cx": 0.72,
+                "cy": 0.24,
+                "w": 120,
+                "h": 60,
+                "phase": 2,
+                "rot": -0.04
+              },
+              {
+                "object": "benih",
+                "cx": 0.5,
+                "cy": 0.68,
+                "w": 110,
+                "h": 150,
+                "phase": 4,
+                "rot": 0.03
+              }
+            ]
+          }
+        },
+        {
+          "candidate": "cutaway",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram"
+          ],
+          "relevance": 8,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "objek utuh + jendela zoom ke bagian dalam",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['inside']",
+            "butuh semua sinyal ['vehicle']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "metaphor",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "metafora"
+          ],
+          "relevance": 0,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "metafora visual sebagai adegan (timbangan/pegas/balon)",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['metaphor', 'abstract']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "timeline",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "timeline"
+          ],
+          "relevance": 6,
+          "penalty": 2,
+          "score": -99,
+          "eligible": false,
+          "reason": "garis waktu: peristiwa terungkap berurutan",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['time', 'sequence']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "wide",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "metafora"
+          ],
+          "relevance": 0,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "kata raksasa sebagai elemen desain + lanskap kecil di bawah",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['vehicle']",
+            "butuh semua sinyal ['vehicle']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "before-after",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram",
+            "comparison"
+          ],
+          "relevance": 6,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "transformasi sebelum/sesudah dalam satu adegan",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['change', 'contrast']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "fullscreen",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "objek",
+            "metafora"
+          ],
+          "relevance": 7,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "ilustrasi full-bleed: langit + satu objek besar + aliran bergerak",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['vehicle']",
+            "butuh semua sinyal ['vehicle']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "interaction",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "karakter",
+            "objek"
+          ],
+          "relevance": 25,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "Benih berinteraksi dengan objek (menunjuk/mengamati)",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['action']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "process",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram",
+            "timeline"
+          ],
+          "relevance": 8,
+          "penalty": 2,
+          "score": -99,
+          "eligible": false,
+          "reason": "langkah berurutan sebagai adegan, dihubungkan panah alur",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['process', 'sequence', 'steps']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "scale",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "grafik",
+            "metafora"
+          ],
+          "relevance": 7,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "pembanding ukuran visual yang sesungguhnya, proporsional",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['scale-compare']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "split",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram",
+            "grafik"
+          ],
+          "relevance": 8,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "dua panel berdampingan dengan pembanding visual + label",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['contrast', 'comparison', 'split']"
+          ],
+          "visual": null
+        }
+      ],
+      "why": "intent=mechanism entities=['dialogue', 'emphasis', 'environment', 'experiment', 'mechanism', 'sky']; bagian=SETUP (anggaran 15 kata, shot ini 16 kata); pendekatan=diagram+objek; satu objek diperbesar memenuhi layar + 1 label penjelas; komposisi closeup (tingkat A) skor 30 = relevansi 32 - penalti 2; penalti: komposisi dipakai di video sebelumnya (-2); cameo Benih #1 dari maks 3"
+    },
+    {
+      "shot": 3,
+      "role": "explain",
+      "section": "EXPLANATION",
+      "intent": "mechanism",
+      "intent_raw": "mechanism",
+      "entities": [
+        "comparison",
+        "emphasis",
+        "environment",
+        "mechanism",
+        "sky"
+      ],
+      "emphasis": [
+        "dihamburkan",
+        "paling kuat"
+      ],
+      "text": "Begitu masuk atmosfer, cahaya itu dihamburkan oleh molekul udara. Cahaya biru dihamburkan paling kuat, karena panjang gelombangnya paling pendek.",
+      "approach": [
+        "diagram",
+        "grafik"
+      ],
+      "composition": "split",
+      "preset": null,
+      "tier": "A",
+      "custom": null,
+      "theme": "alt1",
+      "motion": {
+        "camera": "pan",
+        "transition": "overlap",
+        "emphasis": "underline"
+      },
+      "cameo": false,
+      "cameo_expression": null,
+      "cameo_pose": null,
+      "character": null,
+      "title": [
+        {
+          "t": "Gimana sih"
+        },
+        {
+          "t": "cahaya biru",
+          "accent": "cahaya biru"
+        },
+        {
+          "t": "Cahaya biru dihamburkan?",
+          "accent": "Cahaya biru dihamburkan?"
+        }
+      ],
+      "key": "Cahaya biru dihamburkan paling kuat, karena panjang gelombangnya paling pendek.",
+      "visual": {
+        "panels": [
+          {
+            "label": "DIHAMBURKAN",
+            "note": "Begitu masuk atmosfer, cahaya itu dihamburkan oleh molekul udara.",
+            "object": "sun"
+          },
+          {
+            "label": "DIHAMBURKAN",
+            "note": "Cahaya biru dihamburkan paling kuat, karena panjang gelombangnya paling pendek.",
+            "object": "cloud"
+          }
+        ]
+      },
+      "purpose": {
+        "explains": "Cahaya biru dihamburkan paling kuat, karena panjang gelombangnya paling pendek.",
+        "shows": "split: dua panel berdampingan dengan pembanding visual + label",
+        "main_object": "cahaya biru",
+        "visual_change": "dua panel dibandingkan berdampingan; sisi kedua terungkap mengikuti narasi (kamera pan, transisi overlap)",
+        "narration_link": "menjelaskan mekanisme inti yang menjawab pertanyaan judul",
+        "next_transition": "overlap ke shot berikut (ungu) — kartu lama memudar sementara yang baru ter-reveal — tanpa layar kosong"
+      },
+      "word_count": 19,
+      "section_budget_words": 45,
+      "over_budget": false,
+      "frames": {
+        "a": 420,
+        "b": 661,
+        "total": 242
+      },
+      "timing": {
+        "speech_end_s": 7.758,
+        "pause_after_s": 0.3,
+        "total_s": 8.058
+      },
+      "scores": [
+        {
+          "candidate": "split",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram",
+            "grafik"
+          ],
+          "relevance": 26,
+          "penalty": 0,
+          "score": 26,
+          "eligible": true,
+          "reason": "dua panel berdampingan dengan pembanding visual + label",
+          "penalty_notes": [],
+          "why_not": [],
+          "visual": {
+            "panels": [
+              {
+                "label": "DIHAMBURKAN",
+                "note": "Begitu masuk atmosfer, cahaya itu dihamburkan oleh molekul udara.",
+                "object": "sun"
+              },
+              {
+                "label": "DIHAMBURKAN",
+                "note": "Cahaya biru dihamburkan paling kuat, karena panjang gelombangnya paling pendek.",
+                "object": "cloud"
+              }
+            ]
+          }
+        },
+        {
+          "candidate": "diagram",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram"
+          ],
+          "relevance": 27,
+          "penalty": 2,
+          "score": 25,
+          "eligible": true,
+          "reason": "diagram berlabel generik yang tergambar bertahap",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)"
+          ],
+          "why_not": [],
+          "visual": {
+            "data": {
+              "kind": "flow",
+              "nodes": [
+                {
+                  "title": "Begitu masuk atmosfer,",
+                  "sub": ""
+                },
+                {
+                  "title": "cahaya itu dihamburkan",
+                  "sub": "oleh molekul udara"
+                },
+                {
+                  "title": "Cahaya biru dihamburkan",
+                  "sub": "paling kuat,"
+                },
+                {
+                  "title": "karena panjang gelombangnya",
+                  "sub": "paling pendek"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "candidate": "closeup",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram",
+            "objek"
+          ],
+          "relevance": 30,
+          "penalty": 8,
+          "score": 22,
+          "eligible": true,
+          "reason": "satu objek diperbesar memenuhi layar + 1 label penjelas",
+          "penalty_notes": [
+            "komposisi sama dengan shot sebelumnya (-4)",
+            "komposisi dipakai di video sebelumnya (-2)",
+            "pendekatan 'objek' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [],
+          "visual": {
+            "object": "sun",
+            "closeupLabel": "Cahaya biru dihamburkan paling kuat, karena panjang gelombangnya paling pendek."
+          }
+        },
+        {
+          "candidate": "environmental",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "objek"
+          ],
+          "relevance": 23,
+          "penalty": 2,
+          "score": 21,
+          "eligible": true,
+          "reason": "lingkungan sebagai latar bercerita + objek kecil di dalamnya",
+          "penalty_notes": [
+            "pendekatan 'objek' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [],
+          "visual": {
+            "environment": "field",
+            "caption": "CAHAYA BIRU"
+          }
+        },
+        {
+          "candidate": "papercut",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "objek"
+          ],
+          "relevance": 15,
+          "penalty": 4,
+          "score": 11,
+          "eligible": true,
+          "reason": "pemandangan lapis kertas bertumpuk + Benih cutout",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)",
+            "pendekatan 'objek' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [],
+          "visual": {
+            "caption": "CAHAYA BIRU"
+          }
+        },
+        {
+          "candidate": "kinetic",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "grafik",
+            "karakter"
+          ],
+          "relevance": 8,
+          "penalty": 0,
+          "score": 8,
+          "eligible": true,
+          "reason": "angka/kata besar muncul berurutan mengikuti narasi",
+          "penalty_notes": [],
+          "why_not": [],
+          "visual": {
+            "words": [
+              "CAHAYA",
+              "BIRU",
+              "DIHAMBURKAN",
+              "PALING"
+            ]
+          }
+        },
+        {
+          "candidate": "floating",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "metafora",
+            "objek"
+          ],
+          "relevance": 7,
+          "penalty": 2,
+          "score": 5,
+          "eligible": true,
+          "reason": "objek melayang naik-turun dengan bayangan lembut",
+          "penalty_notes": [
+            "pendekatan 'objek' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [],
+          "visual": {
+            "floatItems": [
+              {
+                "object": "sun",
+                "cx": 0.3,
+                "cy": 0.28,
+                "w": 120,
+                "h": 120,
+                "phase": 0,
+                "rot": 0.05
+              },
+              {
+                "object": "cloud",
+                "cx": 0.72,
+                "cy": 0.24,
+                "w": 120,
+                "h": 60,
+                "phase": 2,
+                "rot": -0.04
+              },
+              {
+                "object": "benih",
+                "cx": 0.5,
+                "cy": 0.68,
+                "w": 110,
+                "h": 150,
+                "phase": 4,
+                "rot": 0.03
+              }
+            ]
+          }
+        },
+        {
+          "candidate": "cutaway",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram"
+          ],
+          "relevance": 16,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "objek utuh + jendela zoom ke bagian dalam",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['inside']",
+            "butuh semua sinyal ['vehicle']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "metaphor",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "metafora"
+          ],
+          "relevance": 0,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "metafora visual sebagai adegan (timbangan/pegas/balon)",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['metaphor', 'abstract']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "timeline",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "timeline"
+          ],
+          "relevance": 7,
+          "penalty": 2,
+          "score": -99,
+          "eligible": false,
+          "reason": "garis waktu: peristiwa terungkap berurutan",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['time', 'sequence']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "wide",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "metafora"
+          ],
+          "relevance": 0,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "kata raksasa sebagai elemen desain + lanskap kecil di bawah",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['vehicle']",
+            "butuh semua sinyal ['vehicle']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "before-after",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram",
+            "comparison"
+          ],
+          "relevance": 14,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "transformasi sebelum/sesudah dalam satu adegan",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['change', 'contrast']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "fullscreen",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "objek",
+            "metafora"
+          ],
+          "relevance": 7,
+          "penalty": 2,
+          "score": -99,
+          "eligible": false,
+          "reason": "ilustrasi full-bleed: langit + satu objek besar + aliran bergerak",
+          "penalty_notes": [
+            "pendekatan 'objek' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['vehicle']",
+            "butuh semua sinyal ['vehicle']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "interaction",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "karakter",
+            "objek"
+          ],
+          "relevance": 25,
+          "penalty": 2,
+          "score": -99,
+          "eligible": false,
+          "reason": "Benih berinteraksi dengan objek (menunjuk/mengamati)",
+          "penalty_notes": [
+            "pendekatan 'objek' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['action']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "process",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram",
+            "timeline"
+          ],
+          "relevance": 17,
+          "penalty": 2,
+          "score": -99,
+          "eligible": false,
+          "reason": "langkah berurutan sebagai adegan, dihubungkan panah alur",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['process', 'sequence', 'steps']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "scale",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "grafik",
+            "metafora"
+          ],
+          "relevance": 0,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "pembanding ukuran visual yang sesungguhnya, proporsional",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['scale-compare']"
+          ],
+          "visual": null
+        }
+      ],
+      "why": "intent=mechanism entities=['comparison', 'emphasis', 'environment', 'mechanism', 'sky']; bagian=EXPLANATION (anggaran 45 kata, shot ini 19 kata); pendekatan=diagram+grafik; dua panel berdampingan dengan pembanding visual + label; komposisi split (tingkat A) skor 26 = relevansi 26 - penalti 0"
+    },
+    {
+      "shot": 4,
+      "role": "explain",
+      "section": "EXPLANATION",
+      "intent": "mechanism",
+      "intent_raw": "mechanism",
+      "entities": [
+        "contrast",
+        "detail",
+        "emphasis",
+        "question",
+        "sequence"
+      ],
+      "emphasis": [
+        "bukan ungu",
+        "lebih peka pada biru"
+      ],
+      "text": "Lalu kenapa bukan ungu? Ungu gelombangnya lebih pendek lagi, tapi mata kita lebih peka pada biru — dan sebagian ungu diserap ozon.",
+      "approach": [
+        "diagram",
+        "objek"
+      ],
+      "composition": "closeup",
+      "preset": null,
+      "tier": "A",
+      "custom": null,
+      "theme": "alt1",
+      "motion": {
+        "camera": "settle",
+        "transition": "morph"
+      },
+      "cameo": true,
+      "cameo_expression": "berpikir",
+      "cameo_pose": "menunjuk",
+      "character": null,
+      "title": [
+        {
+          "t": "Gimana sih"
+        },
+        {
+          "t": "ungu",
+          "accent": "ungu"
+        },
+        {
+          "t": "Lalu kenapa bukan ungu?",
+          "accent": "Lalu kenapa bukan ungu?"
+        }
+      ],
+      "key": "Ungu gelombangnya lebih pendek lagi, tapi mata kita lebih peka pada biru — dan sebagian…",
+      "visual": {
+        "object": "benih",
+        "closeupLabel": "Ungu gelombangnya lebih pendek lagi, tapi mata kita lebih peka pada biru — dan sebagian…"
+      },
+      "purpose": {
+        "explains": "Ungu gelombangnya lebih pendek lagi, tapi mata kita lebih peka pada biru — dan sebagian…",
+        "shows": "closeup: satu objek diperbesar memenuhi layar + 1 label penjelas",
+        "main_object": "ungu",
+        "visual_change": "kamera mendekat ke objek; label penjelas muncul mengikuti narasi (kamera settle, transisi morph)",
+        "narration_link": "menjelaskan mekanisme inti yang menjawab pertanyaan judul",
+        "next_transition": "morph ke shot berikut (tersisa merah) — objek yang sama berubah bentuk melintasi cut"
+      },
+      "word_count": 21,
+      "section_budget_words": 45,
+      "over_budget": false,
+      "frames": {
+        "a": 662,
+        "b": 921,
+        "total": 260
+      },
+      "timing": {
+        "speech_end_s": 8.377,
+        "pause_after_s": 0.3,
+        "total_s": 8.677
+      },
+      "scores": [
+        {
+          "candidate": "closeup",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram",
+            "objek"
+          ],
+          "relevance": 26,
+          "penalty": 4,
+          "score": 22,
+          "eligible": true,
+          "reason": "satu objek diperbesar memenuhi layar + 1 label penjelas",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)",
+            "pendekatan 'diagram' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [],
+          "visual": {
+            "object": "benih",
+            "closeupLabel": "Ungu gelombangnya lebih pendek lagi, tapi mata kita lebih peka pada biru — dan sebagian…"
+          }
+        },
+        {
+          "candidate": "process",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram",
+            "timeline"
+          ],
+          "relevance": 26,
+          "penalty": 4,
+          "score": 22,
+          "eligible": true,
+          "reason": "langkah berurutan sebagai adegan, dihubungkan panah alur",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)",
+            "pendekatan 'diagram' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [],
+          "visual": {
+            "data": {
+              "steps": [
+                {
+                  "icon": "flow",
+                  "title": "Lalu kenapa bukan",
+                  "sub": "ungu?"
+                },
+                {
+                  "icon": "flow",
+                  "title": "Ungu gelombangnya lebih",
+                  "sub": "pendek lagi,"
+                },
+                {
+                  "icon": "flow",
+                  "title": "tapi mata kita",
+                  "sub": "lebih peka pada biru"
+                },
+                {
+                  "icon": "flow",
+                  "title": "dan sebagian ungu",
+                  "sub": "diserap ozon"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "candidate": "before-after",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram",
+            "comparison"
+          ],
+          "relevance": 22,
+          "penalty": 2,
+          "score": 20,
+          "eligible": true,
+          "reason": "transformasi sebelum/sesudah dalam satu adegan",
+          "penalty_notes": [
+            "pendekatan 'diagram' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [],
+          "visual": {
+            "data": {
+              "before": {
+                "kind": "bar-low",
+                "label": "SEBELUM"
+              },
+              "after": {
+                "kind": "bar-high",
+                "label": "SESUDAH"
+              },
+              "transformLabel": "BERUBAH"
+            }
+          }
+        },
+        {
+          "candidate": "split",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram",
+            "grafik"
+          ],
+          "relevance": 26,
+          "penalty": 6,
+          "score": 20,
+          "eligible": true,
+          "reason": "dua panel berdampingan dengan pembanding visual + label",
+          "penalty_notes": [
+            "komposisi sama dengan shot sebelumnya (-4)",
+            "pendekatan 'diagram' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [],
+          "visual": {
+            "panels": [
+              {
+                "label": "UNGU",
+                "note": "Lalu kenapa bukan ungu? Ungu gelombangnya lebih pendek lagi,",
+                "object": "benih"
+              },
+              {
+                "label": "PEKA PADA",
+                "note": "mata kita lebih peka pada biru — dan sebagian ungu diserap ozon.",
+                "object": "cloud"
+              }
+            ]
+          }
+        },
+        {
+          "candidate": "timeline",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "timeline"
+          ],
+          "relevance": 16,
+          "penalty": 2,
+          "score": 14,
+          "eligible": true,
+          "reason": "garis waktu: peristiwa terungkap berurutan",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)"
+          ],
+          "why_not": [],
+          "visual": {
+            "data": {
+              "events": [
+                {
+                  "title": "Lalu kenapa bukan",
+                  "desc": "ungu?"
+                },
+                {
+                  "title": "Ungu gelombangnya lebih",
+                  "desc": "pendek lagi,"
+                },
+                {
+                  "title": "tapi mata kita",
+                  "desc": "lebih peka pada biru"
+                },
+                {
+                  "title": "dan sebagian ungu",
+                  "desc": "diserap ozon"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "candidate": "kinetic",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "grafik",
+            "karakter"
+          ],
+          "relevance": 8,
+          "penalty": 0,
+          "score": 8,
+          "eligible": true,
+          "reason": "angka/kata besar muncul berurutan mengikuti narasi",
+          "penalty_notes": [],
+          "why_not": [],
+          "visual": {
+            "words": [
+              "UNGU",
+              "BUKAN",
+              "LEBIH"
+            ]
+          }
+        },
+        {
+          "candidate": "cutaway",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram"
+          ],
+          "relevance": 16,
+          "penalty": 2,
+          "score": -99,
+          "eligible": false,
+          "reason": "objek utuh + jendela zoom ke bagian dalam",
+          "penalty_notes": [
+            "pendekatan 'diagram' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['inside']",
+            "butuh semua sinyal ['vehicle']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "diagram",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram"
+          ],
+          "relevance": 18,
+          "penalty": 4,
+          "score": -99,
+          "eligible": false,
+          "reason": "diagram berlabel generik yang tergambar bertahap",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)",
+            "pendekatan 'diagram' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['mechanism', 'flow']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "environmental",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "objek"
+          ],
+          "relevance": 14,
+          "penalty": 2,
+          "score": -99,
+          "eligible": false,
+          "reason": "lingkungan sebagai latar bercerita + objek kecil di dalamnya",
+          "penalty_notes": [
+            "pendekatan 'objek' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['place', 'environment']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "metaphor",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "metafora"
+          ],
+          "relevance": 6,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "metafora visual sebagai adegan (timbangan/pegas/balon)",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['metaphor', 'abstract']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "papercut",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "objek"
+          ],
+          "relevance": 0,
+          "penalty": 4,
+          "score": -99,
+          "eligible": false,
+          "reason": "pemandangan lapis kertas bertumpuk + Benih cutout",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)",
+            "pendekatan 'objek' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['place', 'sky', 'environment']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "wide",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "metafora"
+          ],
+          "relevance": 0,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "kata raksasa sebagai elemen desain + lanskap kecil di bawah",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['vehicle']",
+            "butuh semua sinyal ['vehicle']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "floating",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "metafora",
+            "objek"
+          ],
+          "relevance": 0,
+          "penalty": 2,
+          "score": -99,
+          "eligible": false,
+          "reason": "objek melayang naik-turun dengan bayangan lembut",
+          "penalty_notes": [
+            "pendekatan 'objek' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['lightness', 'wonder', 'sky']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "fullscreen",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "objek",
+            "metafora"
+          ],
+          "relevance": 0,
+          "penalty": 2,
+          "score": -99,
+          "eligible": false,
+          "reason": "ilustrasi full-bleed: langit + satu objek besar + aliran bergerak",
+          "penalty_notes": [
+            "pendekatan 'objek' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['vehicle']",
+            "butuh semua sinyal ['vehicle']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "interaction",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "karakter",
+            "objek"
+          ],
+          "relevance": 14,
+          "penalty": 2,
+          "score": -99,
+          "eligible": false,
+          "reason": "Benih berinteraksi dengan objek (menunjuk/mengamati)",
+          "penalty_notes": [
+            "pendekatan 'objek' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['action']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "scale",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "grafik",
+            "metafora"
+          ],
+          "relevance": 0,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "pembanding ukuran visual yang sesungguhnya, proporsional",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['scale-compare']"
+          ],
+          "visual": null
+        }
+      ],
+      "why": "intent=mechanism entities=['contrast', 'detail', 'emphasis', 'question', 'sequence']; bagian=EXPLANATION (anggaran 45 kata, shot ini 21 kata); pendekatan=diagram+objek; satu objek diperbesar memenuhi layar + 1 label penjelas; komposisi closeup (tingkat A) skor 22 = relevansi 26 - penalti 4; penalti: komposisi dipakai di video sebelumnya (-2); pendekatan 'diagram' sudah dipakai >=2x (-2); cameo Benih #2 dari maks 3"
+    },
+    {
+      "shot": 5,
+      "role": "insight",
+      "section": "DEEPER_INSIGHT",
+      "intent": "sequence",
+      "intent_raw": "sequence",
+      "entities": [
+        "change",
+        "emphasis",
+        "environment",
+        "place",
+        "sky",
+        "time"
+      ],
+      "emphasis": [
+        "lebih tebal",
+        "tersisa merah dan jingga"
+      ],
+      "text": "Saat matahari terbenam, cahaya menempuh atmosfer yang lebih tebal. Biru sudah tersebar habis di perjalanan — yang tersisa merah dan jingga.",
+      "approach": [
+        "timeline"
+      ],
+      "composition": "timeline",
+      "preset": null,
+      "tier": "A",
+      "custom": null,
+      "theme": "alt1",
+      "motion": {
+        "camera": "pan",
+        "transition": "wipe"
+      },
+      "cameo": false,
+      "cameo_expression": null,
+      "cameo_pose": null,
+      "character": null,
+      "title": [
+        {
+          "t": "Gimana sih"
+        },
+        {
+          "t": "tersisa merah",
+          "accent": "tersisa merah"
+        },
+        {
+          "t": "Biru tersebar habis?",
+          "accent": "Biru tersebar habis?"
+        }
+      ],
+      "key": "Biru sudah tersebar habis di perjalanan — yang tersisa merah dan jingga.",
+      "visual": {
+        "data": {
+          "events": [
+            {
+              "title": "Saat matahari terbenam,",
+              "desc": ""
+            },
+            {
+              "title": "cahaya menempuh atmosfer",
+              "desc": "yang lebih tebal"
+            },
+            {
+              "title": "Biru sudah tersebar",
+              "desc": "habis di perjalanan"
+            },
+            {
+              "title": "yang tersisa merah",
+              "desc": "dan jingga"
+            }
+          ]
+        }
+      },
+      "purpose": {
+        "explains": "Biru sudah tersebar habis di perjalanan — yang tersisa merah dan jingga.",
+        "shows": "timeline: garis waktu: peristiwa terungkap berurutan",
+        "main_object": "tersisa merah",
+        "visual_change": "peristiwa terungkap berurutan sepanjang garis waktu (kamera pan, transisi wipe)",
+        "narration_link": "memberi bukti/fakta tambahan yang memperkuat penjelasan",
+        "next_transition": "wipe ke shot berikut (cahaya biru) — reveal masuk dari kiri"
+      },
+      "word_count": 20,
+      "section_budget_words": 25,
+      "over_budget": false,
+      "frames": {
+        "a": 922,
+        "b": 1170,
+        "total": 249
+      },
+      "timing": {
+        "speech_end_s": 7.992,
+        "pause_after_s": 0.3,
+        "total_s": 8.292
+      },
+      "scores": [
+        {
+          "candidate": "timeline",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "timeline"
+          ],
+          "relevance": 26,
+          "penalty": 2,
+          "score": 24,
+          "eligible": true,
+          "reason": "garis waktu: peristiwa terungkap berurutan",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)"
+          ],
+          "why_not": [],
+          "visual": {
+            "data": {
+              "events": [
+                {
+                  "title": "Saat matahari terbenam,",
+                  "desc": ""
+                },
+                {
+                  "title": "cahaya menempuh atmosfer",
+                  "desc": "yang lebih tebal"
+                },
+                {
+                  "title": "Biru sudah tersebar",
+                  "desc": "habis di perjalanan"
+                },
+                {
+                  "title": "yang tersisa merah",
+                  "desc": "dan jingga"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "candidate": "environmental",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "objek"
+          ],
+          "relevance": 24,
+          "penalty": 2,
+          "score": 22,
+          "eligible": true,
+          "reason": "lingkungan sebagai latar bercerita + objek kecil di dalamnya",
+          "penalty_notes": [
+            "pendekatan 'objek' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [],
+          "visual": {
+            "environment": "field",
+            "caption": "TERSISA MERAH"
+          }
+        },
+        {
+          "candidate": "papercut",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "objek"
+          ],
+          "relevance": 23,
+          "penalty": 4,
+          "score": 19,
+          "eligible": true,
+          "reason": "pemandangan lapis kertas bertumpuk + Benih cutout",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)",
+            "pendekatan 'objek' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [],
+          "visual": {
+            "caption": "TERSISA MERAH"
+          }
+        },
+        {
+          "candidate": "kinetic",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "grafik",
+            "karakter"
+          ],
+          "relevance": 16,
+          "penalty": 0,
+          "score": 16,
+          "eligible": true,
+          "reason": "angka/kata besar muncul berurutan mengikuti narasi",
+          "penalty_notes": [],
+          "why_not": [],
+          "visual": {
+            "words": [
+              "TERSISA",
+              "MERAH",
+              "LEBIH"
+            ]
+          }
+        },
+        {
+          "candidate": "before-after",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram",
+            "comparison"
+          ],
+          "relevance": 16,
+          "penalty": 2,
+          "score": 14,
+          "eligible": true,
+          "reason": "transformasi sebelum/sesudah dalam satu adegan",
+          "penalty_notes": [
+            "pendekatan 'diagram' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [],
+          "visual": {
+            "data": {
+              "before": {
+                "kind": "bar-low",
+                "label": "SEBELUM"
+              },
+              "after": {
+                "kind": "bar-high",
+                "label": "SESUDAH"
+              },
+              "transformLabel": "TERSISA MERAH JINGGA"
+            }
+          }
+        },
+        {
+          "candidate": "floating",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "metafora",
+            "objek"
+          ],
+          "relevance": 13,
+          "penalty": 2,
+          "score": 11,
+          "eligible": true,
+          "reason": "objek melayang naik-turun dengan bayangan lembut",
+          "penalty_notes": [
+            "pendekatan 'objek' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [],
+          "visual": {
+            "floatItems": [
+              {
+                "object": "sun",
+                "cx": 0.3,
+                "cy": 0.28,
+                "w": 120,
+                "h": 120,
+                "phase": 0,
+                "rot": 0.05
+              },
+              {
+                "object": "cloud",
+                "cx": 0.72,
+                "cy": 0.24,
+                "w": 120,
+                "h": 60,
+                "phase": 2,
+                "rot": -0.04
+              },
+              {
+                "object": "benih",
+                "cx": 0.5,
+                "cy": 0.68,
+                "w": 110,
+                "h": 150,
+                "phase": 4,
+                "rot": 0.03
+              }
+            ]
+          }
+        },
+        {
+          "candidate": "cutaway",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram"
+          ],
+          "relevance": 7,
+          "penalty": 2,
+          "score": -99,
+          "eligible": false,
+          "reason": "objek utuh + jendela zoom ke bagian dalam",
+          "penalty_notes": [
+            "pendekatan 'diagram' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['inside']",
+            "butuh semua sinyal ['vehicle']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "diagram",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram"
+          ],
+          "relevance": 0,
+          "penalty": 4,
+          "score": -99,
+          "eligible": false,
+          "reason": "diagram berlabel generik yang tergambar bertahap",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)",
+            "pendekatan 'diagram' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['mechanism', 'flow']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "metaphor",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "metafora"
+          ],
+          "relevance": 7,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "metafora visual sebagai adegan (timbangan/pegas/balon)",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['metaphor', 'abstract']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "wide",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "metafora"
+          ],
+          "relevance": 0,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "kata raksasa sebagai elemen desain + lanskap kecil di bawah",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['vehicle']",
+            "butuh semua sinyal ['vehicle']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "closeup",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram",
+            "objek"
+          ],
+          "relevance": 6,
+          "penalty": 10,
+          "score": -99,
+          "eligible": false,
+          "reason": "satu objek diperbesar memenuhi layar + 1 label penjelas",
+          "penalty_notes": [
+            "komposisi sama dengan shot sebelumnya (-4)",
+            "komposisi dipakai di video sebelumnya (-2)",
+            "pendekatan 'diagram' sudah dipakai >=2x (-2)",
+            "komposisi sudah dipakai >=2x di video ini (-2)"
+          ],
+          "why_not": [
+            "komposisi sudah dipakai 2x di video ini (batas diversity)"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "fullscreen",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "objek",
+            "metafora"
+          ],
+          "relevance": 7,
+          "penalty": 2,
+          "score": -99,
+          "eligible": false,
+          "reason": "ilustrasi full-bleed: langit + satu objek besar + aliran bergerak",
+          "penalty_notes": [
+            "pendekatan 'objek' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['vehicle']",
+            "butuh semua sinyal ['vehicle']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "interaction",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "karakter",
+            "objek"
+          ],
+          "relevance": 5,
+          "penalty": 2,
+          "score": -99,
+          "eligible": false,
+          "reason": "Benih berinteraksi dengan objek (menunjuk/mengamati)",
+          "penalty_notes": [
+            "pendekatan 'objek' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['action']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "process",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram",
+            "timeline"
+          ],
+          "relevance": 9,
+          "penalty": 4,
+          "score": -99,
+          "eligible": false,
+          "reason": "langkah berurutan sebagai adegan, dihubungkan panah alur",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)",
+            "pendekatan 'diagram' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['process', 'sequence', 'steps']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "scale",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "grafik",
+            "metafora"
+          ],
+          "relevance": 8,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "pembanding ukuran visual yang sesungguhnya, proporsional",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['scale-compare']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "split",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram",
+            "grafik"
+          ],
+          "relevance": 7,
+          "penalty": 2,
+          "score": -99,
+          "eligible": false,
+          "reason": "dua panel berdampingan dengan pembanding visual + label",
+          "penalty_notes": [
+            "pendekatan 'diagram' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['contrast', 'comparison', 'split']"
+          ],
+          "visual": null
+        }
+      ],
+      "why": "intent=sequence entities=['change', 'emphasis', 'environment', 'place', 'sky', 'time']; bagian=DEEPER_INSIGHT (anggaran 25 kata, shot ini 20 kata); pendekatan=timeline; garis waktu: peristiwa terungkap berurutan; komposisi timeline (tingkat A) skor 24 = relevansi 26 - penalti 2; penalti: komposisi dipakai di video sebelumnya (-2)"
+    },
+    {
+      "shot": 6,
+      "role": "conclusion",
+      "section": "CONCLUSION",
+      "intent": "concept",
+      "intent_raw": "concept",
+      "entities": [
+        "comparison",
+        "contrast",
+        "emphasis",
+        "environment",
+        "mechanism",
+        "payoff",
+        "place",
+        "recap",
+        "sky"
+      ],
+      "emphasis": [
+        "bukan karena laut",
+        "cahaya biru"
+      ],
+      "text": "Jadi, langit biru bukan karena laut memantulkannya. Langit biru karena cahaya biru paling banyak dihamburkan ke segala arah.",
+      "approach": [
+        "objek"
+      ],
+      "composition": "papercut",
+      "preset": null,
+      "tier": "A",
+      "custom": null,
+      "theme": "alt1",
+      "motion": {
+        "camera": "pan",
+        "transition": "wipe"
+      },
+      "cameo": false,
+      "cameo_expression": null,
+      "cameo_pose": null,
+      "character": null,
+      "title": [
+        {
+          "t": "Gimana sih"
+        },
+        {
+          "t": "cahaya biru",
+          "accent": "cahaya biru"
+        }
+      ],
+      "key": "Jadi, langit biru bukan karena laut memantulkannya.",
+      "visual": {
+        "caption": "CAHAYA BIRU"
+      },
+      "purpose": {
+        "explains": "Jadi, langit biru bukan karena laut memantulkannya.",
+        "shows": "papercut: pemandangan lapis kertas bertumpuk + Benih cutout",
+        "main_object": "cahaya biru",
+        "visual_change": "lapis kertas bertumpuk memberi kedalaman; Benih cutout di lapisan depan (kamera pan, transisi wipe)",
+        "narration_link": "mengikat penjelasan dan menjawab pertanyaan judul",
+        "next_transition": "wipe ke shot berikut (lihat ke atas) — reveal masuk dari kiri"
+      },
+      "word_count": 18,
+      "section_budget_words": 18,
+      "over_budget": false,
+      "frames": {
+        "a": 1171,
+        "b": 1399,
+        "total": 229
+      },
+      "timing": {
+        "speech_end_s": 7.223,
+        "pause_after_s": 0.4,
+        "total_s": 7.623
+      },
+      "scores": [
+        {
+          "candidate": "papercut",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "objek"
+          ],
+          "relevance": 29,
+          "penalty": 4,
+          "score": 25,
+          "eligible": true,
+          "reason": "pemandangan lapis kertas bertumpuk + Benih cutout",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)",
+            "pendekatan 'objek' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [],
+          "visual": {
+            "caption": "CAHAYA BIRU"
+          }
+        },
+        {
+          "candidate": "kinetic",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "grafik",
+            "karakter"
+          ],
+          "relevance": 22,
+          "penalty": 0,
+          "score": 22,
+          "eligible": true,
+          "reason": "angka/kata besar muncul berurutan mengikuti narasi",
+          "penalty_notes": [],
+          "why_not": [],
+          "visual": {
+            "words": [
+              "CAHAYA",
+              "BIRU",
+              "BUKAN"
+            ]
+          }
+        },
+        {
+          "candidate": "environmental",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "objek"
+          ],
+          "relevance": 18,
+          "penalty": 2,
+          "score": 16,
+          "eligible": true,
+          "reason": "lingkungan sebagai latar bercerita + objek kecil di dalamnya",
+          "penalty_notes": [
+            "pendekatan 'objek' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [],
+          "visual": {
+            "environment": "field",
+            "caption": "CAHAYA BIRU"
+          }
+        },
+        {
+          "candidate": "split",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram",
+            "grafik"
+          ],
+          "relevance": 18,
+          "penalty": 2,
+          "score": 16,
+          "eligible": true,
+          "reason": "dua panel berdampingan dengan pembanding visual + label",
+          "penalty_notes": [
+            "pendekatan 'diagram' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [],
+          "visual": {
+            "panels": [
+              {
+                "label": "LANGIT BIRU",
+                "note": "Jadi, langit biru",
+                "object": "sun"
+              },
+              {
+                "label": "KARENA LAUT",
+                "note": "bukan karena laut memantulkannya. Langit biru karena cahaya biru paling banyak d",
+                "object": "cloud"
+              }
+            ]
+          }
+        },
+        {
+          "candidate": "before-after",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram",
+            "comparison"
+          ],
+          "relevance": 15,
+          "penalty": 2,
+          "score": 13,
+          "eligible": true,
+          "reason": "transformasi sebelum/sesudah dalam satu adegan",
+          "penalty_notes": [
+            "pendekatan 'diagram' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [],
+          "visual": {
+            "data": {
+              "before": {
+                "kind": "bar-low",
+                "label": "SEBELUM"
+              },
+              "after": {
+                "kind": "bar-high",
+                "label": "SESUDAH"
+              },
+              "transformLabel": "BERUBAH"
+            }
+          }
+        },
+        {
+          "candidate": "diagram",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram"
+          ],
+          "relevance": 16,
+          "penalty": 4,
+          "score": 12,
+          "eligible": true,
+          "reason": "diagram berlabel generik yang tergambar bertahap",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)",
+            "pendekatan 'diagram' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [],
+          "visual": {
+            "data": {
+              "kind": "quote",
+              "text": "Jadi, langit biru bukan karena laut memantulkannya."
+            }
+          }
+        },
+        {
+          "candidate": "floating",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "metafora",
+            "objek"
+          ],
+          "relevance": 14,
+          "penalty": 2,
+          "score": 12,
+          "eligible": true,
+          "reason": "objek melayang naik-turun dengan bayangan lembut",
+          "penalty_notes": [
+            "pendekatan 'objek' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [],
+          "visual": {
+            "floatItems": [
+              {
+                "object": "sun",
+                "cx": 0.3,
+                "cy": 0.28,
+                "w": 120,
+                "h": 120,
+                "phase": 0,
+                "rot": 0.05
+              },
+              {
+                "object": "cloud",
+                "cx": 0.72,
+                "cy": 0.24,
+                "w": 120,
+                "h": 60,
+                "phase": 2,
+                "rot": -0.04
+              },
+              {
+                "object": "benih",
+                "cx": 0.5,
+                "cy": 0.68,
+                "w": 110,
+                "h": 150,
+                "phase": 4,
+                "rot": 0.03
+              }
+            ]
+          }
+        },
+        {
+          "candidate": "cutaway",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram"
+          ],
+          "relevance": 7,
+          "penalty": 2,
+          "score": -99,
+          "eligible": false,
+          "reason": "objek utuh + jendela zoom ke bagian dalam",
+          "penalty_notes": [
+            "pendekatan 'diagram' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['inside']",
+            "butuh semua sinyal ['vehicle']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "metaphor",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "metafora"
+          ],
+          "relevance": 23,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "metafora visual sebagai adegan (timbangan/pegas/balon)",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['metaphor', 'abstract']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "timeline",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "timeline"
+          ],
+          "relevance": 0,
+          "penalty": 6,
+          "score": -99,
+          "eligible": false,
+          "reason": "garis waktu: peristiwa terungkap berurutan",
+          "penalty_notes": [
+            "komposisi sama dengan shot sebelumnya (-4)",
+            "komposisi dipakai di video sebelumnya (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['time', 'sequence']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "wide",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "metafora"
+          ],
+          "relevance": 24,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "kata raksasa sebagai elemen desain + lanskap kecil di bawah",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['vehicle']",
+            "butuh semua sinyal ['vehicle']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "closeup",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram",
+            "objek"
+          ],
+          "relevance": 20,
+          "penalty": 6,
+          "score": -99,
+          "eligible": false,
+          "reason": "satu objek diperbesar memenuhi layar + 1 label penjelas",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)",
+            "pendekatan 'diagram' sudah dipakai >=2x (-2)",
+            "komposisi sudah dipakai >=2x di video ini (-2)"
+          ],
+          "why_not": [
+            "komposisi sudah dipakai 2x di video ini (batas diversity)"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "fullscreen",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "objek",
+            "metafora"
+          ],
+          "relevance": 7,
+          "penalty": 2,
+          "score": -99,
+          "eligible": false,
+          "reason": "ilustrasi full-bleed: langit + satu objek besar + aliran bergerak",
+          "penalty_notes": [
+            "pendekatan 'objek' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['vehicle']",
+            "butuh semua sinyal ['vehicle']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "interaction",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "karakter",
+            "objek"
+          ],
+          "relevance": 11,
+          "penalty": 2,
+          "score": -99,
+          "eligible": false,
+          "reason": "Benih berinteraksi dengan objek (menunjuk/mengamati)",
+          "penalty_notes": [
+            "pendekatan 'objek' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['action']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "process",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram",
+            "timeline"
+          ],
+          "relevance": 0,
+          "penalty": 4,
+          "score": -99,
+          "eligible": false,
+          "reason": "langkah berurutan sebagai adegan, dihubungkan panah alur",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)",
+            "pendekatan 'diagram' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['process', 'sequence', 'steps']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "scale",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "grafik",
+            "metafora"
+          ],
+          "relevance": 0,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "pembanding ukuran visual yang sesungguhnya, proporsional",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['scale-compare']"
+          ],
+          "visual": null
+        }
+      ],
+      "why": "intent=concept entities=['comparison', 'contrast', 'emphasis', 'environment', 'mechanism', 'payoff', 'place', 'recap', 'sky']; bagian=CONCLUSION (anggaran 18 kata, shot ini 18 kata); pendekatan=objek; pemandangan lapis kertas bertumpuk + Benih cutout; komposisi papercut (tingkat A) skor 25 = relevansi 29 - penalti 4; penalti: komposisi dipakai di video sebelumnya (-2); pendekatan 'objek' sudah dipakai >=2x (-2)"
+    },
+    {
+      "shot": 7,
+      "role": "closing",
+      "section": "CLOSING",
+      "intent": "concept",
+      "intent_raw": "concept",
+      "entities": [
+        "action",
+        "emphasis",
+        "experiment",
+        "time"
+      ],
+      "emphasis": [
+        "lihat ke atas"
+      ],
+      "text": "Coba lihat ke atas siang ini.",
+      "approach": [
+        "grafik",
+        "karakter"
+      ],
+      "composition": "kinetic",
+      "preset": null,
+      "tier": "A",
+      "custom": null,
+      "theme": "alt1",
+      "motion": {
+        "camera": "settle",
+        "transition": "cut",
+        "emphasis": "underline"
+      },
+      "cameo": false,
+      "cameo_expression": null,
+      "cameo_pose": null,
+      "character": null,
+      "title": [
+        {
+          "t": "Gimana sih"
+        },
+        {
+          "t": "lihat ke atas",
+          "accent": "lihat ke atas"
+        }
+      ],
+      "key": "Coba lihat ke atas siang ini.",
+      "visual": {
+        "words": [
+          "LIHAT",
+          "KE"
+        ]
+      },
+      "purpose": {
+        "explains": "Coba lihat ke atas siang ini.",
+        "shows": "kinetic: angka/kata besar muncul berurutan mengikuti narasi",
+        "main_object": "lihat ke atas",
+        "visual_change": "kata/angka membesar berurutan mengikuti narasi (kamera settle, transisi cut)",
+        "narration_link": "menutup dengan payoff + ajakan partisipatif untuk penonton",
+        "next_transition": "video berakhir setelah shot ini"
+      },
+      "word_count": 6,
+      "section_budget_words": 12,
+      "over_budget": false,
+      "frames": {
+        "a": 1400,
+        "b": 1483,
+        "total": 84
+      },
+      "timing": {
+        "speech_end_s": 2.308,
+        "pause_after_s": 0.5,
+        "total_s": 2.808
+      },
+      "scores": [
+        {
+          "candidate": "kinetic",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "grafik",
+            "karakter"
+          ],
+          "relevance": 22,
+          "penalty": 0,
+          "score": 22,
+          "eligible": true,
+          "reason": "angka/kata besar muncul berurutan mengikuti narasi",
+          "penalty_notes": [],
+          "why_not": [],
+          "visual": {
+            "words": [
+              "LIHAT",
+              "KE"
+            ]
+          }
+        },
+        {
+          "candidate": "interaction",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "karakter",
+            "objek"
+          ],
+          "relevance": 8,
+          "penalty": 2,
+          "score": 6,
+          "eligible": true,
+          "reason": "Benih berinteraksi dengan objek (menunjuk/mengamati)",
+          "penalty_notes": [
+            "pendekatan 'objek' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [],
+          "visual": {
+            "data": {
+              "object": "benih",
+              "objectLabel": "lihat ke atas",
+              "expression": "senang"
+            }
+          }
+        },
+        {
+          "candidate": "cutaway",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram"
+          ],
+          "relevance": 7,
+          "penalty": 2,
+          "score": -99,
+          "eligible": false,
+          "reason": "objek utuh + jendela zoom ke bagian dalam",
+          "penalty_notes": [
+            "pendekatan 'diagram' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['inside']",
+            "butuh semua sinyal ['vehicle']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "diagram",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram"
+          ],
+          "relevance": 7,
+          "penalty": 4,
+          "score": -99,
+          "eligible": false,
+          "reason": "diagram berlabel generik yang tergambar bertahap",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)",
+            "pendekatan 'diagram' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['mechanism', 'flow']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "environmental",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "objek"
+          ],
+          "relevance": 0,
+          "penalty": 2,
+          "score": -99,
+          "eligible": false,
+          "reason": "lingkungan sebagai latar bercerita + objek kecil di dalamnya",
+          "penalty_notes": [
+            "pendekatan 'objek' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['place', 'environment']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "metaphor",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "metafora"
+          ],
+          "relevance": 9,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "metafora visual sebagai adegan (timbangan/pegas/balon)",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['metaphor', 'abstract']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "papercut",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "objek"
+          ],
+          "relevance": 12,
+          "penalty": 8,
+          "score": -99,
+          "eligible": false,
+          "reason": "pemandangan lapis kertas bertumpuk + Benih cutout",
+          "penalty_notes": [
+            "komposisi sama dengan shot sebelumnya (-4)",
+            "komposisi dipakai di video sebelumnya (-2)",
+            "pendekatan 'objek' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['place', 'sky', 'environment']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "timeline",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "timeline"
+          ],
+          "relevance": 9,
+          "penalty": 2,
+          "score": -99,
+          "eligible": false,
+          "reason": "garis waktu: peristiwa terungkap berurutan",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)"
+          ],
+          "why_not": [
+            "field visual tidak bisa diisi dari teks"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "wide",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "metafora"
+          ],
+          "relevance": 17,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "kata raksasa sebagai elemen desain + lanskap kecil di bawah",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['vehicle']",
+            "butuh semua sinyal ['vehicle']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "before-after",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram",
+            "comparison"
+          ],
+          "relevance": 7,
+          "penalty": 2,
+          "score": -99,
+          "eligible": false,
+          "reason": "transformasi sebelum/sesudah dalam satu adegan",
+          "penalty_notes": [
+            "pendekatan 'diagram' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['change', 'contrast']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "closeup",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram",
+            "objek"
+          ],
+          "relevance": 7,
+          "penalty": 6,
+          "score": -99,
+          "eligible": false,
+          "reason": "satu objek diperbesar memenuhi layar + 1 label penjelas",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)",
+            "pendekatan 'diagram' sudah dipakai >=2x (-2)",
+            "komposisi sudah dipakai >=2x di video ini (-2)"
+          ],
+          "why_not": [
+            "komposisi sudah dipakai 2x di video ini (batas diversity)"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "floating",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "metafora",
+            "objek"
+          ],
+          "relevance": 14,
+          "penalty": 2,
+          "score": -99,
+          "eligible": false,
+          "reason": "objek melayang naik-turun dengan bayangan lembut",
+          "penalty_notes": [
+            "pendekatan 'objek' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['lightness', 'wonder', 'sky']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "fullscreen",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "objek",
+            "metafora"
+          ],
+          "relevance": 6,
+          "penalty": 2,
+          "score": -99,
+          "eligible": false,
+          "reason": "ilustrasi full-bleed: langit + satu objek besar + aliran bergerak",
+          "penalty_notes": [
+            "pendekatan 'objek' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['vehicle']",
+            "butuh semua sinyal ['vehicle']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "process",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram",
+            "timeline"
+          ],
+          "relevance": 0,
+          "penalty": 4,
+          "score": -99,
+          "eligible": false,
+          "reason": "langkah berurutan sebagai adegan, dihubungkan panah alur",
+          "penalty_notes": [
+            "komposisi dipakai di video sebelumnya (-2)",
+            "pendekatan 'diagram' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['process', 'sequence', 'steps']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "scale",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "grafik",
+            "metafora"
+          ],
+          "relevance": 0,
+          "penalty": 0,
+          "score": -99,
+          "eligible": false,
+          "reason": "pembanding ukuran visual yang sesungguhnya, proporsional",
+          "penalty_notes": [],
+          "why_not": [
+            "butuh salah satu sinyal ['scale-compare']"
+          ],
+          "visual": null
+        },
+        {
+          "candidate": "split",
+          "kind": "composition",
+          "tier": "A",
+          "approaches": [
+            "diagram",
+            "grafik"
+          ],
+          "relevance": 0,
+          "penalty": 2,
+          "score": -99,
+          "eligible": false,
+          "reason": "dua panel berdampingan dengan pembanding visual + label",
+          "penalty_notes": [
+            "pendekatan 'diagram' sudah dipakai >=2x (-2)"
+          ],
+          "why_not": [
+            "butuh salah satu sinyal ['contrast', 'comparison', 'split']"
+          ],
+          "visual": null
+        }
+      ],
+      "why": "intent=concept entities=['action', 'emphasis', 'experiment', 'time']; bagian=CLOSING (anggaran 12 kata, shot ini 6 kata); pendekatan=grafik+karakter; angka/kata besar muncul berurutan mengikuti narasi; komposisi kinetic (tingkat A) skor 22 = relevansi 22 - penalti 0"
+    }
+  ]
+}

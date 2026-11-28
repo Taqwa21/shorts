@@ -1,0 +1,32 @@
+{
+  "title": "Kenapa Langit Berwarna Biru?",
+  "slug": "kenapa-langit-berwarna-biru",
+  "episode": 3,
+  "category": "SAINS",
+  "angle": "Bukan sekadar 'hamburan Rayleigh' — visualisasikan BAGAIMANA cahaya matahari yang putih diurai atmosfer, kenapa biru yang menang atas ungu, dan kenapa senja justru merah.",
+  "audience": "Penonton awam, Bahasa Indonesia",
+  "mode": "Mode 2 FULL AUTONOMOUS",
+  "target_duration_s": 50,
+  "words_per_second": 2.6,
+  "visual_identity": "Kertas Editorial 2D flat, Alt 1 utama; Benih cameo maks 3",
+  "sources": [
+    {
+      "accessed": "2026-11-28",
+      "id": "nasa-sky-blue",
+      "title": "Why Is the Sky Blue? — NASA Space Place (updated Aug 2022)",
+      "url": "https://spaceplace.nasa.gov/blue-sky/en/"
+    },
+    {
+      "accessed": "2026-11-28",
+      "id": "umsu-langit-biru",
+      "title": "Kenapa Langit Berwarna Biru? Ini Penjelasan Ilmiahnya — UMSU",
+      "url": "https://umsu.ac.id/berita/kenapa-langit-berwarna-biru-ini-penjelasan-ilmiahnya/"
+    },
+    {
+      "accessed": "2026-11-28",
+      "id": "wirabuana-rayleigh",
+      "title": "Mengapa Langit Berwarna Biru? — Wira Buana",
+      "url": "https://wirabuana.ac.id/artikel/mengapa-langit-berwarna-biru-2/"
+    }
+  ]
+}

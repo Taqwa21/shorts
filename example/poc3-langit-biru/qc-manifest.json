@@ -1,0 +1,493 @@
+{
+  "video": "poc3-langit-biru",
+  "variant": "frugal",
+  "frame_size": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "thresholds": {
+    "freeze_diff": 0.5,
+    "freeze_max_run_frames": 3,
+    "contract_stride": 10,
+    "contract_min_mean_diff": 0.5,
+    "camera_min_mean_diff": 0.2
+  },
+  "text_regions": [],
+  "shots": [
+    {
+      "id": 1,
+      "name": "HOOK",
+      "start": 0,
+      "end": 216,
+      "elements": [
+        {
+          "name": "benih_leaves",
+          "role": "benih_leaves",
+          "region": [
+            420,
+            780,
+            560,
+            910
+          ]
+        },
+        {
+          "name": "benih_head",
+          "role": "benih_head",
+          "region": [
+            300,
+            940,
+            700,
+            1180
+          ]
+        },
+        {
+          "name": "benih_body",
+          "role": "benih_body",
+          "region": [
+            270,
+            880,
+            710,
+            1400
+          ]
+        },
+        {
+          "name": "matahari",
+          "role": "hero",
+          "region": [
+            0,
+            0,
+            420,
+            480
+          ]
+        },
+        {
+          "name": "awan",
+          "role": "environment",
+          "region": [
+            675,
+            130,
+            1080,
+            330
+          ]
+        },
+        {
+          "name": "rumput_kiri",
+          "role": "environment",
+          "region": [
+            0,
+            960,
+            270,
+            1290
+          ]
+        },
+        {
+          "name": "camera_probe",
+          "role": "camera",
+          "region": [
+            810,
+            640,
+            1080,
+            800
+          ],
+          "min_mean_diff": 0.2
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "SETUP",
+      "start": 217,
+      "end": 436,
+      "elements": [
+        {
+          "name": "benih_leaves",
+          "role": "benih_leaves",
+          "region": [
+            200,
+            1040,
+            360,
+            1160
+          ]
+        },
+        {
+          "name": "benih_head",
+          "role": "benih_head",
+          "region": [
+            180,
+            1240,
+            380,
+            1420
+          ]
+        },
+        {
+          "name": "benih_body",
+          "role": "benih_body",
+          "region": [
+            80,
+            1120,
+            410,
+            1500
+          ]
+        },
+        {
+          "name": "prisma",
+          "role": "hero",
+          "region": [
+            540,
+            480,
+            1010,
+            960
+          ]
+        },
+        {
+          "name": "kipas_warna",
+          "role": "hero",
+          "region": [
+            940,
+            780,
+            1080,
+            970
+          ]
+        },
+        {
+          "name": "awan",
+          "role": "environment",
+          "region": [
+            675,
+            160,
+            1080,
+            330
+          ]
+        },
+        {
+          "name": "camera_probe",
+          "role": "camera",
+          "region": [
+            0,
+            800,
+            270,
+            960
+          ],
+          "min_mean_diff": 0.2
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "RAYLEIGH",
+      "start": 437,
+      "end": 727,
+      "elements": [
+        {
+          "name": "pita_atmosfer",
+          "role": "hero",
+          "region": [
+            0,
+            440,
+            1080,
+            960
+          ]
+        },
+        {
+          "name": "partikel_bawah",
+          "role": "hero",
+          "region": [
+            0,
+            960,
+            1080,
+            1400
+          ]
+        },
+        {
+          "name": "langit_luar_pita",
+          "role": "environment",
+          "region": [
+            0,
+            0,
+            1080,
+            320
+          ],
+          "min_mean_diff": 0.2
+        },
+        {
+          "name": "camera_probe",
+          "role": "camera",
+          "region": [
+            810,
+            420,
+            1080,
+            470
+          ],
+          "min_mean_diff": 0.1
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "UNGU",
+      "start": 728,
+      "end": 993,
+      "elements": [
+        {
+          "name": "benih_leaves",
+          "role": "benih_leaves",
+          "region": [
+            120,
+            1220,
+            280,
+            1330
+          ]
+        },
+        {
+          "name": "benih_head",
+          "role": "benih_head",
+          "region": [
+            40,
+            1400,
+            300,
+            1580
+          ]
+        },
+        {
+          "name": "benih_body",
+          "role": "benih_body",
+          "region": [
+            0,
+            1300,
+            340,
+            1630
+          ]
+        },
+        {
+          "name": "spektrum",
+          "role": "hero",
+          "region": [
+            60,
+            260,
+            1020,
+            490
+          ]
+        },
+        {
+          "name": "sinar_biru",
+          "role": "hero",
+          "region": [
+            675,
+            440,
+            860,
+            960
+          ]
+        },
+        {
+          "name": "mata_besar",
+          "role": "hero",
+          "region": [
+            675,
+            800,
+            1010,
+            1120
+          ]
+        },
+        {
+          "name": "awan",
+          "role": "environment",
+          "region": [
+            0,
+            0,
+            270,
+            160
+          ]
+        },
+        {
+          "name": "camera_probe",
+          "role": "camera",
+          "region": [
+            135,
+            520,
+            660,
+            660
+          ],
+          "min_mean_diff": 0.2
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "SUNSET",
+      "start": 994,
+      "end": 1265,
+      "elements": [
+        {
+          "name": "matahari",
+          "role": "hero",
+          "region": [
+            100,
+            620,
+            420,
+            970
+          ]
+        },
+        {
+          "name": "pita_atmosfer",
+          "role": "hero",
+          "region": [
+            0,
+            640,
+            1080,
+            1120
+          ]
+        },
+        {
+          "name": "tepi_bukit",
+          "role": "environment",
+          "region": [
+            0,
+            940,
+            1080,
+            1010
+          ]
+        },
+        {
+          "name": "camera_probe",
+          "role": "camera",
+          "region": [
+            0,
+            1280,
+            1080,
+            1400
+          ],
+          "min_mean_diff": 0.2
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "MITOS",
+      "start": 1266,
+      "end": 1486,
+      "elements": [
+        {
+          "name": "x_merah",
+          "role": "hero",
+          "region": [
+            200,
+            700,
+            680,
+            1000
+          ]
+        },
+        {
+          "name": "titik_biru",
+          "role": "hero",
+          "region": [
+            0,
+            0,
+            1080,
+            700
+          ]
+        },
+        {
+          "name": "ombak",
+          "role": "environment",
+          "region": [
+            0,
+            1120,
+            1080,
+            1420
+          ]
+        },
+        {
+          "name": "camera_probe",
+          "role": "camera",
+          "region": [
+            0,
+            1105,
+            1080,
+            1135
+          ],
+          "min_mean_diff": 0.2
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "CLOSING",
+      "start": 1487,
+      "end": 1524,
+      "elements": [
+        {
+          "name": "benih_leaves",
+          "role": "benih_leaves",
+          "region": [
+            400,
+            740,
+            620,
+            910
+          ]
+        },
+        {
+          "name": "benih_head",
+          "role": "benih_head",
+          "region": [
+            300,
+            1040,
+            700,
+            1280
+          ]
+        },
+        {
+          "name": "benih_body",
+          "role": "benih_body",
+          "region": [
+            270,
+            880,
+            810,
+            1430
+          ]
+        },
+        {
+          "name": "lengan_melambai",
+          "role": "hero",
+          "region": [
+            675,
+            1000,
+            810,
+            1200
+          ]
+        },
+        {
+          "name": "awan",
+          "role": "environment",
+          "region": [
+            270,
+            0,
+            540,
+            160
+          ]
+        },
+        {
+          "name": "rumput_kanan",
+          "role": "environment",
+          "region": [
+            810,
+            960,
+            1080,
+            1290
+          ]
+        },
+        {
+          "name": "camera_probe",
+          "role": "camera",
+          "region": [
+            0,
+            640,
+            270,
+            800
+          ],
+          "min_mean_diff": 0.2
+        }
+      ]
+    }
+  ]
+}

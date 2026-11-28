@@ -1,0 +1,193 @@
+{
+  "slug": "kenapa-langit-berwarna-biru",
+  "source": "ESTIMASI dari naskah.json (2,6 kata/detik + jeda antar-frasa 0,15 dtk) — BUKAN hasil Whisper. Ganti dengan phrases.json dari tools/timing.py begitu VO nyata.",
+  "words_per_second": 2.6,
+  "total_words_counted": 117,
+  "estimated_duration_s": 49.467,
+  "total_frames": 1484,
+  "fps": 30,
+  "shots": [
+    {
+      "shot": 1,
+      "role": "hook",
+      "phrases": [
+        {
+          "text": "Lihat ke atas di siang hari — langit berwarna biru.",
+          "s": 0.0,
+          "e": 3.462,
+          "words": 9,
+          "emphasis": false
+        },
+        {
+          "text": "Tapi kenapa biru?",
+          "s": 3.612,
+          "e": 4.765,
+          "words": 3,
+          "emphasis": true
+        },
+        {
+          "text": "Kenapa bukan hijau,",
+          "s": 4.915,
+          "e": 6.069,
+          "words": 3,
+          "emphasis": false
+        },
+        {
+          "text": "atau ungu?",
+          "s": 6.219,
+          "e": 6.988,
+          "words": 2,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "shot": 2,
+      "role": "setup",
+      "phrases": [
+        {
+          "text": "Jawabannya ada di cahaya matahari.",
+          "s": 0.0,
+          "e": 1.923,
+          "words": 5,
+          "emphasis": true
+        },
+        {
+          "text": "Cahaya putih itu sebenarnya campuran semua warna — dari merah sampai ungu.",
+          "s": 2.073,
+          "e": 6.304,
+          "words": 11,
+          "emphasis": true
+        }
+      ]
+    },
+    {
+      "shot": 3,
+      "role": "explain",
+      "phrases": [
+        {
+          "text": "Begitu masuk atmosfer,",
+          "s": 0.0,
+          "e": 1.154,
+          "words": 3,
+          "emphasis": false
+        },
+        {
+          "text": "cahaya itu dihamburkan oleh molekul udara.",
+          "s": 1.304,
+          "e": 3.612,
+          "words": 6,
+          "emphasis": true
+        },
+        {
+          "text": "Cahaya biru dihamburkan paling kuat,",
+          "s": 3.762,
+          "e": 5.685,
+          "words": 5,
+          "emphasis": true
+        },
+        {
+          "text": "karena panjang gelombangnya paling pendek.",
+          "s": 5.835,
+          "e": 7.758,
+          "words": 5,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "shot": 4,
+      "role": "explain",
+      "phrases": [
+        {
+          "text": "Lalu kenapa bukan ungu?",
+          "s": 0.0,
+          "e": 1.538,
+          "words": 4,
+          "emphasis": true
+        },
+        {
+          "text": "Ungu gelombangnya lebih pendek lagi,",
+          "s": 1.688,
+          "e": 3.612,
+          "words": 5,
+          "emphasis": false
+        },
+        {
+          "text": "tapi mata kita lebih peka pada biru — dan sebagian ungu diserap ozon.",
+          "s": 3.762,
+          "e": 8.377,
+          "words": 12,
+          "emphasis": true
+        }
+      ]
+    },
+    {
+      "shot": 5,
+      "role": "insight",
+      "phrases": [
+        {
+          "text": "Saat matahari terbenam,",
+          "s": 0.0,
+          "e": 1.154,
+          "words": 3,
+          "emphasis": false
+        },
+        {
+          "text": "cahaya menempuh atmosfer yang lebih tebal.",
+          "s": 1.304,
+          "e": 3.612,
+          "words": 6,
+          "emphasis": true
+        },
+        {
+          "text": "Biru sudah tersebar habis di perjalanan — yang tersisa merah dan jingga.",
+          "s": 3.762,
+          "e": 7.992,
+          "words": 11,
+          "emphasis": true
+        }
+      ]
+    },
+    {
+      "shot": 6,
+      "role": "conclusion",
+      "phrases": [
+        {
+          "text": "Jadi,",
+          "s": 0.0,
+          "e": 0.385,
+          "words": 1,
+          "emphasis": false
+        },
+        {
+          "text": "langit biru bukan karena laut memantulkannya.",
+          "s": 0.535,
+          "e": 2.842,
+          "words": 6,
+          "emphasis": true
+        },
+        {
+          "text": "Langit biru karena cahaya biru paling banyak dihamburkan ke segala arah.",
+          "s": 2.992,
+          "e": 7.223,
+          "words": 11,
+          "emphasis": true
+        }
+      ]
+    },
+    {
+      "shot": 7,
+      "role": "closing",
+      "phrases": [
+        {
+          "text": "Coba lihat ke atas siang ini.",
+          "s": 0.0,
+          "e": 2.308,
+          "words": 6,
+          "emphasis": true
+        }
+      ]
+    }
+  ]
+}

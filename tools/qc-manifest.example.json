@@ -1,0 +1,88 @@
+{
+  "fps": 30,
+  "frame_size": [
+    1080,
+    1920
+  ],
+  "shots": [
+    {
+      "elements": [
+        {
+          "name": "benih_leaves",
+          "region": [
+            420,
+            780,
+            560,
+            910
+          ],
+          "role": "benih_leaves"
+        },
+        {
+          "name": "benih_head",
+          "region": [
+            300,
+            940,
+            700,
+            1180
+          ],
+          "role": "benih_head"
+        },
+        {
+          "name": "benih_body",
+          "region": [
+            270,
+            880,
+            710,
+            1400
+          ],
+          "role": "benih_body"
+        },
+        {
+          "name": "matahari",
+          "region": [
+            0,
+            0,
+            420,
+            480
+          ],
+          "role": "hero"
+        },
+        {
+          "name": "awan",
+          "region": [
+            675,
+            130,
+            1080,
+            330
+          ],
+          "role": "environment"
+        },
+        {
+          "min_mean_diff": 0.2,
+          "name": "camera_probe",
+          "region": [
+            810,
+            640,
+            1080,
+            800
+          ],
+          "role": "camera"
+        }
+      ],
+      "end": 216,
+      "id": 1,
+      "name": "HOOK",
+      "start": 0
+    }
+  ],
+  "text_regions": [],
+  "thresholds": {
+    "camera_min_mean_diff": 0.2,
+    "contract_min_mean_diff": 0.5,
+    "contract_stride": 10,
+    "freeze_diff": 0.5,
+    "freeze_max_run_frames": 3
+  },
+  "variant": "frugal",
+  "video": "NAMA-VIDEO"
+}

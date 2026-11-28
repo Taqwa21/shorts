@@ -61,6 +61,18 @@
 //   dollyWide — dolly dengan amplitudo lebih besar tapi tetap halus:
 //            z 9.5 -> 9.0 (5,3% vs dolly 2,1%). Untuk shot pembuka /
 //            penutup yang butuh gerakan kamera terasa tanpa zoom dramatis.
+//   zoom — FASE 3: zoom OPTIK murni (fov 40 -> 38,5, posisi/look TETAP):
+//          tidak ada parallax, hanya pembesaran ~4%. Amplitudo dibatasi
+//          supaya konten kartu tetap utuh (lebar desain terlihat
+//          ~576 px — cameo x1=578 aman, header aman). Untuk penekanan
+//          detail tanpa gerakan dolly. BUKAN dekorasi: dipakai saat satu
+//          angka/objek harus membesar mengikuti VO.
+//   focus — FASE 3: rack focus. Kamera hampir diam (settle) + DoF focus
+//          pull lewat dofFor(): cinf 0 -> 10 -> 0, focus tetap di bidang
+//          kartu (9,5) — latar set melunak sesaat sementara kartu tetap
+//          tajam, perhatian ditarik ke kartu. Perlu wiring dofAt di
+//          story.js: dofAt = (f) => dofFor(shotAt(f), f). Tanpa wiring
+//          itu kamera focus = settle (DoF mati, aman).
 // Transisi (diterapkan story.js — main.js TIDAK diubah):
 //   cut   — tidak ada apa-apa (default).
 //   wipe  — REVEAL kiri -> kanan selama 6 frame (clip di composeShot,
@@ -128,16 +140,88 @@ export const CAMERAS = {
     return { pos: [0, 3.278 - 0.14 * ph, 9.5 - 0.3 * ph], look: [0, 3.278 - 0.14 * ph, 0], fov: 40 - 1 * ph, roll: 0 };
   },
   dollyWide: (S, f, t) => ({ pos: [0, 3.278, 9.5 - 0.5 * t], look: [0, 3.278, 0], fov: 40, roll: 0 }),
+  // FASE 3 — zoom optik murni: hanya fov yang berubah (40 -> 38,5).
+  // Posisi/look TETAP: tidak ada parallax, tidak ada reframing — yang
+  // membesar hanya gambarnya. Amplitudo dikalibrasi supaya tepi konten
+  // tetap terlihat (lihat header).
+  zoom: (S, f, t) => ({ pos: [0, 3.278, 9.5], look: [0, 3.278, 0], fov: 40 - 1.5 * t, roll: 0 }),
+  // FASE 3 — rack focus: gerakan posisi nyaris nol (settle); efeknya di
+  // DoF lewat dofFor() di bawah, bukan di pos/look/fov.
+  focus: (S, f, t) => ({ pos: [0, 3.278, 9.5 - 0.05 * t], look: [0, 3.278, 0], fov: 40, roll: 0 }),
 };
 
 // Kamera per shot. S.motion?.camera: 'dolly' | 'push' | 'pan' | 'settle'
-//   | 'tracking' | 'parallax' | 'reframe' | 'dollyWide'.
+//   | 'tracking' | 'parallax' | 'reframe' | 'dollyWide' | 'zoom' | 'focus'.
 // Tanpa S.motion -> dolly (sama persis dengan camAt Tahap 2).
 export function cameraFor(S, f) {
   const name = S.motion?.camera || 'dolly';
   const fn = CAMERAS[name] || CAMERAS.dolly;
   const t = M.smooth(ramp(f, S.a, S.b));
   return { ...fn(S, f, t), flash: 0 };
+}
+
+// Rack focus (DoF) per shot — dipakai story.js sebagai dofAt:
+//   dofAt = (f) => dofFor(shotAt(f), f).
+// Kamera 'focus': cinf 0 -> 10 -> 0 (naik 40% awal shot, turun 40%
+// akhir, smootherstep), focus tetap 9,5 (bidang kartu) — latar set
+// melunak sementara kartu tetap tajam. Kalibrasi cinf=10 (smoke f0150):
+// kontras dot-grid dinding turun 13% (12,57 -> 10,91) — melunak jelas
+// tanpa halo di tepi kartu; cinf=5 hanya -5%, terlalu samar. Kartu di
+// bidang fokus (CoC=0) tidak pernah blur, zona subtitle aman.
+// Kamera lain: { focus: 9, cinf: 0 } (DoF mati — sama persis dengan
+// perilaku sebelumnya).
+export function dofFor(S, f) {
+  if (S.motion?.camera !== 'focus') return { focus: 9, cinf: 0 };
+  const t = ramp(f, S.a, S.b);
+  const up = M.smooth(clamp(t / 0.4)), down = M.smooth(clamp((t - 0.6) / 0.4));
+  return { focus: 9.5, cinf: 10 * (up - down), near: 1 };
+}
+
+// Visibilitas footer selama entrance expand (0..1) — PERBAIKAN FASE 3
+// atas temuan Fase 1 (footer melintas zona subtitle ~8 frame, maks
+// 0,80% piksel zona, f0271-f0275 demo).
+// GEOMETRI (type.js): footer desain y 978-996; zona subtitle layar
+// 1560-1780 = desain 833-956. Selama expand (skala 0,6 -> 1, pivot
+// tengah) footer menyapu zona pada frame a+1..a+5 — dan TIDAK ADA pivot
+// yang menghindarinya: jendela desain yang jatuh di zona selama entrance
+// selalu lebih lebar (136-204 px) dari pita kosong 833-956 (123 px),
+// jadi konten gelap (footer / runway / speedometer) pasti masuk zona
+// dari arah mana pun pivotnya (pivot bawah malah lebih buruk: 17,3%
+// di f0270 sebelum kompensasi pivot tengah). Karena itu footer
+// DISEMBUNYIKAN selama entrance (alpha 0) lalu fade-in 6 frame
+// setelahnya — story.js menerapkannya sebagai overpaint warna latar di
+// kotak footer (maskFooter di bawah). Pivot tengah dipertahankan (kartu
+// membesar dari tengah, sesuai transitions.js); yang berubah hanya
+// footer, bukan gerakannya.
+export function expandFooterAlpha(S, f) {
+  if (S.motion?.transition !== 'expand') return 1;
+  if (f < S.a + 12) return 0;
+  return clamp((f - (S.a + 12)) / 6);
+}
+
+// Overpaint footer di kanvas kartu (sembunyikan sementara selama
+// entrance expand). Dipakai story.js di dalam draw aktor expand,
+// SETELAH composeScene:
+//   const res = drawShot(pen, S2);
+//   maskFooter(pen, res, expandFooterAlpha(S, f), bg);
+// pen: T.Pen (konteks mentah di pen.g; transform 2x sudah disetel
+// Card.draw, jadi koordinat di sini satuan desain 600x1000); res:
+// { boxes } dari composeScene; alpha: visibilitas footer 0..1; bg:
+// warna latar pita footer — PALETTE.cream untuk komposisi full-bleed,
+// PALETTE.paper untuk komposisi 'card'. Tidak melakukan apa-apa bila
+// alpha >= 1 atau kotak footer tidak ditemukan. Overpaint memakai warna
+// yang SAMA PERSIS dengan latar kanvas di pita itu, jadi tambalannya
+// tidak terlihat (grade/JPEG memperlakukan tambalan + sekitarnya sama).
+export function maskFooter(pen, res, alpha, bg) {
+  if (alpha >= 1) return;
+  const fb = (res?.boxes || []).find((b) => b.name === 'footer');
+  if (!fb) return;
+  const g = pen.g || pen;
+  g.save();
+  g.globalAlpha = 1 - alpha;
+  g.fillStyle = bg;
+  g.fillRect(fb.x0 - 4, fb.y0, fb.x1 - fb.x0 + 8, fb.y1 - fb.y0);
+  g.restore();
 }
 
 // Offset transisi untuk frame f. Dipakai story.js:

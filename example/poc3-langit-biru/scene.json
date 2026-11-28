@@ -1,0 +1,789 @@
+{
+  "schema_version": "scene-json-1.0",
+  "episode_metadata": {
+    "slug": "kenapa-langit-berwarna-biru",
+    "title": "Kenapa Langit Berwarna Biru?",
+    "episode": 3,
+    "category": "SAINS",
+    "director": "director-v2.0-generic",
+    "pipeline": "generate.py (Fase 5)",
+    "generated_at": "2026-11-28T02:27:03.856961+00:00",
+    "duration_target_s": 50
+  },
+  "title": "Kenapa Langit Berwarna Biru?",
+  "duration": {
+    "seconds": 49.467,
+    "frames": 1484,
+    "fps": 30
+  },
+  "narration": {
+    "total_words": 117,
+    "words_per_second": 2.6,
+    "shots": [
+      {
+        "shot": 1,
+        "role": "hook",
+        "section": "HOOK",
+        "text": "Lihat ke atas di siang hari — langit berwarna biru. Tapi kenapa biru? Kenapa bukan hijau, atau ungu?",
+        "tts_text": "Lihat ke atas di siang hari — langit berwarna biru. Tapi kenapa biru? Kenapa bukan hijau, atau ungu?"
+      },
+      {
+        "shot": 2,
+        "role": "setup",
+        "section": "SETUP",
+        "text": "Jawabannya ada di cahaya matahari. Cahaya putih itu sebenarnya campuran semua warna — dari merah sampai ungu.",
+        "tts_text": "Jawabannya ada di cahaya matahari. Cahaya putih itu sebenarnya campuran semua warna — dari merah sampai ungu."
+      },
+      {
+        "shot": 3,
+        "role": "explain",
+        "section": "EXPLANATION",
+        "text": "Begitu masuk atmosfer, cahaya itu dihamburkan oleh molekul udara. Cahaya biru dihamburkan paling kuat, karena panjang gelombangnya paling pendek.",
+        "tts_text": "Begitu masuk atmosfer, cahaya itu dihamburkan oleh molekul udara. Cahaya biru dihamburkan paling kuat, karena panjang gelombangnya paling pendek."
+      },
+      {
+        "shot": 4,
+        "role": "explain",
+        "section": "EXPLANATION",
+        "text": "Lalu kenapa bukan ungu? Ungu gelombangnya lebih pendek lagi, tapi mata kita lebih peka pada biru — dan sebagian ungu diserap ozon.",
+        "tts_text": "Lalu kenapa bukan ungu? Ungu gelombangnya lebih pendek lagi, tapi mata kita lebih peka pada biru — dan sebagian ungu diserap ozon."
+      },
+      {
+        "shot": 5,
+        "role": "insight",
+        "section": "DEEPER_INSIGHT",
+        "text": "Saat matahari terbenam, cahaya menempuh atmosfer yang lebih tebal. Biru sudah tersebar habis di perjalanan — yang tersisa merah dan jingga.",
+        "tts_text": "Saat matahari terbenam, cahaya menempuh atmosfer yang lebih tebal. Biru sudah tersebar habis di perjalanan — yang tersisa merah dan jingga."
+      },
+      {
+        "shot": 6,
+        "role": "conclusion",
+        "section": "CONCLUSION",
+        "text": "Jadi, langit biru bukan karena laut memantulkannya. Langit biru karena cahaya biru paling banyak dihamburkan ke segala arah.",
+        "tts_text": "Jadi, langit biru bukan karena laut memantulkannya. Langit biru karena cahaya biru paling banyak dihamburkan ke segala arah."
+      },
+      {
+        "shot": 7,
+        "role": "closing",
+        "section": "CLOSING",
+        "text": "Coba lihat ke atas siang ini.",
+        "tts_text": "Coba lihat ke atas siang ini."
+      }
+    ]
+  },
+  "tts_text": "Lihat ke atas di siang hari — langit berwarna biru. Tapi kenapa biru? Kenapa bukan hijau, atau ungu? Jawabannya ada di cahaya matahari. Cahaya putih itu sebenarnya campuran semua warna — dari merah sampai ungu. Begitu masuk atmosfer, cahaya itu dihamburkan oleh molekul udara. Cahaya biru dihamburkan paling kuat, karena panjang gelombangnya paling pendek. Lalu kenapa bukan ungu? Ungu gelombangnya lebih pendek lagi, tapi mata kita lebih peka pada biru — dan sebagian ungu diserap ozon. Saat matahari terbenam, cahaya menempuh atmosfer yang lebih tebal. Biru sudah tersebar habis di perjalanan — yang tersisa merah dan jingga. Jadi, langit biru bukan karena laut memantulkannya. Langit biru karena cahaya biru paling banyak dihamburkan ke segala arah. Coba lihat ke atas siang ini.",
+  "scenes": [
+    {
+      "shot": 1,
+      "role": "hook",
+      "section": "HOOK",
+      "frames": {
+        "a": 0,
+        "b": 221,
+        "total": 222
+      },
+      "timing": {
+        "speech_end_s": 6.988,
+        "pause_after_s": 0.4,
+        "total_s": 7.388
+      },
+      "composition": "floating",
+      "preset": null,
+      "motion": {
+        "camera": "dolly",
+        "transition": "expand",
+        "emphasis": "underline"
+      },
+      "cameo": false,
+      "cameo_expression": null,
+      "cameo_pose": null,
+      "character": null,
+      "purpose": {
+        "explains": "Lihat ke atas di siang hari — langit berwarna biru.",
+        "shows": "floating: objek melayang naik-turun dengan bayangan lembut",
+        "main_object": "langit biru",
+        "visual_change": "objek melayang naik-turun mengikuti frame; bayangan lembut bergerak (kamera dolly, transisi expand)",
+        "narration_link": "membuka rasa penasaran yang dijawab di bagian berikut",
+        "next_transition": "expand ke shot berikut (cahaya matahari) — adegan membuka dari tengah"
+      },
+      "visual": {
+        "floatItems": [
+          {
+            "object": "sun",
+            "cx": 0.3,
+            "cy": 0.28,
+            "w": 120,
+            "h": 120,
+            "phase": 0,
+            "rot": 0.05
+          },
+          {
+            "object": "cloud",
+            "cx": 0.72,
+            "cy": 0.24,
+            "w": 120,
+            "h": 60,
+            "phase": 2,
+            "rot": -0.04
+          },
+          {
+            "object": "benih",
+            "cx": 0.5,
+            "cy": 0.68,
+            "w": 110,
+            "h": 150,
+            "phase": 4,
+            "rot": 0.03
+          }
+        ]
+      },
+      "title": [
+        {
+          "t": "Gimana sih"
+        },
+        {
+          "t": "langit biru",
+          "accent": "langit biru"
+        },
+        {
+          "t": "Tapi kenapa biru?",
+          "accent": "Tapi kenapa biru?"
+        }
+      ],
+      "key": "Lihat ke atas di siang hari — langit berwarna biru.",
+      "text": "Lihat ke atas di siang hari — langit berwarna biru. Tapi kenapa biru? Kenapa bukan hijau, atau ungu?",
+      "tts_text": "Lihat ke atas di siang hari — langit berwarna biru. Tapi kenapa biru? Kenapa bukan hijau, atau ungu?",
+      "facts": [
+        "F1"
+      ]
+    },
+    {
+      "shot": 2,
+      "role": "setup",
+      "section": "SETUP",
+      "frames": {
+        "a": 222,
+        "b": 419,
+        "total": 198
+      },
+      "timing": {
+        "speech_end_s": 6.304,
+        "pause_after_s": 0.3,
+        "total_s": 6.604
+      },
+      "composition": "closeup",
+      "preset": null,
+      "motion": {
+        "camera": "settle",
+        "transition": "morph"
+      },
+      "cameo": true,
+      "cameo_expression": "penasaran",
+      "cameo_pose": "menunjuk",
+      "character": null,
+      "purpose": {
+        "explains": "Cahaya putih itu sebenarnya campuran semua warna — dari merah sampai ungu.",
+        "shows": "closeup: satu objek diperbesar memenuhi layar + 1 label penjelas",
+        "main_object": "cahaya matahari",
+        "visual_change": "kamera mendekat ke objek; label penjelas muncul mengikuti narasi (kamera settle, transisi morph)",
+        "narration_link": "memperkenalkan fenomena yang dijelaskan di bagian Explanation",
+        "next_transition": "morph ke shot berikut (cahaya biru) — objek yang sama berubah bentuk melintasi cut"
+      },
+      "visual": {
+        "object": "sun",
+        "closeupLabel": "Cahaya putih itu sebenarnya campuran semua warna — dari merah sampai ungu."
+      },
+      "title": [
+        {
+          "t": "Gimana sih"
+        },
+        {
+          "t": "cahaya matahari",
+          "accent": "cahaya matahari"
+        },
+        {
+          "t": "Cahaya putih sebenarnya?",
+          "accent": "Cahaya putih sebenarnya?"
+        }
+      ],
+      "key": "Cahaya putih itu sebenarnya campuran semua warna — dari merah sampai ungu.",
+      "text": "Jawabannya ada di cahaya matahari. Cahaya putih itu sebenarnya campuran semua warna — dari merah sampai ungu.",
+      "tts_text": "Jawabannya ada di cahaya matahari. Cahaya putih itu sebenarnya campuran semua warna — dari merah sampai ungu.",
+      "facts": [
+        "F1"
+      ]
+    },
+    {
+      "shot": 3,
+      "role": "explain",
+      "section": "EXPLANATION",
+      "frames": {
+        "a": 420,
+        "b": 661,
+        "total": 242
+      },
+      "timing": {
+        "speech_end_s": 7.758,
+        "pause_after_s": 0.3,
+        "total_s": 8.058
+      },
+      "composition": "split",
+      "preset": null,
+      "motion": {
+        "camera": "pan",
+        "transition": "overlap",
+        "emphasis": "underline"
+      },
+      "cameo": false,
+      "cameo_expression": null,
+      "cameo_pose": null,
+      "character": null,
+      "purpose": {
+        "explains": "Cahaya biru dihamburkan paling kuat, karena panjang gelombangnya paling pendek.",
+        "shows": "split: dua panel berdampingan dengan pembanding visual + label",
+        "main_object": "cahaya biru",
+        "visual_change": "dua panel dibandingkan berdampingan; sisi kedua terungkap mengikuti narasi (kamera pan, transisi overlap)",
+        "narration_link": "menjelaskan mekanisme inti yang menjawab pertanyaan judul",
+        "next_transition": "overlap ke shot berikut (ungu) — kartu lama memudar sementara yang baru ter-reveal — tanpa layar kosong"
+      },
+      "visual": {
+        "panels": [
+          {
+            "label": "DIHAMBURKAN",
+            "note": "Begitu masuk atmosfer, cahaya itu dihamburkan oleh molekul udara.",
+            "object": "sun"
+          },
+          {
+            "label": "DIHAMBURKAN",
+            "note": "Cahaya biru dihamburkan paling kuat, karena panjang gelombangnya paling pendek.",
+            "object": "cloud"
+          }
+        ]
+      },
+      "title": [
+        {
+          "t": "Gimana sih"
+        },
+        {
+          "t": "cahaya biru",
+          "accent": "cahaya biru"
+        },
+        {
+          "t": "Cahaya biru dihamburkan?",
+          "accent": "Cahaya biru dihamburkan?"
+        }
+      ],
+      "key": "Cahaya biru dihamburkan paling kuat, karena panjang gelombangnya paling pendek.",
+      "text": "Begitu masuk atmosfer, cahaya itu dihamburkan oleh molekul udara. Cahaya biru dihamburkan paling kuat, karena panjang gelombangnya paling pendek.",
+      "tts_text": "Begitu masuk atmosfer, cahaya itu dihamburkan oleh molekul udara. Cahaya biru dihamburkan paling kuat, karena panjang gelombangnya paling pendek.",
+      "facts": [
+        "F2"
+      ]
+    },
+    {
+      "shot": 4,
+      "role": "explain",
+      "section": "EXPLANATION",
+      "frames": {
+        "a": 662,
+        "b": 921,
+        "total": 260
+      },
+      "timing": {
+        "speech_end_s": 8.377,
+        "pause_after_s": 0.3,
+        "total_s": 8.677
+      },
+      "composition": "closeup",
+      "preset": null,
+      "motion": {
+        "camera": "settle",
+        "transition": "morph"
+      },
+      "cameo": true,
+      "cameo_expression": "berpikir",
+      "cameo_pose": "menunjuk",
+      "character": null,
+      "purpose": {
+        "explains": "Ungu gelombangnya lebih pendek lagi, tapi mata kita lebih peka pada biru — dan sebagian…",
+        "shows": "closeup: satu objek diperbesar memenuhi layar + 1 label penjelas",
+        "main_object": "ungu",
+        "visual_change": "kamera mendekat ke objek; label penjelas muncul mengikuti narasi (kamera settle, transisi morph)",
+        "narration_link": "menjelaskan mekanisme inti yang menjawab pertanyaan judul",
+        "next_transition": "morph ke shot berikut (tersisa merah) — objek yang sama berubah bentuk melintasi cut"
+      },
+      "visual": {
+        "object": "benih",
+        "closeupLabel": "Ungu gelombangnya lebih pendek lagi, tapi mata kita lebih peka pada biru — dan sebagian…"
+      },
+      "title": [
+        {
+          "t": "Gimana sih"
+        },
+        {
+          "t": "ungu",
+          "accent": "ungu"
+        },
+        {
+          "t": "Lalu kenapa bukan ungu?",
+          "accent": "Lalu kenapa bukan ungu?"
+        }
+      ],
+      "key": "Ungu gelombangnya lebih pendek lagi, tapi mata kita lebih peka pada biru — dan sebagian…",
+      "text": "Lalu kenapa bukan ungu? Ungu gelombangnya lebih pendek lagi, tapi mata kita lebih peka pada biru — dan sebagian ungu diserap ozon.",
+      "tts_text": "Lalu kenapa bukan ungu? Ungu gelombangnya lebih pendek lagi, tapi mata kita lebih peka pada biru — dan sebagian ungu diserap ozon.",
+      "facts": [
+        "F4"
+      ]
+    },
+    {
+      "shot": 5,
+      "role": "insight",
+      "section": "DEEPER_INSIGHT",
+      "frames": {
+        "a": 922,
+        "b": 1170,
+        "total": 249
+      },
+      "timing": {
+        "speech_end_s": 7.992,
+        "pause_after_s": 0.3,
+        "total_s": 8.292
+      },
+      "composition": "timeline",
+      "preset": null,
+      "motion": {
+        "camera": "pan",
+        "transition": "wipe"
+      },
+      "cameo": false,
+      "cameo_expression": null,
+      "cameo_pose": null,
+      "character": null,
+      "purpose": {
+        "explains": "Biru sudah tersebar habis di perjalanan — yang tersisa merah dan jingga.",
+        "shows": "timeline: garis waktu: peristiwa terungkap berurutan",
+        "main_object": "tersisa merah",
+        "visual_change": "peristiwa terungkap berurutan sepanjang garis waktu (kamera pan, transisi wipe)",
+        "narration_link": "memberi bukti/fakta tambahan yang memperkuat penjelasan",
+        "next_transition": "wipe ke shot berikut (cahaya biru) — reveal masuk dari kiri"
+      },
+      "visual": {
+        "data": {
+          "events": [
+            {
+              "title": "Saat matahari terbenam,",
+              "desc": ""
+            },
+            {
+              "title": "cahaya menempuh atmosfer",
+              "desc": "yang lebih tebal"
+            },
+            {
+              "title": "Biru sudah tersebar",
+              "desc": "habis di perjalanan"
+            },
+            {
+              "title": "yang tersisa merah",
+              "desc": "dan jingga"
+            }
+          ]
+        }
+      },
+      "title": [
+        {
+          "t": "Gimana sih"
+        },
+        {
+          "t": "tersisa merah",
+          "accent": "tersisa merah"
+        },
+        {
+          "t": "Biru tersebar habis?",
+          "accent": "Biru tersebar habis?"
+        }
+      ],
+      "key": "Biru sudah tersebar habis di perjalanan — yang tersisa merah dan jingga.",
+      "text": "Saat matahari terbenam, cahaya menempuh atmosfer yang lebih tebal. Biru sudah tersebar habis di perjalanan — yang tersisa merah dan jingga.",
+      "tts_text": "Saat matahari terbenam, cahaya menempuh atmosfer yang lebih tebal. Biru sudah tersebar habis di perjalanan — yang tersisa merah dan jingga.",
+      "facts": [
+        "F5"
+      ]
+    },
+    {
+      "shot": 6,
+      "role": "conclusion",
+      "section": "CONCLUSION",
+      "frames": {
+        "a": 1171,
+        "b": 1399,
+        "total": 229
+      },
+      "timing": {
+        "speech_end_s": 7.223,
+        "pause_after_s": 0.4,
+        "total_s": 7.623
+      },
+      "composition": "papercut",
+      "preset": null,
+      "motion": {
+        "camera": "pan",
+        "transition": "wipe"
+      },
+      "cameo": false,
+      "cameo_expression": null,
+      "cameo_pose": null,
+      "character": null,
+      "purpose": {
+        "explains": "Jadi, langit biru bukan karena laut memantulkannya.",
+        "shows": "papercut: pemandangan lapis kertas bertumpuk + Benih cutout",
+        "main_object": "cahaya biru",
+        "visual_change": "lapis kertas bertumpuk memberi kedalaman; Benih cutout di lapisan depan (kamera pan, transisi wipe)",
+        "narration_link": "mengikat penjelasan dan menjawab pertanyaan judul",
+        "next_transition": "wipe ke shot berikut (lihat ke atas) — reveal masuk dari kiri"
+      },
+      "visual": {
+        "caption": "CAHAYA BIRU"
+      },
+      "title": [
+        {
+          "t": "Gimana sih"
+        },
+        {
+          "t": "cahaya biru",
+          "accent": "cahaya biru"
+        }
+      ],
+      "key": "Jadi, langit biru bukan karena laut memantulkannya.",
+      "text": "Jadi, langit biru bukan karena laut memantulkannya. Langit biru karena cahaya biru paling banyak dihamburkan ke segala arah.",
+      "tts_text": "Jadi, langit biru bukan karena laut memantulkannya. Langit biru karena cahaya biru paling banyak dihamburkan ke segala arah.",
+      "facts": [
+        "F6",
+        "F3"
+      ]
+    },
+    {
+      "shot": 7,
+      "role": "closing",
+      "section": "CLOSING",
+      "frames": {
+        "a": 1400,
+        "b": 1483,
+        "total": 84
+      },
+      "timing": {
+        "speech_end_s": 2.308,
+        "pause_after_s": 0.5,
+        "total_s": 2.808
+      },
+      "composition": "kinetic",
+      "preset": null,
+      "motion": {
+        "camera": "settle",
+        "transition": "cut",
+        "emphasis": "underline"
+      },
+      "cameo": false,
+      "cameo_expression": null,
+      "cameo_pose": null,
+      "character": null,
+      "purpose": {
+        "explains": "Coba lihat ke atas siang ini.",
+        "shows": "kinetic: angka/kata besar muncul berurutan mengikuti narasi",
+        "main_object": "lihat ke atas",
+        "visual_change": "kata/angka membesar berurutan mengikuti narasi (kamera settle, transisi cut)",
+        "narration_link": "menutup dengan payoff + ajakan partisipatif untuk penonton",
+        "next_transition": "video berakhir setelah shot ini"
+      },
+      "visual": {
+        "words": [
+          "LIHAT",
+          "KE"
+        ]
+      },
+      "title": [
+        {
+          "t": "Gimana sih"
+        },
+        {
+          "t": "lihat ke atas",
+          "accent": "lihat ke atas"
+        }
+      ],
+      "key": "Coba lihat ke atas siang ini.",
+      "text": "Coba lihat ke atas siang ini.",
+      "tts_text": "Coba lihat ke atas siang ini.",
+      "facts": [
+        "F3"
+      ]
+    }
+  ],
+  "visual_composition": {
+    "distinct": [
+      "closeup",
+      "floating",
+      "kinetic",
+      "papercut",
+      "split",
+      "timeline"
+    ],
+    "counts": {
+      "floating": 1,
+      "closeup": 2,
+      "split": 1,
+      "timeline": 1,
+      "papercut": 1,
+      "kinetic": 1
+    },
+    "diversity_ok": false,
+    "max_composition_run": 1
+  },
+  "objects": [
+    "sun",
+    "benih"
+  ],
+  "character_actions": {
+    "cameo_total": 2,
+    "cameo_max": 3,
+    "shots": [
+      {
+        "shot": 1,
+        "cameo": false,
+        "expression": null,
+        "pose": null,
+        "character": null
+      },
+      {
+        "shot": 2,
+        "cameo": true,
+        "expression": "penasaran",
+        "pose": "menunjuk",
+        "character": null
+      },
+      {
+        "shot": 3,
+        "cameo": false,
+        "expression": null,
+        "pose": null,
+        "character": null
+      },
+      {
+        "shot": 4,
+        "cameo": true,
+        "expression": "berpikir",
+        "pose": "menunjuk",
+        "character": null
+      },
+      {
+        "shot": 5,
+        "cameo": false,
+        "expression": null,
+        "pose": null,
+        "character": null
+      },
+      {
+        "shot": 6,
+        "cameo": false,
+        "expression": null,
+        "pose": null,
+        "character": null
+      },
+      {
+        "shot": 7,
+        "cameo": false,
+        "expression": null,
+        "pose": null,
+        "character": null
+      }
+    ]
+  },
+  "animations": {
+    "cameras": [
+      "dolly",
+      "pan",
+      "settle"
+    ],
+    "transitions": [
+      "cut",
+      "expand",
+      "morph",
+      "overlap",
+      "wipe"
+    ]
+  },
+  "camera": {
+    "1": "dolly",
+    "2": "settle",
+    "3": "pan",
+    "4": "settle",
+    "5": "pan",
+    "6": "pan",
+    "7": "settle"
+  },
+  "transitions": {
+    "1": "expand",
+    "2": "morph",
+    "3": "overlap",
+    "4": "morph",
+    "5": "wipe",
+    "6": "wipe",
+    "7": "cut"
+  },
+  "subtitles": null,
+  "audio": {
+    "voice": null,
+    "bgm": null,
+    "sfx": null,
+    "mix": null,
+    "loudness_target_lufs": -14
+  },
+  "timing": {
+    "source": "estimasi naskah: 2.6 kata/detik + jeda antar-frasa 0.15 dtk + jeda akhir shot dari naskah.json — BUKAN frasa Whisper; ganti setelah VO nyata",
+    "phrases_file": null,
+    "audio_duration_s": null
+  },
+  "facts_checked": [
+    {
+      "id": "F1",
+      "status": "terverifikasi",
+      "ok": true,
+      "claim": "Cahaya matahari yang tampak putih sebenarnya campuran semua warna tampak, dari m"
+    },
+    {
+      "id": "F2",
+      "status": "terverifikasi",
+      "ok": true,
+      "claim": "Hamburan Rayleigh: molekul nitrogen dan oksigen di atmosfer menghamburkan cahaya"
+    },
+    {
+      "id": "F3",
+      "status": "terverifikasi",
+      "ok": true,
+      "claim": "Cahaya biru yang dihamburkan tersebar ke segala arah di seluruh langit, sehingga"
+    },
+    {
+      "id": "F4",
+      "status": "terverifikasi",
+      "ok": true,
+      "claim": "Ungu gelombangnya lebih pendek daripada biru sehingga seharusnya lebih mudah dih"
+    },
+    {
+      "id": "F5",
+      "status": "terverifikasi",
+      "ok": true,
+      "claim": "Saat matahari terbit atau terbenam, cahaya menempuh lapisan atmosfer yang lebih "
+    },
+    {
+      "id": "F6",
+      "status": "terverifikasi (negatif)",
+      "ok": true,
+      "claim": "Mitos 'langit biru karena memantulkan warna laut' adalah SALAH — jangan dipakai."
+    },
+    {
+      "id": "larangan-mitos",
+      "ok": true,
+      "note": "naskah tidak memakai istilah klaim negatif",
+      "forbidden_terms": [
+        "langit biru karena memantulkan warna laut"
+      ]
+    },
+    {
+      "id": "angka-disebut",
+      "ok": true,
+      "note": "tidak ada angka di naskah"
+    }
+  ],
+  "story_structure": {
+    "sections_present": [
+      "HOOK",
+      "SETUP",
+      "EXPLANATION",
+      "DEEPER_INSIGHT",
+      "CONCLUSION",
+      "CLOSING"
+    ],
+    "sections_missing": [],
+    "section_words": {
+      "HOOK": 17,
+      "SETUP": 16,
+      "EXPLANATION": 40,
+      "DEEPER_INSIGHT": 20,
+      "CONCLUSION": 18,
+      "CLOSING": 6
+    },
+    "section_budgets": {
+      "HOOK": 10,
+      "SETUP": 15,
+      "EXPLANATION": 45,
+      "DEEPER_INSIGHT": 25,
+      "CONCLUSION": 18,
+      "CLOSING": 12
+    },
+    "target_words": [
+      100,
+      125
+    ],
+    "target_duration_s": [
+      45,
+      55
+    ],
+    "warnings": [
+      "bagian HOOK: 17 kata > anggaran 10 kata",
+      "bagian SETUP: 16 kata > anggaran 15 kata"
+    ],
+    "beats": {
+      "progression": [
+        {
+          "shot": 1,
+          "section": "HOOK",
+          "escalation": "membuka rasa penasaran yang dijawab di bagian berikut"
+        },
+        {
+          "shot": 2,
+          "section": "SETUP",
+          "escalation": "memperkenalkan fenomena yang dijelaskan di bagian Explanation"
+        },
+        {
+          "shot": 3,
+          "section": "EXPLANATION",
+          "escalation": "menjelaskan mekanisme inti yang menjawab pertanyaan judul"
+        },
+        {
+          "shot": 4,
+          "section": "EXPLANATION",
+          "escalation": "menjelaskan mekanisme inti yang menjawab pertanyaan judul"
+        },
+        {
+          "shot": 5,
+          "section": "DEEPER_INSIGHT",
+          "escalation": "memberi bukti/fakta tambahan yang memperkuat penjelasan"
+        },
+        {
+          "shot": 6,
+          "section": "CONCLUSION",
+          "escalation": "mengikat penjelasan dan menjawab pertanyaan judul"
+        },
+        {
+          "shot": 7,
+          "section": "CLOSING",
+          "escalation": "menutup dengan payoff + ajakan partisipatif untuk penonton"
+        }
+      ],
+      "emotional_beat": {
+        "shot": 6,
+        "section": "CONCLUSION",
+        "signals": [
+          "payoff"
+        ]
+      },
+      "fiction_fact_separator": {
+        "shot": 6,
+        "sentence": "Jadi, langit biru bukan karena laut memantulkannya."
+      },
+      "participatory_cta": {
+        "shot": 7,
+        "text": "Coba lihat ke atas siang ini."
+      }
+    }
+  }
+}

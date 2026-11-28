@@ -499,13 +499,27 @@ export function drawSpeedometer(g, region, value01, p) {
 export function ScaleComparison(g, region, S, p) {
   const data = (S && S.data) || {};
   const frame = (S && S.frame) || 0;
-  const items = (Array.isArray(data.items) && data.items.length >= 2
+  // TEST 1 (28 Nov 2026): pertahanan kontrak — pemanggil lama boleh
+  // memberi {label, size: <angka>} tanpa kind/value (format scriptgen).
+  // Tanpa normalisasi, kind=undefined -> panel "UNDEFINED" + rasio 1x.
+  // Normalisasi: kind jatuh ke label (panel generik berlabel, bukan
+  // "UNDEFINED"), value jatuh ke size numerik, size tampil string.
+  const rawItems = (Array.isArray(data.items) && data.items.length >= 2
     ? data.items.slice(0, 3)
     : [
         { kind: 'plane', label: 'BOEING 747', size: '19 m', value: 19 },
         { kind: 'elephant', label: 'GAJAH', size: '3 m', value: 3 },
         { kind: 'benih', label: 'BENIH', size: '1 m', value: 1 },
       ]);
+  const items = rawItems.map((it) => {
+    const v = (it.value ?? (typeof it.size === 'number' ? it.size : 1));
+    return {
+      ...it,
+      kind: it.kind || it.label || 'objek',
+      value: v,
+      size: (typeof it.size === 'string' ? it.size : String(v)),
+    };
+  });
   const measure = data.measure || 'TINGGI';
   const weightMode = data.scaleMode === 'weight';
   const { x, y, w, h } = region;

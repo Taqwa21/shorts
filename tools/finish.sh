@@ -13,11 +13,23 @@
 #
 # Subtitle: kalau file SRT ada (argumen ke-2, atau subtitles.srt di cwd),
 #   dibakar ke video lewat filter ASS (SRT dikonversi ke ASS + PlayRes
-#   dan Style disetel ke 1080x1920 — lihat catatan di bawah). Kalau tidak
-#   ada, encode seperti dulu tanpa subtitle dan dicatat di stdout.
+#   dan Style disetel ke 1080x1920 — lihat catatan di bawah). Kalau argumen
+#   ke-2 adalah file .ass (subtitle word-level dari tools/subtitles.py
+#   --ass, Fase 4), file ASS itu dipakai LANGSUNG tanpa konversi ulang —
+#   PlayRes/Style-nya sudah benar, hanya font yang tetap di-decode dari
+#   bundle + Style Default ditulis ulang (font + MarginV) oleh Python
+#   di bawah. Kalau tidak ada, encode seperti dulu tanpa subtitle dan
+#   dicatat di stdout.
 # Gaya subtitle: Source Sans 3 tebal 42 (default; bisa diubah lewat env
 #   SUBTITLE_FONT="Lora"), putih dengan outline hitam, rata tengah bawah,
-#   margin aman untuk video vertikal 1080x1920. Font diambil dari bundle
+#   margin aman untuk video vertikal 1080x1920. Posisi vertikal diatur
+#   env SUBTITLE_MARGIN_V (default 150 = posisi pilot). Simulator UI
+#   Fase 4 (tools/shorts_ui_sim.py) membuktikan posisi 150 TERTUTUP
+#   overlay UI Shorts/TikTok/Reels (94% zona subtitle tertabrak info
+#   bawah) — posisi yang lolos simulasi: MarginV 350 (zona y 1460-1570).
+#   Default TIDAK diubah di sini: menaikkan subtitle bisa menabrak
+#   footer kartu — putuskan di TEST 1 setelah cek visual, lalu jalankan
+#   dengan SUBTITLE_MARGIN_V=350. Font diambil dari bundle
 #   base64 engine/fonts.js (di-decode ke folder sementara + fontsdir).
 set -e; T="${1:-short}"; SRT="${2:-subtitles.srt}"; F="out/${T// /-}.mp4"
 mkdir -p out
@@ -66,13 +78,20 @@ if [[ -f "$SRT" ]]; then
   ASS_TMP="$(mktemp "${TMPDIR:-/tmp}/gimana-sub-XXXXXX.ass")"
   FONT_TMP="$(mktemp -d "${TMPDIR:-/tmp}/gimana-fonts-XXXXXX")"
   trap '[[ -n "$ASS_TMP" ]] && rm -f "$ASS_TMP"; [[ -n "$FONT_TMP" ]] && rm -rf "$FONT_TMP"' EXIT
-  ffmpeg -v error -y -i "$SRT" "$ASS_TMP"
+  # Fase 4: input .ass (word-level) dipakai langsung; SRT dikonversi dulu.
+  if [[ "$SRT" == *.ass ]]; then
+    cp "$SRT" "$ASS_TMP"
+    echo "subtitle: memakai ASS word-level langsung dari $SRT"
+  else
+    ffmpeg -v error -y -i "$SRT" "$ASS_TMP"
+  fi
   SUBTITLE_FONT="${SUBTITLE_FONT:-Source Sans 3}"
+  SUBTITLE_MARGIN_V="${SUBTITLE_MARGIN_V:-150}"
   FONTS_OK=0
   if [[ -f engine/fonts.js ]]; then
-    python3 - "$ASS_TMP" "$FONT_TMP" "$SUBTITLE_FONT" <<'PYEOF' && FONTS_OK=1 || true
+    python3 - "$ASS_TMP" "$FONT_TMP" "$SUBTITLE_FONT" "$SUBTITLE_MARGIN_V" <<'PYEOF' && FONTS_OK=1 || true
 import base64, hashlib, re, sys
-ass_path, font_dir, font_name = sys.argv[1], sys.argv[2], sys.argv[3]
+ass_path, font_dir, font_name, margin_v = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 src = open("engine/fonts.js", encoding="utf-8").read()
 meta = {}
 for m in re.finditer(r"(\w+): \{ file: '([^']+)', family: '([^']+)', weights: '([^']+)', bytes: (\d+), sha256: '([0-9a-f]+)' \}", src):
@@ -111,7 +130,7 @@ for ln in lines:
     elif ln.startswith("PlayResY:"):
         out.append("PlayResY: 1920")
     elif ln.startswith("Style: Default,"):
-        out.append("Style: Default,%s,42,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,3,1,2,70,70,150,1" % font_name)
+        out.append("Style: Default,%s,42,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,3,1,2,70,70,%s,1" % (font_name, margin_v))
     else:
         out.append(ln)
 open(ass_path, "w", encoding="utf-8").write("\n".join(out) + "\n")
@@ -127,7 +146,7 @@ PYEOF
     echo "WARNING: decode bundle font gagal — burn-in pakai font sistem" >&2
     VF_ARGS=(-vf "ass=filename=${ASS_ESC}")
   fi
-  echo "subtitle: burn-in dari $SRT (font: $SUBTITLE_FONT)"
+  echo "subtitle: burn-in dari $SRT (font: $SUBTITLE_FONT, MarginV: $SUBTITLE_MARGIN_V)"
 else
   echo "catatan: tidak ada subtitle ($SRT), encode tanpa burn-in"
 fi
